@@ -1,51 +1,154 @@
-# EProvider — Build, Deploy, and Integrate in Just Chat.
+<div align="center">
 
-EProvider is a **proprietary hosted full-stack development and hosting platform** at [eprovider.site](https://eprovider.site/). You can build manually in the browser console, connect an AI assistant over the Model Context Protocol (MCP), or move between both workflows on the same project.
+# EProvider
 
-**This repository is a public transparency and developer reference repository—not an open-source release of the EProvider platform.** It does not contain private platform source code, internal infrastructure configuration, or security enforcement internals.
+### Build, Deploy, and Integrate in Just Chat.
+
+**AI-connected full-stack development and hosting**
+
+Build in your browser. Connect your preferred AI assistant. Deploy from the same project.
+
+[Official Website](https://eprovider.site/) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [Quickstart](./QUICKSTART.md) · [MCP Reference](./MCP_TOOLS.md)
+
+</div>
+
+| MCP catalog | Development workflows | Platform ownership |
+| :---: | :---: | :---: |
+| **155 advertised tools** | **AI-assisted + manual** | **Proprietary hosted platform** |
+| [Explore tools](./MCP_TOOLS.md) | [Get started](./QUICKSTART.md) | [Public evidence](./EVIDENCE.md) |
+
+## What is EProvider?
+
+EProvider is a **proprietary hosted full-stack development and hosting platform** at [eprovider.site](https://eprovider.site/). Build manually in the browser console, connect an AI assistant through the Model Context Protocol (MCP), or switch between both workflows on the same project.
+
+> [!NOTE]
+> This is EProvider's public transparency and developer reference repository, not an open-source release of the platform. Private platform source code, internal infrastructure configuration, and security enforcement internals are not included.
+
+## One project. Two ways to build.
+
+| AI-assisted development | Manual development |
+| --- | --- |
+| Connect a supported AI assistant through MCP. | Open the browser-based Code Editor. |
+| Review and authorize project permissions. | Manage your application's code and resources. |
+| Ask your assistant to help build, integrate, and prepare your application. | Edit, preview, and manage deployment directly. |
+| [Connect an AI assistant](https://app.eprovider.site/eproviderdocu/ai/mcp-guide) | [Open the quickstart](./QUICKSTART.md) |
+
+```mermaid
+flowchart TD
+    A["Create or select a project"] --> B["AI assistant via MCP"]
+    A --> C["Browser workspace"]
+    B --> D["Review and authorize access"]
+    D --> E["Build and integrate"]
+    C --> E
+    E --> F["Preview and verify"]
+    F --> G["Review and deploy"]
+    classDef entry fill:#173047,stroke:#60a5fa,color:#ffffff
+    classDef stage fill:#1e293b,stroke:#94a3b8,color:#ffffff
+    classDef finish fill:#134e4a,stroke:#5eead4,color:#ffffff
+    class A,B,C entry
+    class D,E,F stage
+    class G finish
+```
+
+*User-facing development workflow; not an internal infrastructure or architecture diagram.*
+
+Connecting an AI assistant does not automatically grant access to every project or publish an application. You choose the projects and permissions to authorize.
+
+## Platform capabilities
+
+| Capability | What you can do |
+| --- | --- |
+| **Workspace & code editor** | Build and edit applications, use live previews, and switch between development modes. |
+| **Database** | Manage application tables and review database migrations. |
+| **Authentication** | Add application sign-up, sign-in, and sessions. |
+| **Edge Functions** | Develop and manage backend functionality. |
+| **Secret Cloud** | Manage private backend configuration and environment variables. |
+| **File storage** | Manage application files and storage buckets. |
+| **GitHub integration** | Connect repositories for supported synchronization and builds. |
+| **Deployment & monitoring** | Preview applications, inspect build logs, and manage releases. |
+
+[Explore all platform capabilities](./CAPABILITIES.md) · [View feature availability and roadmap](./ROADMAP.md)
+
+Availability depends on project permissions, plan limits, rollout status, and runtime prerequisites.
+
+## Connect your preferred AI assistant
+
+| AI client | Documented connection options |
+| --- | --- |
+| **ChatGPT / Codex** | Custom MCP connector and Codex CLI |
+| **Claude** | Custom connectors and Claude Code |
+| **Gemini** | Supported connected-app configurations and Gemini CLI |
+| **Other MCP clients** | Compatible Streamable HTTP MCP clients with OAuth support |
+
+Client availability depends on the provider, account, region, and supported MCP capabilities. See the [official MCP setup guide](https://app.eprovider.site/eproviderdocu/ai/mcp-guide) and [FAQ](./FAQ.md) for details.
 
 ## Who EProvider is for
 
-- **Students and capstone developers** building full-stack web apps with authentication, databases, and live hosting without managing servers.
-- **Independent developers** shipping prototypes and production apps from chat or the browser workspace.
-- **Development teams** collaborating across shared projects with role-based permissions and reviewable workflows.
+| Students & capstone developers | Independent developers | Development teams |
+| --- | --- | --- |
+| Build full-stack web apps with authentication, databases, and hosting without managing servers. | Build prototypes and production applications using chat or the browser workspace. | Collaborate on shared projects with role-based permissions and reviewable workflows. |
 
-## How EProvider works
+[Learn about EProvider's mission](./ABOUT_EPROVIDER.md)
 
-Projects bring together workspaces, isolated Postgres schemas, authentication, file storage, Edge Functions, Secret Cloud, and web deployment. Connecting an AI assistant over MCP does not automatically publish an app or grant access to every project—you choose which projects and permissions to authorize on the consent screen.
+## Get started
 
-## Start here
+1. Open [eprovider.site](https://eprovider.site/) and create an account.
+2. Create or select your project.
+3. Connect a compatible AI assistant or open the browser workspace.
+4. Build your application and configure its required services.
+5. Preview, verify, and deploy when ready.
 
-- [About EProvider](./ABOUT_EPROVIDER.md) — product mission, target audience, and how AI-assisted and manual workflows coexist.
-- [Quickstart](./QUICKSTART.md) — step-by-step guide to creating a project, connecting an AI assistant, and deploying an app.
-- [Platform Capabilities](./CAPABILITIES.md) — searchable overview of user-facing features across databases, auth, Edge Functions, storage, and hosting.
-- [Frequently Asked Questions](./FAQ.md) — common questions on AI clients, full-stack support, MCP permissions, SDK/CLI status, and licensing.
-- [MCP Tool Catalog Guide](./MCP_TOOLS.md) — plain-language guide to the 155 tools advertised in anonymous discovery and their impact labels.
-- [Public Verification Suite](./verification/README.md) — run the read-only public MCP catalog verifier and synthetic tests without an account.
-- [Evidence and Limits](./EVIDENCE.md) — dated live checks, isolated tests, and what each observation does and does not prove.
-- [Security Review Scope](./AUDIT_SCOPE.md) — operator-led control categories reviewed and what remains unverified.
-- [Product History](./HISTORY.md) — dated user-facing milestones and catalog observations.
-- [Roadmap](./ROADMAP.md) — released, beta, alpha, and planned capabilities.
-- [Privacy, Terms, and Policies](./PRIVACY_AND_LEGAL.md) — official legal documents and guidance for connected AI clients.
-- [Security Disclosure Policy](./SECURITY.md) — how to report a security concern privately.
-- [Contributing](./CONTRIBUTING.md) & [Changelog](./CHANGELOG.md) — how to suggest doc improvements and track public repo updates.
+[Read the full quickstart](./QUICKSTART.md) · [Official hosted quickstart](https://app.eprovider.site/eproviderdocu/getting-started/quickstart)
 
-## Official guides
+## MCP tools and public verification
 
-| Resource | What it covers |
+| Public reference | Purpose |
 | --- | --- |
-| [Quickstart](https://app.eprovider.site/eproviderdocu/getting-started/quickstart) | Getting started on the hosted platform |
-| [MCP setup](https://app.eprovider.site/eproviderdocu/ai/mcp-guide) | Connecting Claude, ChatGPT, Codex, Gemini, and other MCP clients |
-| [Architecture overview](https://app.eprovider.site/eproviderdocu/connect/architecture-overview) | Public platform concepts |
-| [Security docs](https://app.eprovider.site/eproviderdocu/security) | Product security guidance |
-| [Deployment guide](https://app.eprovider.site/eproviderdocu/deployment) | Previews, builds, and publishing |
-| [Public documentation sitemap](https://app.eprovider.site/sitemap.xml) | Canonical docs links for readers and crawlers |
-| [MCP tool snapshot](./tools.json) | Machine-readable anonymous catalog metadata (updated 2026-11-30; 155 tools) |
+| [MCP tool catalog guide](./MCP_TOOLS.md) | Plain-language guide to 155 advertised tools and their impact labels. |
+| [Machine-readable catalog](./tools.json) | Anonymous catalog metadata snapshot dated 2026-11-30. |
+| [Anonymous catalog endpoint](https://supa.eprovider.site/mcp/catalog) | Advertised tool count and revision. |
+| [Public verification suite](./verification/README.md) | Read-only public catalog verifier and synthetic tests without an account. |
+| [Evidence and limits](./EVIDENCE.md) | Dated observations, verification scope, and limitations. |
+| [Security review scope](./AUDIT_SCOPE.md) | Operator-led review categories and assurance limitations. |
 
-The anonymous [catalog endpoint](https://supa.eprovider.site/mcp/catalog) reports the advertised tool count and revision. Discoverability is not authorization: OAuth consent, project ownership, plan limits, maintenance state, and runtime prerequisites still apply.
+> [!IMPORTANT]
+> Tool discovery is not authorization or proof of execution. The 155-tool catalog is a dated snapshot, not a claim that every tool has been independently tested or audited. OAuth consent, project permissions, plan limits, maintenance state, and runtime prerequisites still apply.
+
+## Documentation library
+
+| Learn & build | Transparency & support |
+| --- | --- |
+| [About EProvider](./ABOUT_EPROVIDER.md) | [Evidence and limits](./EVIDENCE.md) |
+| [Quickstart](./QUICKSTART.md) | [Security review scope](./AUDIT_SCOPE.md) |
+| [Platform capabilities](./CAPABILITIES.md) | [Security disclosure policy](./SECURITY.md) |
+| [Frequently asked questions](./FAQ.md) | [Privacy, terms, and policies](./PRIVACY_AND_LEGAL.md) |
+| [MCP tool catalog](./MCP_TOOLS.md) | [Public verification suite](./verification/README.md) |
+| [Product roadmap](./ROADMAP.md) | [Contributing](./CONTRIBUTING.md) |
+| [Product history](./HISTORY.md) | [Changelog](./CHANGELOG.md) |
+
+### Official hosted guides
+
+- [Public platform concepts](https://app.eprovider.site/eproviderdocu/connect/architecture-overview)
+- [Security documentation](https://app.eprovider.site/eproviderdocu/security)
+- [Deployment guide](https://app.eprovider.site/eproviderdocu/deployment)
+- [Documentation sitemap](https://app.eprovider.site/sitemap.xml)
+- [AI-readable documentation index](./llms.txt)
 
 ## Licensing
 
-- **Documentation:** Original prose in this repository's Markdown files and [`llms.txt`](./llms.txt) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](./LICENSE-CC-BY-4.0.txt).
-- **Public verification scripts:** [`verification/verify-mcp-catalog.mjs`](./verification/verify-mcp-catalog.mjs) and [`verification/verify-mcp-catalog.test.mjs`](./verification/verify-mcp-catalog.test.mjs) are licensed under the [MIT License](./LICENSE-MIT.txt).
-- **Platform & brand:** The EProvider platform implementation is proprietary, and EProvider names and logos are not granted under CC BY 4.0 or MIT.
+| Material | License |
+| --- | --- |
+| Original documentation prose and [llms.txt](./llms.txt) | [CC BY 4.0](./LICENSE-CC-BY-4.0.txt) |
+| [Public catalog verifier](./verification/verify-mcp-catalog.mjs) and [its tests](./verification/verify-mcp-catalog.test.mjs) | [MIT](./LICENSE-MIT.txt) |
+| EProvider platform implementation | Proprietary |
+| EProvider names and logos | Not granted under CC BY 4.0 or MIT |
+
+---
+
+<div align="center">
+
+**EProvider — Build, Deploy, and Integrate in Just Chat.**
+
+[Visit EProvider](https://eprovider.site/) · [Read the documentation](https://app.eprovider.site/eproviderdocu) · [Report a security concern](./SECURITY.md)
+
+</div>
