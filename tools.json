@@ -1,0 +1,632 @@
+{
+  "snapshot_date": "2026-11-30",
+  "source": "https://supa.eprovider.site/mcp",
+  "method": "tools/list",
+  "revision_source": "https://supa.eprovider.site/mcp/catalog",
+  "scope": "anonymous_discovery_only",
+  "note": "Read-only annotations are hints, not permissions or guarantees. Listing a tool does not grant access.",
+  "revision": "sha256:7017886069ca54b2da1634efbfbfb4d3b59c5aa63975244b2b6c8245bf0fd000",
+  "tool_count": 155,
+  "tools": [
+    {
+      "name": "api__list_endpoints",
+      "readOnlyHint": true
+    },
+    {
+      "name": "api__resolve_endpoint",
+      "readOnlyHint": true
+    },
+    {
+      "name": "check_email_health",
+      "readOnlyHint": false
+    },
+    {
+      "name": "clear_project_selection",
+      "readOnlyHint": false
+    },
+    {
+      "name": "create_function",
+      "readOnlyHint": false
+    },
+    {
+      "name": "create_project",
+      "readOnlyHint": false
+    },
+    {
+      "name": "create_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "database_create_backup",
+      "readOnlyHint": false
+    },
+    {
+      "name": "database_restore_backup",
+      "readOnlyHint": false
+    },
+    {
+      "name": "delete_function",
+      "readOnlyHint": false
+    },
+    {
+      "name": "delete_function_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "delete_rows",
+      "readOnlyHint": false
+    },
+    {
+      "name": "delete_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deploy_function",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_artifacts",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_cancel",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_create_site",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_deploy",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_events",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_explain",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_get",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_inspect",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_list",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_list_sites",
+      "readOnlyHint": true
+    },
+    {
+      "name": "deployment_logs",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_manifest",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_plan",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_preflight",
+      "readOnlyHint": true
+    },
+    {
+      "name": "deployment_promote",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_releases",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_rollback",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_status",
+      "readOnlyHint": false
+    },
+    {
+      "name": "deployment_validate_production",
+      "readOnlyHint": false
+    },
+    {
+      "name": "describe_table",
+      "readOnlyHint": true
+    },
+    {
+      "name": "documentation_read",
+      "readOnlyHint": true
+    },
+    {
+      "name": "email_confirm_sender",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_connect",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_connect_domain",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_delete_template",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_disconnect",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_domain_status",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_get_config",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_list_logs",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_list_templates",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_save_template",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_verify_domain",
+      "readOnlyHint": false
+    },
+    {
+      "name": "email_verify_sender",
+      "readOnlyHint": false
+    },
+    {
+      "name": "enable_tenant_auth",
+      "readOnlyHint": false
+    },
+    {
+      "name": "generate_project_keys",
+      "readOnlyHint": false
+    },
+    {
+      "name": "get_current_project",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_email_status",
+      "readOnlyHint": false
+    },
+    {
+      "name": "get_engineering_standards",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_function",
+      "readOnlyHint": false
+    },
+    {
+      "name": "get_logs",
+      "readOnlyHint": false
+    },
+    {
+      "name": "get_mcp_connection_status",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_platform_capabilities",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_project_config",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_project_context",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_project_setup_status",
+      "readOnlyHint": true
+    },
+    {
+      "name": "github__detect_divergence",
+      "readOnlyHint": false
+    },
+    {
+      "name": "github__export_repo",
+      "readOnlyHint": false
+    },
+    {
+      "name": "github__get_link",
+      "readOnlyHint": false
+    },
+    {
+      "name": "github_import_repository",
+      "readOnlyHint": false
+    },
+    {
+      "name": "insert_row",
+      "readOnlyHint": false
+    },
+    {
+      "name": "list_functions",
+      "readOnlyHint": false
+    },
+    {
+      "name": "list_projects",
+      "readOnlyHint": true
+    },
+    {
+      "name": "list_secrets",
+      "readOnlyHint": true
+    },
+    {
+      "name": "list_tables",
+      "readOnlyHint": true
+    },
+    {
+      "name": "migration_apply",
+      "readOnlyHint": false
+    },
+    {
+      "name": "migration_convert",
+      "readOnlyHint": true
+    },
+    {
+      "name": "migration_discard_draft",
+      "readOnlyHint": false
+    },
+    {
+      "name": "migration_history",
+      "readOnlyHint": true
+    },
+    {
+      "name": "migration_import",
+      "readOnlyHint": false
+    },
+    {
+      "name": "migration_preflight",
+      "readOnlyHint": true
+    },
+    {
+      "name": "migration_propose",
+      "readOnlyHint": false
+    },
+    {
+      "name": "migration_rollback",
+      "readOnlyHint": false
+    },
+    {
+      "name": "migration_validate",
+      "readOnlyHint": true
+    },
+    {
+      "name": "project_get_handover_summary",
+      "readOnlyHint": true
+    },
+    {
+      "name": "rollback_function",
+      "readOnlyHint": false
+    },
+    {
+      "name": "rotate_project_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "rotate_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "run_sql",
+      "readOnlyHint": false
+    },
+    {
+      "name": "scaffold_eprovider_folder",
+      "readOnlyHint": false
+    },
+    {
+      "name": "search_projects",
+      "readOnlyHint": true
+    },
+    {
+      "name": "security_scan_project",
+      "readOnlyHint": true
+    },
+    {
+      "name": "select_project",
+      "readOnlyHint": false
+    },
+    {
+      "name": "select_rows",
+      "readOnlyHint": true
+    },
+    {
+      "name": "send_email",
+      "readOnlyHint": false
+    },
+    {
+      "name": "send_email_template",
+      "readOnlyHint": false
+    },
+    {
+      "name": "send_otp",
+      "readOnlyHint": false
+    },
+    {
+      "name": "set_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_create_bucket",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_delete_bucket",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_delete_object",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_list_buckets",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_list_objects",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_sign_download",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_sign_upload",
+      "readOnlyHint": false
+    },
+    {
+      "name": "storage_usage",
+      "readOnlyHint": false
+    },
+    {
+      "name": "tenant_auth_status",
+      "readOnlyHint": false
+    },
+    {
+      "name": "testing_run_suite",
+      "readOnlyHint": false
+    },
+    {
+      "name": "update_function",
+      "readOnlyHint": false
+    },
+    {
+      "name": "update_project_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "update_rows",
+      "readOnlyHint": false
+    },
+    {
+      "name": "update_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "validate_project_connection",
+      "readOnlyHint": true
+    },
+    {
+      "name": "webhooks_create",
+      "readOnlyHint": false
+    },
+    {
+      "name": "webhooks_delete",
+      "readOnlyHint": false
+    },
+    {
+      "name": "webhooks_deliveries",
+      "readOnlyHint": false
+    },
+    {
+      "name": "webhooks_list",
+      "readOnlyHint": false
+    },
+    {
+      "name": "webhooks_list_event_types",
+      "readOnlyHint": false
+    },
+    {
+      "name": "webhooks_replay",
+      "readOnlyHint": false
+    },
+    {
+      "name": "webhooks_rotate_secret",
+      "readOnlyHint": false
+    },
+    {
+      "name": "webhooks_update",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workflow_get_guidance",
+      "readOnlyHint": true
+    },
+    {
+      "name": "workspace__acquire_lock",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__analyze_import_compatibility",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__apply_template",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__check_deployment_readiness",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__copy",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__create_checkpoint",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__create_directory",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__create_file",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__delete_checkpoint",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__delete_directory",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__delete_file",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__discover_tests",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__duplicate",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__file_exists",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_diagnostics",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_file_metadata",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_history",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_info",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_logs",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_operations",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_preview_status",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_project_context",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__get_tree",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__list_checkpoints",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__list_locks",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__list_sessions",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__list_templates",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__move",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__read_file",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__release_lock",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__rename",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__restart_preview",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__restore_checkpoint",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__search",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__start_preview",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__stop_preview",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__update_file",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace__upload_file",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace_import_archive",
+      "readOnlyHint": false
+    },
+    {
+      "name": "workspace_validate_archive",
+      "readOnlyHint": true
+    }
+  ]
+}

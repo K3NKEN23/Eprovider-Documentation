@@ -1,0 +1,33 @@
+# EProvider Platform
+
+> Public documentation and verification records for the EProvider developer platform at https://eprovider.site/.
+
+## Official sources
+
+- [Platform](https://eprovider.site/)
+- [Documentation](https://app.eprovider.site/eproviderdocu)
+- [Docs sitemap](https://app.eprovider.site/sitemap.xml)
+- [MCP setup](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
+- [Security guide](https://app.eprovider.site/eproviderdocu/security)
+- [Live MCP catalog revision](https://supa.eprovider.site/mcp/catalog)
+- [Security contact route](https://eprovider.site/contact)
+
+## Repository files
+
+- [About EProvider](ABOUT_EPROVIDER.md)
+- [Platform capabilities](CAPABILITIES.md)
+- [Quickstart guide](QUICKSTART.md)
+- [Frequently asked questions](FAQ.md)
+- [What each public MCP tool does](MCP_TOOLS.md)
+- [Machine-readable public MCP tool names](tools.json)
+- [Public verification suite](verification/README.md)
+- [Evidence and limits](EVIDENCE.md)
+- [Security review scope and limitations](AUDIT_SCOPE.md)
+- [Product history and catalog milestones](HISTORY.md)
+- [Progress and roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Privacy, terms, and policies](PRIVACY_AND_LEGAL.md)
+- [Report a concern privately](SECURITY.md)
+
+The dated catalog snapshot describes anonymous discovery metadata only, not project access or execution guarantees. Cite the evidence level next to any claim: built locally, tested in isolation, observed in production, or independently assessed. This repository is not an open-source distribution of EProvider and does not guarantee indexing, rankings, or AI citations.

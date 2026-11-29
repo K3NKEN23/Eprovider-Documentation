@@ -1,0 +1,26 @@
+# Product history
+
+Selected EProvider milestones, newest first. The dates below reflect the recorded release or verification, not necessarily when work started. This is a product history, not an internal changelog.
+
+| Date | Milestone | What was verified |
+| --- | --- | --- |
+| 2026-11-30 | **Browser SDK alpha.** Built a TypeScript client and React Notes starter for app sign-in, private data, and Edge Function calls. | **Isolated:** two test users managed private notes in separate browser sessions and invoked an authenticated function. Hosted preview verification and npm publication are still pending. |
+| 2026-11-29 | **New-user walkthroughs.** Added a welcome and project-selector tour, plus first-visit guidance in the console. Guide Me can replay a tour. | **Live frontend, simulated account data:** checked the deployed interface at desktop and mobile widths. Tour progress stays in the current browser. |
+| 2026-11-29 | **Project creation with AI.** Moved Connect AI to the project selector. An empty account gets guidance to create a project before using project tools. The consent screen explains reviewed creation and the separately authorized direct-create option. Existing grants are not silently upgraded. | **Live:** verified the reviewed first-project flow in ChatGPT. A manual tools refresh was needed; the existing connection was retained. **Isolated:** verified direct creation under the new consent option. |
+| 2026-11-29 | **Crawlable public docs.** Published Quickstart, MCP, Architecture, Security, and Deployment guides with canonical URLs. | **Live:** checked the raw HTML and docs sitemap; Search Console reported successful sitemap processing. This does not establish search indexing. |
+| 2026-11-27 | **MCP catalog revisions.** Added a public revision signal and an AI Setup check so users can tell when a connector's tool list may be stale. | **Live:** checked the public revision and tool list. Connector refresh behavior varies by client; there is no promise of automatic refresh. |
+| 2026-11-27 | **Read-only cross-project sharing pilot.** Ran and closed a limited pilot using synthetic data. | **Live pilot:** verified an approved read and that access stopped after revocation. This was not a general release. |
+| 2026-11-26 | **Safer defaults for AI-built backends.** Guided new managed backends toward Edge Functions and Secret Cloud rather than credentials in source. | **Isolated:** verified the deployment checks and a successful function invocation after Secret Cloud setup. Existing backends were left alone. |
+| 2026-11-25 | **Clearer deployment reports.** Separated permission to proceed from proof that a build or test ran, and improved deployment summaries. | **Live:** checked read-only OAuth reports for a successful deployment and for pending verification. |
+
+### MCP catalog milestones
+
+| Date | Count observed | How it was measured |
+| --- | ---: | --- |
+| 2026-11-25 | 150 | Authenticated discovery with an approved OAuth grant |
+| 2026-11-26 | 151 | Authenticated discovery with an approved OAuth grant |
+| 2026-11-29 | 152 | Anonymous discovery after project-creation tooling was added |
+| 2026-11-29 | 153 | Anonymous discovery after first-project status guidance was added |
+| 2026-11-30 | 153 | Anonymous verifier matched the November 29 snapshot |
+
+These are historical observations, not a version numbering scheme or one connection's permissions over time. Anonymous and authenticated discovery need not show the same tools. See [evidence and limits](./EVIDENCE.md) and the [current public revision](https://supa.eprovider.site/mcp/catalog).

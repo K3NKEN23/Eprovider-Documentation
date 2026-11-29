@@ -1,0 +1,40 @@
+# Frequently Asked Questions
+
+## What is EProvider?
+EProvider is a proprietary hosted full-stack development and hosting platform at [eprovider.site](https://eprovider.site/) that combines workspaces, Postgres databases, authentication, storage, Edge Functions, Secret Cloud, and deployment.
+
+## Is EProvider an AI model?
+No. EProvider is a developer and hosting platform. You connect external AI assistants (such as Claude, ChatGPT, Codex, or Gemini) to your EProvider projects over the Model Context Protocol (MCP).
+
+## Can EProvider connect to ChatGPT?
+Yes. You can connect ChatGPT (custom MCP server with OAuth) and Codex CLI using the MCP URL shown in **Connect AI**.
+
+## Can EProvider connect to Claude?
+Yes. You can connect Claude web/desktop custom connectors and Claude Code CLI using the OAuth MCP endpoint.
+
+## Can EProvider connect to Gemini?
+Yes. You can connect Gemini Connected Apps (where supported by your Google account/region) and Gemini CLI using the OAuth MCP setup instructions.
+
+## Can I use EProvider without AI?
+Yes. Every project can be built and managed manually through the browser console (Code Editor, Table Editor, Schema & RLS, Migrations, Edge Functions, Secret Cloud, and Deployments).
+
+## Can I build full-stack applications?
+Yes. Projects support React/Vite/TypeScript frontends, SSR frameworks, per-project Postgres schemas, built-in app authentication, file storage, and TypeScript Edge Functions.
+
+## Can I connect an existing project?
+Yes. Where import is enabled, you can connect a GitHub repository or import a ZIP archive and inspect compatibility before deploying.
+
+## Can I use a locally developed application with EProvider?
+Yes. You can develop locally with your own editor, sync via GitHub or workspace tools, and connect to your project's public REST, Auth, Storage, and Edge Function endpoints.
+
+## Is EProvider open source?
+No. EProvider is a proprietary hosted platform. This repository is a public transparency and developer reference repository.
+
+## What does the public repository contain?
+It contains public documentation, the machine-readable anonymous MCP tool snapshot (`tools.json`), sanitized verification records, and MIT-licensed public catalog verification scripts (`verification/`).
+
+## Does discovering an MCP tool grant permission to execute it?
+No. Anonymous discovery (`tools/list`) only advertises tool names and advisory hints. Actual execution requires authentication, OAuth consent, project ownership/permissions, and any applicable feature or plan gates.
+
+## What is the current availability of the SDK and CLI?
+The browser TypeScript SDK is in **local alpha** (not yet published to npm), and the dedicated Developer CLI is **planned** (see [ROADMAP.md](./ROADMAP.md)).

@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-30",
+  "assessment_type": "AI-assisted limited verification; not an independent security audit",
+  "snapshot_date": "2026-11-29",
+  "catalog_comparison": {
+    "scope": "connected ChatGPT tool registry versus supplied public snapshot; names only",
+    "snapshot_count": 153,
+    "connected_count": 153,
+    "missing_count": 0,
+    "unexpected_count": 0,
+    "duplicate_count": 0,
+    "status": "PASS"
+  },
+  "live_read_only_calls": {
+    "attempted": 2,
+    "passed": 2,
+    "failed": 0,
+    "not_executed": 151,
+    "checks": [
+      {
+        "tool": "get_project_setup_status",
+        "status": "PASS",
+        "scope": "response-level smoke check"
+      },
+      {
+        "tool": "get_current_project",
+        "status": "PASS",
+        "scope": "response-level smoke check"
+      }
+    ]
+  },
+  "local_supplied_tests": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "node": "22.16.0",
+    "scope": "supplied source-evidence tests; not all included in public release"
+  },
+  "anonymous_catalog_verification": {
+    "status": "INCONCLUSIVE",
+    "reason": "Verifier did not complete successfully in the review environment; public endpoint revision and live annotations were not independently confirmed."
+  },
+  "security_assurance": "NOT ESTABLISHED",
+  "state_changes_performed": false,
+  "customer_rows_read": false,
+  "production_changes_performed": false
+}

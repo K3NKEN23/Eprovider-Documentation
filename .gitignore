@@ -1,0 +1,41 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Local config & editor state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs, exports & backups
+*.log
+logs/
+*.sql
+*.dump
+*.bak
+*.backup
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.rar
+
+# Build & dependency artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Private reports & internal evidence
+*PRIVATE*
+*CONFIDENTIAL*
+source-evidence/
+tmp/
+temp/

@@ -1,0 +1,13 @@
+{
+  "scope": "anonymous_discovery_only",
+  "descriptors": [
+    {
+      "name": "example_list_items",
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "example_create_item",
+      "annotations": { "readOnlyHint": false }
+    }
+  ]
+}

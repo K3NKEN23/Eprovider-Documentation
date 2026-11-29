@@ -1,0 +1,209 @@
+# MCP tool catalog: what each tool does
+
+This is a human-readable companion to the [155-tool anonymous snapshot](./tools.json), reviewed on **2026-11-30**. Names match what the public server advertised. A tool being listed is not permission to call it, proof that it will work, or a statement that its results are safe to share. Tools can be gated by consent, project access, plan, maintenance, or runtime prerequisites. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
+
+**Impact labels** describe what to expect if an authorized call succeeds, not security classifications or OAuth scopes. **Inspect** means the primary purpose is to return information; results can contain private data, logs, or code. **Manage** means it can change settings, data, or session state. **Sensitive** means use extra care: the action can handle credentials, grant temporary access, transfer information, send messages, execute code, delete data, or change what is live. Confirm the destination and intended impact before consequential actions. This guide intentionally omits invocation recipes, internal enforcement details, and unpublished tools.
+
+## Project and platform context
+
+These tools help an assistant understand which project it is working on and what is supported before it proposes changes. They do not grant additional project access.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `api__list_endpoints` | Inspect | Lists documented EProvider API endpoints by service or audience. |
+| `api__resolve_endpoint` | Inspect | Looks up the canonical address for a documented API operation. |
+| `clear_project_selection` | Manage | Clears the session's explicit project choice and returns to its default. |
+| `create_project` | Manage | Requests or creates an empty personal project according to the owner's consent choice. |
+| `documentation_read` | Inspect | Reads public platform guides or paginates the connection's live MCP tool reference. |
+| `get_current_project` | Inspect | Shows the project currently selected for the connection. |
+| `get_engineering_standards` | Inspect | Fetches EProvider's coding and architecture guidance. |
+| `get_mcp_connection_status` | Inspect | Reports connection status and selected project identity for the active MCP session. |
+| `get_platform_capabilities` | Inspect | Summarizes platform support and limitations; not a live entitlement check. |
+| `get_project_config` | Inspect | Returns app connection metadata for the authorized project. |
+| `get_project_context` | Inspect | Summarizes the project's architecture, data model, functions, and deployment state. |
+| `get_project_setup_status` | Inspect | Indicates whether the connection is ready for project work or needs initial setup. |
+| `list_projects` | Inspect | Lists projects visible to the connection, not every project on the account. |
+| `project_get_handover_summary` | Inspect | Summarizes project status and decisions for the next developer or assistant. |
+| `search_projects` | Inspect | Searches the connection's authorized project list. |
+| `select_project` | Manage | Selects an already-authorized project for subsequent session work. |
+| `validate_project_connection` | Inspect | Checks supported project connection components and reports their observed status. |
+| `workflow_get_guidance` | Inspect | Recommends next steps based on app type and available evidence; does not execute them. |
+| `security_scan_project` | Inspect | Reports possible project security issues. A clean result is not a certification. |
+
+## Database and migrations
+
+Typed row tools handle everyday data work. Migration tools separate review from schema changes. Backup and restore availability must be checked on the actual connection.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `database_create_backup` | Sensitive | Requests a snapshot of the authorized project's schema and data, when available. |
+| `database_restore_backup` | Sensitive | Requests restoring project data and schema to a verified backup, when available; can replace current state. |
+| `delete_rows` | Sensitive | Deletes matching rows in the authorized table. |
+| `describe_table` | Inspect | Returns table structure and key relationships. |
+| `insert_row` | Manage | Adds a row to an authorized table. |
+| `list_tables` | Inspect | Lists project tables and estimated row counts. |
+| `migration_apply` | Sensitive | Applies a reviewed migration draft when the execution policy permits it. |
+| `migration_convert` | Inspect | Suggests a tenant-compatible rewrite of an external SQL migration. |
+| `migration_discard_draft` | Manage | Removes an unapplied migration draft. |
+| `migration_history` | Inspect | Lists the project's migration drafts and recorded application states. |
+| `migration_import` | Manage | Registers existing migration content as a reviewable draft. |
+| `migration_preflight` | Inspect | Checks migration policy without executing SQL. |
+| `migration_propose` | Manage | Saves a new migration draft for review without applying it. |
+| `migration_rollback` | Sensitive | Requests a recorded migration reversal when a rollback is defined and allowed. |
+| `migration_validate` | Inspect | Checks a candidate migration for syntax and tenant policy compatibility. |
+| `run_sql` | Sensitive | Runs a restricted project SQL operation when enabled; prefer typed data tools. |
+| `select_rows` | Inspect | Reads rows from an authorized table; results can contain private data. |
+| `update_rows` | Manage | Changes existing rows in an authorized table. |
+
+## Edge Functions, app auth, and secrets
+
+Functions run project backend logic. App-user authentication is separate from platform sign-in. Secret metadata is distinct from secret values; protect any new credentials returned by credential management.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `create_function` | Manage | Registers a new Edge Function and its source. |
+| `create_secret` | Sensitive | Adds private configuration to a function's secret store. |
+| `delete_function` | Sensitive | Removes a function and its associated version history and resources. |
+| `delete_function_secret` | Sensitive | Removes a function-specific secret; dependent code may stop working. |
+| `delete_secret` | Sensitive | Removes a project-wide secret. |
+| `deploy_function` | Sensitive | Builds and activates a version of an Edge Function. |
+| `enable_tenant_auth` | Manage | Sets up end-user authentication for the project. |
+| `generate_project_keys` | Sensitive | Issues or rotates project API credentials, which must be handled privately. |
+| `get_function` | Inspect | Shows function metadata and source for review. |
+| `get_logs` | Inspect | Reads recent execution logs for a function. Handle them as private. |
+| `list_functions` | Inspect | Lists the project's Edge Functions. |
+| `list_secrets` | Inspect | Lists project secret metadata, not secret values. |
+| `rollback_function` | Sensitive | Restores a previously deployed function version as active. |
+| `rotate_project_secret` | Sensitive | Re-encrypts an existing project secret without returning its value. This does not replace the original provider credential. |
+| `rotate_secret` | Sensitive | Re-encrypts a function-scoped secret without returning its value. |
+| `set_secret` | Sensitive | Creates or replaces a project secret for authorized backend use. |
+| `tenant_auth_status` | Inspect | Shows whether end-user authentication has been provisioned for the project. |
+| `update_function` | Manage | Saves new function source without deploying it. |
+| `update_project_secret` | Sensitive | Replaces the value of an existing project secret. |
+| `update_secret` | Sensitive | Replaces the value of an existing function-specific secret. |
+
+## Deployment and tests
+
+Inspecting a workspace, queuing a preview, and making a release live are different actions. A preflight report is not evidence that a test or build actually ran.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `deployment_artifacts` | Inspect | Reports artifact checks for missing or unsuitable build output. |
+| `deployment_cancel` | Manage | Requests cancellation of a queued or running build. |
+| `deployment_create_site` | Manage | Reserves a site name for the project. |
+| `deployment_deploy` | Sensitive | Queues a project build for the selected deployment target, subject to publish policy. |
+| `deployment_events` | Inspect | Shows recorded deployment phases and outcomes. |
+| `deployment_explain` | Inspect | Summarizes the observed deployment result and suggests next steps. |
+| `deployment_get` | Inspect | Shows the status and recorded details of one deployment. |
+| `deployment_inspect` | Inspect | Checks repository structure and likely build requirements. |
+| `deployment_list` | Inspect | Lists recent deployments for the project. |
+| `deployment_list_sites` | Inspect | Lists the production site reserved for the project, if any. |
+| `deployment_logs` | Inspect | Returns deployment logs; handle them as private. |
+| `deployment_manifest` | Inspect | Shows recorded framework, build plan, and artifact information. |
+| `deployment_plan` | Inspect | Returns a proposed build plan with warnings and blockers. |
+| `deployment_preflight` | Inspect | Reports whether policy permits the next step without running the build or tests. |
+| `deployment_promote` | Sensitive | Makes an eligible release live when policy and approval allow it. |
+| `deployment_releases` | Inspect | Lists available site releases and identifies the active one. |
+| `deployment_rollback` | Sensitive | Makes a previous eligible release live again. |
+| `deployment_status` | Inspect | Reports deployment service and job state. |
+| `deployment_validate_production` | Inspect | Reports production readiness and checks that lack evidence. |
+| `testing_run_suite` | Sensitive | Requests supported isolated test execution when available; it is not a general shell. |
+
+## Workspace, GitHub, and imports
+
+Workspace tools operate on project files. File edits and preview actions may change project state. GitHub export is an external transfer, and archive replacement can replace many files at once.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `github__detect_divergence` | Inspect | Checks whether the workspace and linked repository have independently changed. |
+| `github__export_repo` | Sensitive | Exports the workspace to an authorized GitHub repository. Review the destination and visibility first. |
+| `github__get_link` | Inspect | Shows which GitHub repository is linked to the project. |
+| `github_import_repository` | Sensitive | Synchronizes code from the linked repository into the project workspace. |
+| `scaffold_eprovider_folder` | Inspect | Returns a suggested project layout without writing it. |
+| `workspace__acquire_lock` | Manage | Takes an editing lock to coordinate changes. |
+| `workspace__analyze_import_compatibility` | Inspect | Reports likely app structure and compatibility concerns without running a build. |
+| `workspace__apply_template` | Manage | Adds files from a supported starter template. |
+| `workspace__check_deployment_readiness` | Inspect | Reports structural deployment blockers without building the app. |
+| `workspace__copy` | Manage | Copies a file to a new workspace path. |
+| `workspace__create_checkpoint` | Manage | Saves a workspace checkpoint for later recovery. |
+| `workspace__create_directory` | Manage | Creates a folder in the project workspace. |
+| `workspace__create_file` | Manage | Creates a new workspace file. |
+| `workspace__delete_checkpoint` | Sensitive | Removes a saved recovery point without deleting active workspace files. |
+| `workspace__delete_directory` | Sensitive | Removes a workspace directory and, when requested, its contents. |
+| `workspace__delete_file` | Sensitive | Deletes a workspace file. |
+| `workspace__discover_tests` | Inspect | Identifies likely test suites without executing project code. |
+| `workspace__duplicate` | Manage | Creates a copy of a file next to the original. |
+| `workspace__file_exists` | Inspect | Checks whether a file or folder exists. |
+| `workspace__get_diagnostics` | Inspect | Summarizes current build, type, and runtime diagnostics. |
+| `workspace__get_file_metadata` | Inspect | Shows basic file size and version information without returning its contents. |
+| `workspace__get_history` | Inspect | Lists recorded workspace or file revisions. |
+| `workspace__get_info` | Manage | Shows workspace metadata and can initialize a missing workspace. |
+| `workspace__get_logs` | Inspect | Reads development-preview logs for troubleshooting. |
+| `workspace__get_operations` | Inspect | Lists recent workspace actions and outcomes. |
+| `workspace__get_preview_status` | Inspect | Checks the preview state without starting it. |
+| `workspace__get_project_context` | Inspect | Reports likely app roots, framework, and backend dependencies without executing source. |
+| `workspace__get_tree` | Inspect | Shows the workspace file and folder hierarchy. |
+| `workspace__list_checkpoints` | Inspect | Lists saved workspace recovery points. |
+| `workspace__list_locks` | Inspect | Shows active coordination locks in the workspace. |
+| `workspace__list_sessions` | Inspect | Shows active editor or assistant sessions for the project. |
+| `workspace__list_templates` | Inspect | Lists the starter templates available to the workspace. |
+| `workspace__move` | Manage | Moves a file to another workspace location. |
+| `workspace__read_file` | Inspect | Returns authorized file contents; they may contain private project material. |
+| `workspace__release_lock` | Manage | Releases an editing lock held by the caller. |
+| `workspace__rename` | Manage | Renames or moves a workspace file. |
+| `workspace__restart_preview` | Sensitive | Restarts the workspace development server and can execute project code. |
+| `workspace__restore_checkpoint` | Sensitive | Restores files from a previous workspace checkpoint. |
+| `workspace__search` | Inspect | Finds workspace paths matching a search. |
+| `workspace__start_preview` | Sensitive | Starts or reuses a development preview that may execute project code. |
+| `workspace__stop_preview` | Manage | Stops the development preview without deleting workspace files. |
+| `workspace__update_file` | Manage | Saves new contents to an existing workspace file. |
+| `workspace__upload_file` | Manage | Saves supplied file content into a new workspace file. |
+| `workspace_import_archive` | Sensitive | Requests workspace replacement from a validated archive when available; a recovery point is required. |
+| `workspace_validate_archive` | Inspect | Examines an archive and reports compatibility and safety checks without importing it. |
+
+## Storage
+
+Storage links can carry temporary access. Treat both upload and download links as private and share them only with the intended recipient.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `storage_create_bucket` | Manage | Creates a private bucket for project files. |
+| `storage_delete_bucket` | Sensitive | Removes a project bucket only when it is empty. |
+| `storage_delete_object` | Sensitive | Removes an object from project storage. |
+| `storage_list_buckets` | Inspect | Lists project buckets and their configured limits. |
+| `storage_list_objects` | Inspect | Lists objects in an authorized project bucket. |
+| `storage_sign_download` | Sensitive | Issues temporary download access to an eligible stored file. |
+| `storage_sign_upload` | Sensitive | Reserves an upload and issues temporary upload access; it does not transfer the file by itself. |
+| `storage_usage` | Inspect | Shows measured storage use and the project's applicable quota. |
+
+## Email and webhooks
+
+These tools connect projects to external recipients or endpoints. Review recipients, destinations, and event data before sending or enabling delivery.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `check_email_health` | Inspect | Checks whether the configured email service responds. |
+| `email_confirm_sender` | Manage | Confirms ownership of a configured sender before enabling sending. |
+| `email_connect` | Manage | Configures a project sender when the feature is available. |
+| `email_connect_domain` | Manage | Attaches a sending domain and returns its verification requirements. |
+| `email_delete_template` | Manage | Removes a saved email template. |
+| `email_disconnect` | Manage | Turns off project email sending. |
+| `email_domain_status` | Inspect | Shows the sending domain's verification state. |
+| `email_get_config` | Inspect | Shows sender configuration, verification, and sending usage. |
+| `email_list_logs` | Inspect | Lists recorded email activity and delivery results; may include recipient information. |
+| `email_list_templates` | Inspect | Lists the project's saved email templates. |
+| `email_save_template` | Manage | Creates or updates a reusable email template. |
+| `email_verify_domain` | Manage | Checks ownership records and updates the sending domain's verification status. |
+| `email_verify_sender` | Sensitive | Sends a verification message to the configured sender. |
+| `get_email_status` | Inspect | Looks up a previous message's recorded delivery status. |
+| `send_email` | Sensitive | Sends a transactional message from the project's verified sender. |
+| `send_email_template` | Sensitive | Sends a message using a saved template and supplied data. |
+| `send_otp` | Sensitive | Sends a one-time-code email through the project's email service. |
+| `webhooks_create` | Sensitive | Registers an external event destination and issues a signing secret. |
+| `webhooks_delete` | Sensitive | Removes a webhook and its delivery history. |
+| `webhooks_deliveries` | Inspect | Shows recorded delivery attempts and failures. |
+| `webhooks_list` | Inspect | Lists project webhook endpoints and their latest delivery state. |
+| `webhooks_list_event_types` | Inspect | Lists the event types available for subscription. |
+| `webhooks_replay` | Sensitive | Schedules another attempt for a recorded delivery. |
+| `webhooks_rotate_secret` | Sensitive | Replaces a webhook signing secret and issues the new credential. |
+| `webhooks_update` | Sensitive | Changes a webhook destination, event subscriptions, or enabled state. |

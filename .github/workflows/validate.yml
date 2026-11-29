@@ -1,0 +1,155 @@
+name: Validate public transparency repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Enforce public-release file allowlist
+        run: |
+          node - <<'EOF'
+          import { readdirSync, lstatSync } from "node:fs";
+          import path from "node:path";
+
+          const ALLOWED_FILES = new Set([
+            ".gitignore",
+            ".github/workflows/validate.yml",
+            ".github/workflows/secret-scan.yml",
+            ".github/ISSUE_TEMPLATE/bug_report.md",
+            ".github/ISSUE_TEMPLATE/docs_issue.md",
+            ".github/ISSUE_TEMPLATE/feature_request.md",
+            "README.md",
+            "ABOUT_EPROVIDER.md",
+            "CAPABILITIES.md",
+            "QUICKSTART.md",
+            "FAQ.md",
+            "MCP_TOOLS.md",
+            "EVIDENCE.md",
+            "AUDIT_SCOPE.md",
+            "HISTORY.md",
+            "ROADMAP.md",
+            "CHANGELOG.md",
+            "CONTRIBUTING.md",
+            "SECURITY.md",
+            "PRIVACY_AND_LEGAL.md",
+            "LICENSE-CC-BY-4.0.txt",
+            "LICENSE-MIT.txt",
+            "tools.json",
+            "llms.txt",
+            "verification/README.md",
+            "verification/verify-mcp-catalog.mjs",
+            "verification/verify-mcp-catalog.test.mjs",
+            "verification/fixtures/catalog-fixture.json",
+            "verification/MCP_VERIFICATION_2026-11-30.md",
+            "verification/mcp-verification-2026-11-30.json",
+          ]);
+
+          const found = [];
+          function walk(dir) {
+            for (const entry of readdirSync(dir)) {
+              if (entry === ".git") continue;
+              const full = path.join(dir, entry);
+              const rel = path.relative(".", full).replace(/\\/g, "/");
+              const st = lstatSync(full);
+              if (st.isSymbolicLink()) throw new Error(`Symlink not allowed: ${rel}`);
+              if (st.isDirectory()) walk(full);
+              else found.push(rel);
+            }
+          }
+          walk(".");
+
+          const unexpected = found.filter((f) => !ALLOWED_FILES.has(f));
+          if (unexpected.length) {
+            throw new Error(`Unexpected files outside public allowlist:\n${unexpected.join("\n")}`);
+          }
+          console.log(`Allowlist check passed (${found.length} files).`);
+          EOF
+
+      - name: Validate JSON, catalog snapshot, MCP_TOOLS coverage, and relative links
+        run: |
+          node - <<'EOF'
+          import { readFileSync, existsSync, readdirSync } from "node:fs";
+          import path from "node:path";
+
+          for (const jf of [
+            "tools.json",
+            "verification/fixtures/catalog-fixture.json",
+            "verification/mcp-verification-2026-11-30.json",
+          ]) {
+            JSON.parse(readFileSync(jf, "utf8"));
+          }
+
+          const tools = JSON.parse(readFileSync("tools.json", "utf8"));
+          if (tools.tool_count !== tools.tools.length) {
+            throw new Error(`tools.json tool_count (${tools.tool_count}) !== tools.length (${tools.tools.length})`);
+          }
+          const catalogNames = tools.tools.map((t) => t.name);
+          const catalogSet = new Set(catalogNames);
+          if (catalogSet.size !== catalogNames.length) {
+            throw new Error("Duplicate tool names found in tools.json");
+          }
+
+          const mcpDocs = readFileSync("MCP_TOOLS.md", "utf8");
+          const docRows = [...mcpDocs.matchAll(/^\|\s*`([a-zA-Z0-9_-]+)`\s*\|/gm)].map((m) => m[1]);
+          const seenDoc = new Set();
+          const duplicateDocs = [];
+          for (const name of docRows) {
+            if (seenDoc.has(name)) duplicateDocs.push(name);
+            seenDoc.add(name);
+          }
+          if (duplicateDocs.length) {
+            throw new Error(`Duplicate tools in MCP_TOOLS.md: ${duplicateDocs.join(", ")}`);
+          }
+          const missingTools = catalogNames.filter((n) => !seenDoc.has(n));
+          if (missingTools.length) {
+            throw new Error(`Tools missing from MCP_TOOLS.md: ${missingTools.join(", ")}`);
+          }
+          const unexpectedDocs = [...seenDoc].filter((n) => !catalogSet.has(n));
+          if (unexpectedDocs.length) {
+            throw new Error(`Unexpected tools in MCP_TOOLS.md not in tools.json: ${unexpectedDocs.join(", ")}`);
+          }
+
+          const mdFiles = [];
+          function walkMd(dir) {
+            for (const e of readdirSync(dir, { withFileTypes: true })) {
+              if (e.name === ".git" || e.name === ".github") continue;
+              const p = path.join(dir, e.name);
+              if (e.isDirectory()) walkMd(p);
+              else if (e.name.endsWith(".md")) mdFiles.push(p);
+            }
+          }
+          walkMd(".");
+
+          const linkRe = /\[[^\]]*\]\((\.[^)#\s]+)(?:#[^)]*)?\)/g;
+          const broken = [];
+          for (const f of mdFiles) {
+            const text = readFileSync(f, "utf8");
+            for (const m of text.matchAll(linkRe)) {
+              const target = path.resolve(path.dirname(f), m[1]);
+              if (!existsSync(target)) broken.push(`${f} -> ${m[1]}`);
+            }
+          }
+          if (broken.length) {
+            throw new Error(`Broken relative links:\n${broken.join("\n")}`);
+          }
+          console.log(`Validated ${tools.tool_count} tools and ${mdFiles.length} Markdown files.`);
+          EOF
+
+      - name: Run public verifier unit tests
+        run: node --test verification/verify-mcp-catalog.test.mjs

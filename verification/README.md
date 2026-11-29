@@ -1,0 +1,28 @@
+# Public MCP catalog verification
+
+Run from this repository's root using Node.js 22 or later. No package install, API keys, or EProvider account is required.
+
+The verification scripts in this folder are [MIT-licensed](../LICENSE-MIT.txt). This guide is covered by [CC BY 4.0](../LICENSE-CC-BY-4.0.txt).
+
+```sh
+node --test verification/verify-mcp-catalog.test.mjs
+node verification/verify-mcp-catalog.mjs
+```
+
+## What `verify-mcp-catalog.mjs` checks
+
+- Makes one anonymous `GET /mcp/catalog` and one anonymous JSON-RPC `tools/list` request to `https://supa.eprovider.site/mcp`.
+- Rejects redirects (`redirect: "error"`), omits credentials, enforces a 10-second timeout, and caps response size at 2 MiB.
+- Computes the descriptor SHA-256 revision in memory and compares tool names and advisory `readOnlyHint` values against [`tools.json`](../tools.json).
+- Exit codes: **0** match, **1** catalog changed, **2** verification failed (including inconsistent replies during a rollout).
+
+A match proves what the anonymous discovery endpoint advertised at the time of the check. It does not grant access or prove that any individual account can execute a tool.
+
+## Anonymous vs. authenticated catalog revisions
+
+- **Anonymous discovery (`/mcp/catalog` and unauthenticated `tools/list`):** Computes its SHA-256 `revision` over single-project anonymous wire descriptors (`tools.json`).
+- **Authenticated `documentation_read` (`reference/mcp-tools`):** Computes `catalog.revision` over the active connection's wire descriptors. On multi-project OAuth connections, descriptors include a `project_id` input parameter and multi-project selection guidance, so `catalog.revision` intentionally differs from the anonymous snapshot revision even when both advertise the exact same 155 tool names.
+
+## Supplementary verification records
+
+- [Connected ChatGPT limited verification (2026-11-30)](./MCP_VERIFICATION_2026-11-30.md) ([JSON](./mcp-verification-2026-11-30.json))
