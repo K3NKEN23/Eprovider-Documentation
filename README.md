@@ -1,21 +1,16 @@
 <div align="center">
 
-# EProvider
+![EProvider — Build, Deploy, and Integrate in Just Chat. AI-connected full-stack development and hosting.](./assets/hero.svg)
 
-### Build, Deploy, and Integrate in Just Chat.
+# EProvider — AI-connected full-stack development and hosting
 
-**AI-connected full-stack development and hosting**
+**Build in your browser. Connect your preferred AI assistant. Deploy from the same project.**
 
-Build in your browser. Connect your preferred AI assistant. Deploy from the same project.
+[**Get Started**](./QUICKSTART.md) · [Official Website](https://eprovider.site/) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [MCP Reference](./MCP_TOOLS.md)
 
-[Official Website](https://eprovider.site/) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [Quickstart](./QUICKSTART.md) · [MCP Reference](./MCP_TOOLS.md)
+**155 advertised MCP tools** · **AI-assisted and manual development** · **Public documentation, proprietary platform**
 
 </div>
-
-| MCP catalog | Development workflows | Platform ownership |
-| :---: | :---: | :---: |
-| **155 advertised tools** | **AI-assisted + manual** | **Proprietary hosted platform** |
-| [Explore tools](./MCP_TOOLS.md) | [Get started](./QUICKSTART.md) | [Public evidence](./EVIDENCE.md) |
 
 ## What is EProvider?
 
@@ -26,59 +21,37 @@ EProvider is a **proprietary hosted full-stack development and hosting platform*
 
 ## One project. Two ways to build.
 
-| AI-assisted development | Manual development |
-| --- | --- |
-| Connect a supported AI assistant through MCP. | Open the browser-based Code Editor. |
-| Review and authorize project permissions. | Manage your application's code and resources. |
-| Ask your assistant to help build, integrate, and prepare your application. | Edit, preview, and manage deployment directly. |
-| [Connect an AI assistant](https://app.eprovider.site/eproviderdocu/ai/mcp-guide) | [Open the quickstart](./QUICKSTART.md) |
+![User-facing workflow: connect, build, preview and deploy.](./assets/workflow.svg)
 
-```mermaid
-flowchart TD
-    A["Create or select a project"] --> B["AI assistant via MCP"]
-    A --> C["Browser workspace"]
-    B --> D["Review and authorize access"]
-    D --> E["Build and integrate"]
-    C --> E
-    E --> F["Preview and verify"]
-    F --> G["Review and deploy"]
-    classDef entry fill:#173047,stroke:#60a5fa,color:#ffffff
-    classDef stage fill:#1e293b,stroke:#94a3b8,color:#ffffff
-    classDef finish fill:#134e4a,stroke:#5eead4,color:#ffffff
-    class A,B,C entry
-    class D,E,F stage
-    class G finish
-```
+**AI-assisted:** Connect a compatible MCP client, review and authorize project access, then ask your assistant to help build and integrate your application.
 
-*User-facing development workflow; not an internal infrastructure or architecture diagram.*
+**Manual:** Open the browser workspace to edit code, manage resources, preview and deploy directly. You can switch between both workflows on the same project.
 
 Connecting an AI assistant does not automatically grant access to every project or publish an application. You choose the projects and permissions to authorize.
 
-## Platform capabilities
+[Connect an AI assistant](https://app.eprovider.site/eproviderdocu/ai/mcp-guide) · [Open the quickstart](./QUICKSTART.md)
 
-| Capability | What you can do |
-| --- | --- |
-| **Workspace & code editor** | Build and edit applications, use live previews, and switch between development modes. |
-| **Database** | Manage application tables and review database migrations. |
-| **Authentication** | Add application sign-up, sign-in, and sessions. |
-| **Edge Functions** | Develop and manage backend functionality. |
-| **Secret Cloud** | Manage private backend configuration and environment variables. |
-| **File storage** | Manage application files and storage buckets. |
-| **GitHub integration** | Connect repositories for supported synchronization and builds. |
-| **Deployment & monitoring** | Preview applications, inspect build logs, and manage releases. |
+*This diagram describes the user journey, not internal infrastructure.*
+
+## Everything in one platform
+
+![Nine platform capabilities: workspace, database, authentication, Edge Functions, Secret Cloud, deployment, GitHub, file storage and monitoring.](./assets/capabilities.svg)
+
+- **Workspace and code editor:** Build and edit applications with live previews and development modes.
+- **Database and authentication:** Manage application tables, review migrations, and add user sign-up, sign-in and sessions.
+- **Edge Functions and Secret Cloud:** Develop backend functionality and manage private configuration.
+- **GitHub and file storage:** Connect repositories for supported synchronization and builds, and manage application files.
+- **Deployment and monitoring:** Preview applications, inspect build logs and manage releases.
 
 [Explore all platform capabilities](./CAPABILITIES.md) · [View feature availability and roadmap](./ROADMAP.md)
 
 Availability depends on project permissions, plan limits, rollout status, and runtime prerequisites.
 
-## Connect your preferred AI assistant
+## Your AI. Your project. Your choice.
 
-| AI client | Documented connection options |
-| --- | --- |
-| **ChatGPT / Codex** | Custom MCP connector and Codex CLI |
-| **Claude** | Custom connectors and Claude Code |
-| **Gemini** | Supported connected-app configurations and Gemini CLI |
-| **Other MCP clients** | Compatible Streamable HTTP MCP clients with OAuth support |
+![Documented AI client options: ChatGPT and Codex, Claude and Gemini.](./assets/ai-clients.svg)
+
+**ChatGPT / Codex:** Custom MCP connectors and Codex CLI. **Claude:** Custom connectors and Claude Code. **Gemini:** Supported connected-app configurations and Gemini CLI. Other compatible Streamable HTTP MCP clients with OAuth support may also connect.
 
 Client availability depends on the provider, account, region, and supported MCP capabilities. See the [official MCP setup guide](https://app.eprovider.site/eproviderdocu/ai/mcp-guide) and [FAQ](./FAQ.md) for details.
 
