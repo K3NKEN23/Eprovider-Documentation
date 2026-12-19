@@ -51,6 +51,7 @@ jobs:
             "verification/generate-api.mjs",
             "verification/check-examples.mjs",
             "verification/task-manager.mjs",
+            "verification/task-manager-2026-12-19.json",
             "FAQ.md",
             "MCP_TOOLS.md",
             "EVIDENCE.md",
@@ -131,6 +132,7 @@ jobs:
           import path from "node:path";
 
           for (const jf of [
+            "verification/task-manager-2026-12-19.json",
             "verification/lookup-2026-12-19.json",
             "verification/reads-2026-12-19.json",
             "verification/checks-2026-12-19.json",

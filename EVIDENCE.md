@@ -4,6 +4,7 @@ Last updated **2026-12-19**. Each row records the date of its own check. These a
 
 | Capability | Verification method | Result | Verification scope | Date |
 | --- | --- | --- | --- | --- |
+| [Task Manager quickstart](./RESEARCH.md#task-manager-on-the-live-platform) | Fresh live project, [32 API requests](./verification/task-manager-2026-12-19.json) and editor preview | Session, task and report checks passed. All six cross-account operations returned zero rows. | Two users per check in one project. Build tested separately in isolation. | 2026-12-19 |
 | [Production MCP payloads](./verification/LOOKUP_2026-12-19.md) | Eight recorded project calls in four fresh chats and a matched local filesystem MCP reference | All four live answers correct. Root-only EProvider payloads fell from 8,897 to 3,322 tokens. The local reference used fewer tokens at both depths. | One task, explicit scope, no provider usage or cost figures | 2026-12-19 |
 | [Token measurements](./verification/CONTEXT_2026-12-19.md) | Isolated projects and 64 local model calls | Targeted context reduced total tokens 86.1% for lookups and 80.3% for edits. Both edit paths passed 8/16 on different cases. | Synthetic tasks, no hosted token or cost data | 2026-12-19 |
 | [Project activity](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure) | Candidate build with separate synthetic owners | Measured 16/16 events. A scoped connection stayed grouped after refresh. The other owner could not view the history. | Local payload counts and a separate synthetic provider test | 2026-12-19 |

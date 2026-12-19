@@ -4,6 +4,7 @@ Notable public repository updates and user-facing platform milestones.
 
 ## 2026-12-19
 
+- Verified the [Task Manager tutorial on a fresh live project](./RESEARCH.md#task-manager-on-the-live-platform). Published [32 API results](./verification/task-manager-2026-12-19.json) covering authentication, task changes, two-way user isolation and the report function, alongside separate preview and build observations.
 - Aligned the hosted and GitHub [Task Manager quickstart](./QUICKSTART.md), including a repeatable two-account isolation check, [API reference](./API.md), [OpenAPI file](./openapi.json) and [troubleshooting](./TROUBLESHOOTING.md).
 - Corrected [MCP examples](./MCP_EXAMPLES.md) and current-user authentication. Added live schema checks, public guide snapshots and expanded sitemap coverage. Moved benchmark detail to [Research and verification](./RESEARCH.md).
 

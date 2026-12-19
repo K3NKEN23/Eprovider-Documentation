@@ -22,6 +22,24 @@ For **TypeScript edits**, targeted context used **80.3% fewer local model tokens
 
 [Both charts and reproduction steps](./verification/CONTEXT_2026-12-19.md) · [Project activity and security checks](./verification/CHECKS_2026-12-19.md) · [Earlier payload benchmarks](./verification/ACE_EVIDENCE_2026-12-19.md)
 
+## Task Manager on the live platform
+
+On 19 December 2026 we followed the [Task Manager quickstart](./QUICKSTART.md) with a new template project. The database connected, the template tests passed and the authenticated `task-summary` function was ready. We saved the **Launch Board** heading and checked it in the editor preview.
+
+**Live API.** The [published check](./verification/task-manager.mjs) made 19 requests. We added 13 requests to check both directions of account isolation and the function’s handling of missing authentication and invalid input. The [32 recorded results](./verification/task-manager-2026-12-19.json) include expected rejections. Account labels A and B stand for two test users in the same project.
+
+| Check | Observed result |
+| --- | --- |
+| Sign up and sign in | Both registrations and A’s login returned 200. The current-user request identified A with an app token and returned 401 with the project key alone. |
+| Create, read, update and delete | A created one task (201), read it (200) and moved it from Backlog to Done (200). B created a separate task in In progress. Each owner deleted their own task and confirmed an empty result. |
+| Account isolation | Reading, editing and deleting the other user’s task returned 200 with **zero rows** in both directions. Each owner read back the original status before cleanup. A’s title also stayed unchanged. |
+| Edge Function | The function summarized the supplied rows correctly. A saw one completed task, B saw one open task and both saw zero overdue. Missing credentials and a project key alone each returned 403. Malformed `rows` with a valid login returned 400. |
+| Session lifecycle | Refresh rotated the token. Reusing the old token returned 401. All three logouts returned 200 and refreshing the logged-out session returned 401. |
+
+**Editor preview.** With a separate pair of test accounts, we submitted a task with the keyboard, changed its status to Done and reloaded. The saved status and one completed task appeared in the report. The second account started with an empty board. After adding a different task there, we signed back in as the first user and saw only the first task.
+
+**Build and release scope.** Both template tests, TypeScript checking and the Vite production build passed on an isolated copy of the saved source. We rechecked the source and lockfile against that copy. Public website deployment and post-release browser checks remain unverified. These results cover one project and one Edge Function. The function summarizes caller-supplied rows, so the database checks establish which rows each user could access.
+
 ## Documentation checks
 
 The [Task Manager check](./verification/task-manager.mjs) passed in an isolated instance with a fresh template project on 2026-12-19. The first run rejected a stale field with PGRST204. The corrected example uses `status` and sends `rows` to the report. The rerun checked signup, login, current user (200 with an app token and 401 with the key alone), private task creation, read, edit, summary, deletion, refresh rotation and logout. A second account received empty results when reading and editing the owner’s task. The owner’s title stayed unchanged.

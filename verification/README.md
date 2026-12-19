@@ -2,6 +2,10 @@
 
 ## Documentation checks
 
+For the [live Task Manager results](../RESEARCH.md#task-manager-on-the-live-platform), see the [sanitized request log](./task-manager-2026-12-19.json). To reproduce the 19 `tutorial` requests, follow the [quickstart](../QUICKSTART.md) in a **disposable project**. The script removes its tasks and signs out. Both test accounts remain. It is excluded from CI.
+
+The 13 `additional` requests were separate checks. To repeat them, call the report without credentials and with only the public key. While both accounts are signed in, send malformed `rows` as A, create an open task as B, and repeat the read and edit checks with the roles reversed. Attempt deletion as the other user for both tasks. Confirm both originals as their owners, check B’s report, then delete B’s row as B and confirm its removal. Finish the tutorial cleanup as A. Only use the two synthetic rows you created for this test.
+
 Use Node.js 22 from the repository root with public network access. No login or key is required for these read-only checks.
 
 ```sh
