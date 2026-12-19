@@ -6,6 +6,10 @@ For the [live Task Manager results](../RESEARCH.md#task-manager-on-the-live-plat
 
 The 13 `additional` requests were separate checks. To repeat them, call the report without credentials and with only the public key. While both accounts are signed in, send malformed `rows` as A, create an open task as B, and repeat the read and edit checks with the roles reversed. Attempt deletion as the other user for both tasks. Confirm both originals as their owners, check B’s report, then delete B’s row as B and confirm its removal. Finish the tutorial cleanup as A. Only use the two synthetic rows you created for this test.
 
+The separate `postRelease` section records a client integration test after publication. The two new users started with empty boards. Each created a task, retrieved their own list and ran the report. The first user also changed the task status. Both removed their rows and signed out. This follow-up used the template API client with the deployed origin in Node.js. It is outside the tutorial script and CI.
+
+## Read-only documentation checks
+
 Use Node.js 22 from the repository root with public network access. No login or key is required for these read-only checks.
 
 ```sh

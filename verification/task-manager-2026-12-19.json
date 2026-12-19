@@ -37,5 +37,39 @@
     ["tutorial","POST logout","B signup session",200,null],
     ["tutorial","POST logout","A signup session",200,null],
     ["tutorial","POST refresh","A after logout",401,null]
-  ]
+  ],
+  "postRelease": {
+    "completedUtc": "2026-12-19T16:39:25.538Z",
+    "scope": "Node.js integration using the template API client and published site origin, two new synthetic users",
+    "publicBrowser": "Signed-out page loaded and reloaded in Brave",
+    "staticHttpStatus": {"html": 200, "javascript": 200, "css": 200},
+    "hostingAudit": {"passed": 4, "warnings": 1, "failed": 0},
+    "preflightChecksPassed": ["POST signup","POST login","GET tasks","POST tasks","PATCH tasks","POST task-summary","DELETE tasks","POST logout"],
+    "columns": ["operation", "httpStatus"],
+    "observations": [
+      ["POST signup",200],
+      ["POST login",200],
+      ["GET tasks",200],
+      ["POST signup",200],
+      ["POST login",200],
+      ["GET tasks",200],
+      ["POST tasks",201],
+      ["POST tasks",201],
+      ["PATCH tasks",200],
+      ["GET tasks",200],
+      ["POST task-summary",200],
+      ["GET tasks",200],
+      ["POST task-summary",200],
+      ["DELETE tasks",200],
+      ["GET tasks",200],
+      ["DELETE tasks",200],
+      ["GET tasks",200],
+      ["POST logout",200],
+      ["POST logout",200],
+      ["POST logout",200],
+      ["POST logout",200]
+    ],
+    "testTasksRemoved": 2,
+    "sessionsLoggedOut": 4
+  }
 }

@@ -38,7 +38,11 @@ On 19 December 2026 we followed the [Task Manager quickstart](./QUICKSTART.md) w
 
 **Editor preview.** With a separate pair of test accounts, we submitted a task with the keyboard, changed its status to Done and reloaded. The saved status and one completed task appeared in the report. The second account started with an empty board. After adding a different task there, we signed back in as the first user and saw only the first task.
 
-**Build and release scope.** Both template tests, TypeScript checking and the Vite production build passed on an isolated copy of the saved source. We rechecked the source and lockfile against that copy. Public website deployment and post-release browser checks remain unverified. These results cover one project and one Edge Function. The function summarizes caller-supplied rows, so the database checks establish which rows each user could access.
+**Build and deployment.** Both template tests, TypeScript checking and the Vite production build passed on an isolated copy of the saved source. We checked that the source and lockfile still matched before publishing. EProvider marked the first deployment live after a 44-second build. In Brave, the public site showed the new heading and sign-in form on first load and reload. The HTML, JavaScript and CSS each returned 200. The hosting audit reported four passes, one response-header warning and zero failures. The warning remains open.
+
+**Post-release API test.** We matched the public bundle’s client configuration to the tested project. In Node.js we ran the template’s TypeScript API client with the live site’s origin and two new synthetic accounts. Both signed in, created tasks and read back only their own row. The first user moved a task to Done. Each report matched its input. Both owners removed their test rows and confirmed empty boards. All four signup and login sessions were logged out. The [release record](./verification/task-manager-2026-12-19.json) lists 21 requests and eight cross-origin preflights separately from the original 32 requests.
+
+**Limits.** The signed-in browser flow ran in the editor preview. Browser checks on the public domain covered the signed-out page. The post-release API test does not establish signed-in browser behavior. These results cover one project and one Edge Function. The function summarizes supplied rows, so the database checks establish which rows each user could access.
 
 ## Documentation checks
 
