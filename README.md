@@ -94,6 +94,16 @@ Try asking “Review the checkout on a phone. Where could a customer get stuck?�
 
 The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog now advertises **14 guides**, including Hallmark for new landing pages and UI UX Pro Max for design systems and charts. In three read-only trials on the same storefront, ChatGPT and Claude each retrieved the expected guide for dashboard planning, storefront design and button interaction. Claude needed a tool refresh. Cursor completed OAuth, but its agent quota blocked the trials. [See what the clients actually did](./verification/CHECKS_2026-12-19.md).
 
+## MCP payloads in production
+
+ChatGPT and Claude found the correct build command in all four live trials. When the file is at the project root, asking for just that directory can cut the amount of data returned. In this test, setting `depth: 1` reduced EProvider's two-call payload from **8,897 to 3,322 tokens (62.7% fewer)**.
+
+The local filesystem MCP reference used fewer payload tokens than EProvider at both depths. The counts cover tool arguments and results. Model usage and costs were unavailable.
+
+[![Recursive and root-only payloads. Local filesystem MCP used 8,141 and 2,173 tokens. Production EProvider used 8,897 and 3,322.](./verification/lookup-2026-12-19.svg)](./verification/LOOKUP_2026-12-19.md)
+
+[Compare the two servers and reproduce the measurements](./verification/LOOKUP_2026-12-19.md) · [What AI activity records](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure)
+
 ## Adaptive Context Engine research
 
 How much source does an assistant need? We compared a standard full-file MCP read with a targeted EProvider ACE read on isolated projects. Both used the same local model and synthetic tasks.

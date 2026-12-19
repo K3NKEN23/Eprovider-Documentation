@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-19",
+  "unit": "MCP payload tokens",
+  "encoding": "o200k_base",
+  "columns": [
+    "arguments",
+    "result"
+  ],
+  "task": "Confirm root package.json and report scripts.build",
+  "expected": "vite build",
+  "providerTokens": null,
+  "cost": null,
+  "snapshot": {
+    "fileCount": 94,
+    "pathsMatched": true,
+    "manifestMatched": true,
+    "stable": true
+  },
+  "production": [
+    {
+      "client": "ChatGPT",
+      "listing": "recursive",
+      "tree": [
+        26,
+        6436
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "matched": true
+    },
+    {
+      "client": "Claude",
+      "listing": "root",
+      "tree": [
+        30,
+        857
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "matched": true
+    },
+    {
+      "client": "Claude",
+      "listing": "recursive",
+      "tree": [
+        26,
+        6436
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "matched": true
+    },
+    {
+      "client": "ChatGPT",
+      "listing": "root",
+      "tree": [
+        30,
+        857
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "matched": true
+    }
+  ],
+  "reference": {
+    "server": "@modelcontextprotocol/server-filesystem@2.5.0",
+    "environment": "local",
+    "runsPerStrategy": 3,
+    "identicalCounts": true,
+    "rows": [
+      {
+        "listing": "directory_tree",
+        "tree": [
+          5,
+          6198
+        ],
+        "manifest": [
+          6,
+          1932
+        ],
+        "matched": true
+      },
+      {
+        "listing": "list_directory",
+        "tree": [
+          5,
+          230
+        ],
+        "manifest": [
+          6,
+          1932
+        ],
+        "matched": true
+      }
+    ]
+  },
+  "reconciliation": {
+    "previous": {
+      "events": 4,
+      "arguments": 118,
+      "results": 13040
+    },
+    "dashboard": {
+      "events": 12,
+      "arguments": 354,
+      "results": 37242
+    },
+    "controlled": {
+      "events": 8,
+      "arguments": 236,
+      "results": 24202
+    }
+  }
+}

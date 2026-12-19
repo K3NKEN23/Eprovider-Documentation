@@ -27,6 +27,10 @@ A match proves what the anonymous discovery endpoint advertised at the time of t
 
 - [Connected ChatGPT limited verification (2026-11-30)](./MCP_VERIFICATION_2026-11-30.md) ([JSON](./mcp-verification-2026-11-30.json))
 
+## Production MCP payloads
+
+The [build command comparison](./LOOKUP_2026-12-19.md) covers production activity and a separate local reference. [Recorded counts](./lookup-2026-12-19.json) include the eight live operations and their dashboard reconciliation. Run `node --test verification/lookup.test.mjs` offline to verify the numbers and graph. The optional [filesystem reference](./measure-filesystem.mjs) needs Node.js 24, pinned packages and a separate QA checkout.
+
 ## Adaptive Context Engine research
 
 - [Model token measurements, lookup and editing](./CONTEXT_2026-12-19.md) with [all attempts](./context-2026-12-19.json). Check totals and charts with `node --test verification/context.test.mjs`. Repeating inference requires a local model.

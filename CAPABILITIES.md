@@ -2,6 +2,7 @@
 
 A searchable overview of user-facing capabilities on the hosted EProvider platform. Availability can vary by plan, project permissions, and feature rollout status (see [Roadmap](./ROADMAP.md) and [Evidence and Limits](./EVIDENCE.md)).
 
+- **AI activity** lets project administrators review measured MCP arguments and results by client, connection and operation. Provider-reported usage appears separately when available. [Production measurements and limitations](./verification/LOOKUP_2026-12-19.md).
 - **AI-assisted development:** Connect compatible AI assistants over MCP to inspect project context, scaffold starters, propose migrations, manage Edge Functions, and check deployment readiness.
 - **MCP integration:** OAuth-authenticated MCP endpoint with per-project consent, read-only vs. write scopes, catalog revision tracking, and a guided workflow entry point (`workflow_get_guidance`).
 - **Project management:** Isolated projects with separate workspaces, schemas, API keys, sites, and role-based team access via Organizations.

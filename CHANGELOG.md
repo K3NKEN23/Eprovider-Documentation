@@ -4,6 +4,8 @@ Notable public repository updates and user-facing platform milestones.
 
 ## 2026-12-19
 
+- Verified AI activity in production with ChatGPT and Claude. The [matched lookup report](./verification/LOOKUP_2026-12-19.md) compares both tree depths with a separate local filesystem MCP server and includes per-call counts, a graph and a replay script. Direct clients supplied no billing data.
+
 - Updated the hosted [catalog snapshot](./tools.json) after 21 read-only hints changed. The 161 tool names stayed the same. Documented optional companion guides and native OAuth discovery.
 - Added [client and access checks](./verification/CHECKS_2026-12-19.md), including Claude's tool refresh, the Cursor quota limit and a scoped activity fix verified in isolation.
 - Published [two local inference comparisons](./verification/CONTEXT_2026-12-19.md) with all 64 attempts, both charts, failed edits and offline checks. Hosted cost savings remain unverified.
