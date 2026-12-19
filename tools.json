@@ -1,12 +1,12 @@
 {
-  "snapshot_date": "2026-11-30",
+  "snapshot_date": "2026-12-19",
   "source": "https://supa.eprovider.site/mcp",
   "method": "tools/list",
   "revision_source": "https://supa.eprovider.site/mcp/catalog",
   "scope": "anonymous_discovery_only",
   "note": "Read-only annotations are hints, not permissions or guarantees. Listing a tool does not grant access.",
-  "revision": "sha256:7017886069ca54b2da1634efbfbfb4d3b59c5aa63975244b2b6c8245bf0fd000",
-  "tool_count": 155,
+  "revision": "sha256:c1a01cc875203def4d4f198b766521e8833fceb313103d4846e8c93990c92b05",
+  "tool_count": 161,
   "tools": [
     {
       "name": "api__list_endpoints",
@@ -22,6 +22,10 @@
     },
     {
       "name": "clear_project_selection",
+      "readOnlyHint": false
+    },
+    {
+      "name": "configure_public_api_key",
       "readOnlyHint": false
     },
     {
@@ -257,6 +261,18 @@
       "readOnlyHint": false
     },
     {
+      "name": "github__pull",
+      "readOnlyHint": false
+    },
+    {
+      "name": "github__push",
+      "readOnlyHint": false
+    },
+    {
+      "name": "github__sync",
+      "readOnlyHint": false
+    },
+    {
       "name": "github_import_repository",
       "readOnlyHint": false
     },
@@ -371,6 +387,14 @@
     {
       "name": "set_secret",
       "readOnlyHint": false
+    },
+    {
+      "name": "skills_list",
+      "readOnlyHint": true
+    },
+    {
+      "name": "skills_read",
+      "readOnlyHint": true
     },
     {
       "name": "storage_create_bucket",

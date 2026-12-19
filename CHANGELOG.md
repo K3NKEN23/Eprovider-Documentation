@@ -2,6 +2,12 @@
 
 Notable public repository updates and user-facing platform milestones.
 
+## 2026-12-19
+
+- Added [six live template demos](./QUICKSTART.md) and a Task Manager walkthrough covering project creation, optional ChatGPT setup, preview and deployment.
+- Verified [161 public MCP tools](./tools.json), up from 155. The [tool guide](./MCP_TOOLS.md) now covers guide discovery and retrieval, GitHub pull, push and sync, and public key setup. No existing names or read-only hints changed.
+- Added the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md), the [original benchmark](./verification/MCP_TOKEN_BASELINE_2026-12-14.md), an independent mixed fixture, an adaptive byte comparison and CI checks.
+
 ## 2026-11-30
 - Updated public catalog snapshot (`tools.json`) and [MCP_TOOLS.md](./MCP_TOOLS.md) to **155 tools** after live catalog verification (`documentation_read`, `get_mcp_connection_status` added; `list_secrets` read-only hint updated).
 - Hardened public transparency repository: removed internal source excerpts and moved public catalog verification to [`verification/`](./verification/README.md) with synthetic fixture tests.

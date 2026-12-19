@@ -5,6 +5,10 @@
 ## Official sources
 
 - [Platform](https://eprovider.site/)
+- [Live sample templates](https://eprovider.site/#templates)
+- [Project gallery](https://app.eprovider.site/projects?view=templates)
+- [Connect with AI](https://app.eprovider.site/connect-ai)
+- [Public MCP reference, 161 tools on 19 December 2026](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/MCP_TOOLS.md)
 - [Documentation](https://app.eprovider.site/eproviderdocu)
 - [Docs sitemap](https://app.eprovider.site/sitemap.xml)
 - [MCP setup](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
@@ -31,3 +35,7 @@
 - [Report a concern privately](SECURITY.md)
 
 The dated catalog snapshot describes anonymous discovery metadata only, not project access or execution guarantees. Cite the evidence level next to any claim: built locally, tested in isolation, observed in production, or independently assessed. This repository is not an open-source distribution of EProvider and does not guarantee indexing, rankings, or AI citations.
+
+## Adaptive Context Engine research
+
+The Adaptive Context Engine is experimental. Tool payload comparisons do not establish provider token savings. See the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md).

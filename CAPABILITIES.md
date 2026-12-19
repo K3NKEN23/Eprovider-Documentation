@@ -15,3 +15,7 @@ A searchable overview of user-facing capabilities on the hosted EProvider platfo
 - **Application previews & deployment:** Live dev-server previews, build diagnostics, reserved `.eprovider.site` preview URLs, custom domain routing, and release promotion/rollback.
 - **Logs & monitoring:** Phased build logs, Edge Function logs, runtime instance status, and audit logs with automatic secret redaction.
 - **Developer workflows:** Move seamlessly between AI chat and manual console editing on the same project.
+
+## Adaptive Context Engine research
+
+The experimental workflow narrows discovery to authorized operations and uses version checks for small edits. It has not been released. See the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md).

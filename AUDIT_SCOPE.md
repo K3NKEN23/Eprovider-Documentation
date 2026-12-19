@@ -4,7 +4,7 @@
 
 ## What was reviewed
 
-- **All 155 tools advertised in anonymous discovery:** matched names and advisory hints to the [public snapshot](./tools.json), reviewed each tool's documented purpose, and checked that each advertised name has a corresponding entry in [MCP_TOOLS.md](./MCP_TOOLS.md). Discovery alone does not exercise all 155 tools or inspect customer data.
+- **All 155 tools advertised in anonymous discovery:** matched names and advisory hints to the [November snapshot](https://github.com/K3NKEN23/Eprovider-Documentation/blob/541b8e84c6b158a96f3f1e046c3a0859128f0283/tools.json), reviewed each tool's documented purpose, and checked that each advertised name has a corresponding entry in [MCP_TOOLS.md](./MCP_TOOLS.md). Discovery alone does not exercise all 155 tools or inspect customer data.
 - **Connected MCP multi-project verification (2026-11-30):** exercised 86 unique tools across three authorized test projects and verified `documentation_read` pagination (155 tools across six pages) and `get_mcp_connection_status` behavior, followed by targeted response-sanitization and structured-error hardening.
 - **Selected local controls:** reviewed common MCP dispatch, project permissions, maintenance, and authorization boundaries using synthetic test fixtures.
 - **Public policy URLs:** checked that the official [terms and privacy pages](./PRIVACY_AND_LEGAL.md) were reachable. Reachability is not a legal completeness review.

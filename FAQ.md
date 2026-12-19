@@ -1,5 +1,9 @@
 # Frequently Asked Questions
 
+## Can I try a template before signing up?
+
+Yes. Open the [template showcase](https://eprovider.site/#templates) and choose **Live Demo**. Use sample data. To make your own copy, select **Create from Template** and sign in. The [quickstart](./QUICKSTART.md) walks through a task board.
+
 ## What is EProvider?
 EProvider is a proprietary hosted full-stack development and hosting platform at [eprovider.site](https://eprovider.site/) that combines workspaces, Postgres databases, authentication, storage, Edge Functions, Secret Cloud, and deployment.
 
@@ -7,7 +11,7 @@ EProvider is a proprietary hosted full-stack development and hosting platform at
 No. EProvider is a developer and hosting platform. You connect external AI assistants (such as Claude, ChatGPT, Codex, or Gemini) to your EProvider projects over the Model Context Protocol (MCP).
 
 ## Can EProvider connect to ChatGPT?
-Yes. You can connect ChatGPT (custom MCP server with OAuth) and Codex CLI using the MCP URL shown in **Connect AI**.
+Yes. You can connect ChatGPT (custom MCP server with OAuth) and Codex CLI using the MCP URL shown in [Connect with AI](https://app.eprovider.site/connect-ai).
 
 ## Can EProvider connect to Claude?
 Yes. You can connect Claude web/desktop custom connectors and Claude Code CLI using the OAuth MCP endpoint.

@@ -1,8 +1,19 @@
 # MCP tool catalog: what each tool does
 
-This is a human-readable companion to the [155-tool anonymous snapshot](./tools.json), reviewed on **2026-11-30**. Names match what the public server advertised. A tool being listed is not permission to call it, proof that it will work, or a statement that its results are safe to share. Tools can be gated by consent, project access, plan, maintenance, or runtime prerequisites. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
+This is a human-readable companion to the [161-tool anonymous snapshot](./tools.json), reviewed on **2026-12-19**. Names match what the public server advertised. A tool being listed is not permission to call it, proof that it will work, or a statement that its results are safe to share. Tools can be gated by consent, project access, plan, maintenance, or runtime prerequisites. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
 
 **Impact labels** describe what to expect if an authorized call succeeds, not security classifications or OAuth scopes. **Inspect** means the primary purpose is to return information; results can contain private data, logs, or code. **Manage** means it can change settings, data, or session state. **Sensitive** means use extra care: the action can handle credentials, grant temporary access, transfer information, send messages, execute code, delete data, or change what is live. Confirm the destination and intended impact before consequential actions. This guide intentionally omits invocation recipes, internal enforcement details, and unpublished tools.
+
+## Discovering tools and guides
+
+This snapshot records the anonymous catalog. A connected assistant may expose a subset, cache older tool definitions, or load tools on demand. If a guide is missing, compare the [public revision](https://supa.eprovider.site/mcp/catalog) with your client’s discovery results, check the selected connection and refresh its tools. Keep the original project permissions in place.
+
+Guide selection depends on the client. An assistant can load a matching guide directly when the task is clear. When the category is unclear it can first request the guide list. Reading a guide grants no extra access.
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `skills_list` | Inspect | Lists available guide names and descriptions so the assistant can identify a relevant guide. |
+| `skills_read` | Inspect | Retrieves a named guide, such as a frontend design, security review or documentation guide. |
 
 ## Project and platform context
 
@@ -13,6 +24,7 @@ These tools help an assistant understand which project it is working on and what
 | `api__list_endpoints` | Inspect | Lists documented EProvider API endpoints by service or audience. |
 | `api__resolve_endpoint` | Inspect | Looks up the canonical address for a documented API operation. |
 | `clear_project_selection` | Manage | Clears the session's explicit project choice and returns to its default. |
+| `configure_public_api_key` | Sensitive | Rotates the project’s public anonymous key and configures the frontend. The old key stops working. Check ownership and the key rotation consent before use. |
 | `create_project` | Manage | Requests or creates an empty personal project according to the owner's consent choice. |
 | `documentation_read` | Inspect | Reads public platform guides or paginates the connection's live MCP tool reference. |
 | `get_current_project` | Inspect | Shows the project currently selected for the connection. |
@@ -117,6 +129,9 @@ Workspace tools operate on project files. File edits and preview actions may cha
 | --- | --- | --- |
 | `github__detect_divergence` | Inspect | Checks whether the workspace and linked repository have independently changed. |
 | `github__export_repo` | Sensitive | Exports the workspace to an authorized GitHub repository. Review the destination and visibility first. |
+| `github__pull` | Sensitive | Imports a linked branch into the workspace. Review the recovery checkpoint and whether files will be merged or replaced. |
+| `github__push` | Sensitive | Pushes workspace changes to a linked branch after checking its current revision. A changed remote revision requires another review. |
+| `github__sync` | Sensitive | Checks divergence, synchronizes one-sided changes and stops if both sides have changed. |
 | `github__get_link` | Inspect | Shows which GitHub repository is linked to the project. |
 | `github_import_repository` | Sensitive | Synchronizes code from the linked repository into the project workspace. |
 | `scaffold_eprovider_folder` | Inspect | Returns a suggested project layout without writing it. |

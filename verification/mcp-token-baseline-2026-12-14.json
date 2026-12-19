@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "scope": "AI-assisted operator observation; authorized ChatGPT connector inventory; no tool writes",
+  "server_catalog": {
+    "advertised_count": 161,
+    "unique_names": 161,
+    "revision": "sha256:e7b25c371a54e8254927e1bf3e0665037506cd1047156c80520c6d676b2312d0",
+    "client_visible_count": 159,
+    "server_only_names": ["skills_list", "skills_read"],
+    "client_only_names": []
+  },
+  "dated_public_snapshot": {"date": "2026-11-30", "scope": "anonymous_discovery_only", "tool_count": 155, "not_reverified_live_in_this_environment": true},
+  "descriptor_measurement": {
+    "method": "UTF-8 bytes of JSON serialization of client-visible name/description objects (description includes displayed callable signature); original inventory order retained; subset selection by exact normalized name",
+    "full_utf8_bytes": 85070,
+    "full_utf16_code_units": 85048,
+    "subsets": [
+      {"id":"edit_known","tools":["workspace__read_file","workspace__update_file"],"count":2,"utf8_bytes":1316,"reduction_pct":98.45},
+      {"id":"edit_unknown","tools":["workspace__search","workspace__read_file","workspace__update_file"],"count":3,"utf8_bytes":1694,"reduction_pct":98.01},
+      {"id":"inspect_database","tools":["list_tables","describe_table","select_rows"],"count":3,"utf8_bytes":1357,"reduction_pct":98.40},
+      {"id":"debug_deploy","tools":["deployment_list","deployment_status","deployment_logs","deployment_explain"],"count":4,"utf8_bytes":1923,"reduction_pct":97.74},
+      {"id":"migration_example","tools":["migration_preflight","migration_validate","migration_propose","migration_history","migration_apply"],"count":5,"utf8_bytes":2890,"reduction_pct":96.60}
+    ],
+    "actual_provider_input_tokens": null,
+    "actual_provider_output_tokens": null,
+    "actual_cost": null,
+    "discovery_overhead_measured": false,
+    "subset_execution_tested": false
+  },
+  "synthetic_patch": {"scope":"synthetic_fixture","line_count":2000,"changed_lines":1,"full_write_argument_bytes":98127,"proposed_patch_argument_bytes":248,"reduction_pct":99.75,"output_equal":true,"proposed_tool_executed":false},
+  "verification_utility": {"node_version":"22.16.0","synthetic_tests_passed":8,"synthetic_tests_total":8,"anonymous_live_attempt":"inconclusive: fetch failed in review environment; DNS resolution failed in separate public endpoint probe"},
+  "feature_implementation_verified": false,
+  "publication_status":"draft; owner review required"
+}

@@ -1,0 +1,853 @@
+{
+  "date": "2026-12-19",
+  "node": "22.16.0",
+  "release": "research preview",
+  "live": {
+    "scope": "anonymous_metadata_only",
+    "count": 161,
+    "revision": "sha256:c1a01cc875203def4d4f198b766521e8833fceb313103d4846e8c93990c92b05",
+    "skills_list": true,
+    "skills_read": true
+  },
+  "historical": {
+    "date": "2026-12-14",
+    "scope": "operator reported",
+    "server": 161,
+    "visible": 159
+  },
+  "synthetic": {
+    "scope": "synthetic_write_arguments_only",
+    "tasks": 30,
+    "repetitions": 3,
+    "full_bytes": {
+      "n": 90,
+      "mean": 31549.733333333334,
+      "median": 5182,
+      "p95": 89902
+    },
+    "patch_bytes": {
+      "n": 90,
+      "mean": 228.2,
+      "median": 227,
+      "p95": 231
+    },
+    "paired_bytes_avoided": {
+      "n": 90,
+      "mean": 31321.533333333333,
+      "median": 4951,
+      "p95": 89671
+    },
+    "larger_patch_count": 30,
+    "equal_files": 90,
+    "provider_input_tokens": null,
+    "provider_output_tokens": null,
+    "cost": null
+  },
+  "authenticated_retest": null,
+  "production_release": false,
+  "original_synthetic": {
+    "scope": "synthetic_fixture",
+    "line_count": 2000,
+    "changed_lines": 1,
+    "full_write_argument_bytes": 98127,
+    "proposed_patch_argument_bytes": 248,
+    "reduction_pct": 99.75,
+    "output_equal": true,
+    "limitations": "Synthetic payload comparison only; proposed patch tool is not implemented or executed."
+  },
+  "original_live": {
+    "measured_at": "2026-12-18T17:52:30.458Z",
+    "scope": "anonymous_live_wire",
+    "catalog_revision": "sha256:c1a01cc875203def4d4f198b766521e8833fceb313103d4846e8c93990c92b05",
+    "measurement": "UTF-8 bytes of JSON.stringify(descriptor array); not model tokens",
+    "full": {
+      "tool_count": 161,
+      "utf8_bytes": 98067
+    },
+    "workflows": [
+      {
+        "id": "edit_known",
+        "status": "measured",
+        "tool_count": 2,
+        "utf8_bytes": 2435,
+        "reduction_pct": 97.52
+      },
+      {
+        "id": "edit_unknown",
+        "status": "measured",
+        "tool_count": 3,
+        "utf8_bytes": 2957,
+        "reduction_pct": 96.98
+      },
+      {
+        "id": "inspect_database",
+        "status": "measured",
+        "tool_count": 3,
+        "utf8_bytes": 1399,
+        "reduction_pct": 98.57
+      },
+      {
+        "id": "debug_deploy",
+        "status": "measured",
+        "tool_count": 4,
+        "utf8_bytes": 1952,
+        "reduction_pct": 98.01
+      },
+      {
+        "id": "migration_example",
+        "status": "measured",
+        "tool_count": 5,
+        "utf8_bytes": 2891,
+        "reduction_pct": 97.05
+      }
+    ],
+    "limitations": [
+      "Manually selected illustrative subsets; no discovery or execution tested.",
+      "No discovery overhead, token billing, caching, or task quality measured.",
+      "Wire descriptors and host-adapted descriptors are different measurement scopes; compare only matched scopes."
+    ]
+  },
+  "adaptive_payloads": {
+    "scope": "synthetic_minimum_arguments_only",
+    "tasks": 30,
+    "repetitions": 3,
+    "selected_full": 30,
+    "selected_patch": 60,
+    "selected_bytes": {
+      "n": 90,
+      "mean": 219.86666666666667,
+      "median": 225,
+      "p95": 231
+    },
+    "larger_patches": [
+      {
+        "task": 1,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 4,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 7,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 10,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 13,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 16,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 19,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 22,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 25,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 28,
+        "rep": 1,
+        "extra_bytes": 25
+      },
+      {
+        "task": 1,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 4,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 7,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 10,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 13,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 16,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 19,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 22,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 25,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 28,
+        "rep": 2,
+        "extra_bytes": 25
+      },
+      {
+        "task": 1,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 4,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 7,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 10,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 13,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 16,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 19,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 22,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 25,
+        "rep": 3,
+        "extra_bytes": 25
+      },
+      {
+        "task": 28,
+        "rep": 3,
+        "extra_bytes": 25
+      }
+    ],
+    "larger_selections": 0,
+    "equal_files": 90,
+    "provider_input_tokens": null,
+    "provider_output_tokens": null,
+    "cost": null
+  },
+  "local_write_trials": {
+    "scope": "isolated synthetic writes with complete original already known. JSON arguments only. In-memory file bus and version simulation. Local helper elapsed time excludes provider, authorization, HTTP, discovery and disk.",
+    "date": "2026-12-19",
+    "node": "v22.16.0",
+    "tasks": 30,
+    "repetitions": 3,
+    "summary": {
+      "full": {
+        "bytes": {
+          "n": 90,
+          "mean": 31549.733333333334,
+          "median": 5182,
+          "p95": 89902
+        },
+        "ms": {
+          "n": 90,
+          "mean": 0.46264777777777905,
+          "median": 0.058150000000011914,
+          "p95": 1.7466000000000008
+        },
+        "success": 90,
+        "failures": 0,
+        "selected_full": 90,
+        "selected_patch": 0
+      },
+      "patch": {
+        "bytes": {
+          "n": 90,
+          "mean": 228.2,
+          "median": 227,
+          "p95": 231
+        },
+        "ms": {
+          "n": 90,
+          "mean": 1.543736666666669,
+          "median": 0.2798999999999907,
+          "p95": 5.224299999999971
+        },
+        "success": 90,
+        "failures": 0,
+        "selected_full": 0,
+        "selected_patch": 90
+      },
+      "adaptive": {
+        "bytes": {
+          "n": 90,
+          "mean": 219.86666666666667,
+          "median": 225,
+          "p95": 231
+        },
+        "ms": {
+          "n": 90,
+          "mean": 2.3748022222222245,
+          "median": 0.41380000000000905,
+          "p95": 8.31959999999998
+        },
+        "success": 90,
+        "failures": 0,
+        "selected_full": 30,
+        "selected_patch": 60
+      }
+    },
+    "raw_regressions": 30,
+    "adaptive_regressions": 0,
+    "paired_bytes": {
+      "n": 90,
+      "mean": 31329.866666666665,
+      "median": 4951,
+      "p95": 89671
+    },
+    "paired_ms": {
+      "n": 90,
+      "mean": -1.9121544444444458,
+      "median": -0.3615999999999815,
+      "p95": -0.013699999999985835
+    },
+    "model_tokens": null,
+    "cost": null
+  },
+  "local_read_write": {
+    "phase": 6,
+    "date": "2026-12-19",
+    "scope": "isolated real range, patch and serialization helpers with synthetic in-memory file bus. Known target lines. No HTTP, catalog, auth, disk, network or model in timing.",
+    "node": "v22.16.0",
+    "tasks": 30,
+    "repetitions": 3,
+    "equal_files": 90,
+    "failures": 0,
+    "retries": 0,
+    "full": {
+      "calls": {
+        "n": 90,
+        "mean": 2,
+        "median": 2,
+        "p95": 2
+      },
+      "request": {
+        "n": 90,
+        "mean": 31572.733333333334,
+        "median": 5205,
+        "p95": 89925
+      },
+      "result": {
+        "n": 90,
+        "mean": 64368.46666666667,
+        "median": 11047,
+        "p95": 182371
+      },
+      "ms": {
+        "n": 90,
+        "mean": 1.3667144444444448,
+        "median": 0.16044999999999732,
+        "p95": 4.877600000000001
+      }
+    },
+    "ace": {
+      "calls": {
+        "n": 90,
+        "mean": 2,
+        "median": 2,
+        "p95": 2
+      },
+      "request": {
+        "n": 90,
+        "mean": 293.6666666666667,
+        "median": 292,
+        "p95": 297
+      },
+      "result": {
+        "n": 90,
+        "mean": 834.4,
+        "median": 837,
+        "p95": 848
+      },
+      "ms": {
+        "n": 90,
+        "mean": 1.183621111111111,
+        "median": 0.2845000000000084,
+        "p95": 3.75
+      }
+    },
+    "paired_delta": {
+      "calls": {
+        "n": 90,
+        "mean": 0,
+        "median": 0,
+        "p95": 0
+      },
+      "request": {
+        "n": 90,
+        "mean": 31279.066666666666,
+        "median": 4908,
+        "p95": 89628
+      },
+      "result": {
+        "n": 90,
+        "mean": 63534.066666666666,
+        "median": 10201,
+        "p95": 181523
+      },
+      "ms": {
+        "n": 90,
+        "mean": 0.18309333333333375,
+        "median": -0.06544999999999135,
+        "p95": 1.7838000000000136
+      }
+    },
+    "provider_input_tokens": null,
+    "provider_output_tokens": null,
+    "cost": null,
+    "authorization": "separate RPC and PostgreSQL fixtures"
+  },
+  "provider_comparison": null,
+  "discovery": [
+    {
+      "scope": "isolated registry and synthetic regression intents, not independent held-out or native clients",
+      "exact": 158,
+      "recall5": 0.95,
+      "skill_top1": 1,
+      "latency_ms": {
+        "n": 60,
+        "mean": 2.9435166666666874,
+        "median": 2.7374499999998534,
+        "p95": 3.861499999999978
+      },
+      "calls": 60
+    },
+    {
+      "scope": "isolated registry and synthetic regression intents, not independent held-out or native clients",
+      "exact": 158,
+      "recall5": 1,
+      "skill_top1": 1,
+      "latency_ms": {
+        "n": 60,
+        "mean": 2.892894999999991,
+        "median": 2.6727500000001783,
+        "p95": 3.8584999999998217
+      },
+      "calls": 60
+    },
+    {
+      "scope": "isolated registry and synthetic regression intents, not independent held-out or native clients",
+      "exact": 158,
+      "recall5": 1,
+      "skill_top1": 1,
+      "latency_ms": {
+        "n": 60,
+        "mean": 7.97467,
+        "median": 7.8703999999997905,
+        "p95": 9.632000000000517
+      },
+      "calls": 60
+    }
+  ],
+  "isolated_reruns": [
+    {
+      "write": {
+        "scope": "isolated synthetic writes with complete original already known. JSON arguments only. In-memory file bus and version simulation. Local helper elapsed time excludes provider, authorization, HTTP, discovery and disk.",
+        "date": "2026-12-19",
+        "node": "v22.16.0",
+        "tasks": 30,
+        "repetitions": 3,
+        "summary": {
+          "full": {
+            "bytes": {
+              "n": 90,
+              "mean": 31549.733333333334,
+              "median": 5182,
+              "p95": 89902
+            },
+            "ms": {
+              "n": 90,
+              "mean": 0.3789833333333311,
+              "median": 0.04970000000000141,
+              "p95": 1.2434999999999832
+            },
+            "success": 90,
+            "failures": 0,
+            "selected_full": 90,
+            "selected_patch": 0
+          },
+          "patch": {
+            "bytes": {
+              "n": 90,
+              "mean": 228.2,
+              "median": 227,
+              "p95": 231
+            },
+            "ms": {
+              "n": 90,
+              "mean": 1.308117777777778,
+              "median": 0.21929999999998984,
+              "p95": 4.268599999999992
+            },
+            "success": 90,
+            "failures": 0,
+            "selected_full": 0,
+            "selected_patch": 90
+          },
+          "adaptive": {
+            "bytes": {
+              "n": 90,
+              "mean": 219.86666666666667,
+              "median": 225,
+              "p95": 231
+            },
+            "ms": {
+              "n": 90,
+              "mean": 1.8206511111111086,
+              "median": 0.330600000000004,
+              "p95": 6.163900000000012
+            },
+            "success": 90,
+            "failures": 0,
+            "selected_full": 30,
+            "selected_patch": 60
+          }
+        },
+        "raw_regressions": 30,
+        "adaptive_regressions": 0,
+        "paired_bytes": {
+          "n": 90,
+          "mean": 31329.866666666665,
+          "median": 4951,
+          "p95": 89671
+        },
+        "paired_ms": {
+          "n": 90,
+          "mean": -1.4416677777777778,
+          "median": -0.26104999999998313,
+          "p95": -0.011099999999999
+        },
+        "model_tokens": null,
+        "cost": null
+      },
+      "read_write": {
+        "phase": 6,
+        "date": "2026-12-19",
+        "scope": "isolated real range, patch and serialization helpers with synthetic in-memory file bus. Known target lines. No HTTP, catalog, auth, disk, network or model in timing.",
+        "node": "v22.16.0",
+        "tasks": 30,
+        "repetitions": 3,
+        "equal_files": 90,
+        "failures": 0,
+        "retries": 0,
+        "full": {
+          "calls": {
+            "n": 90,
+            "mean": 2,
+            "median": 2,
+            "p95": 2
+          },
+          "request": {
+            "n": 90,
+            "mean": 31572.733333333334,
+            "median": 5205,
+            "p95": 89925
+          },
+          "result": {
+            "n": 90,
+            "mean": 64368.46666666667,
+            "median": 11047,
+            "p95": 182371
+          },
+          "ms": {
+            "n": 90,
+            "mean": 2.147504444444445,
+            "median": 0.408299999999997,
+            "p95": 7.291499999999985
+          }
+        },
+        "ace": {
+          "calls": {
+            "n": 90,
+            "mean": 2,
+            "median": 2,
+            "p95": 2
+          },
+          "request": {
+            "n": 90,
+            "mean": 293.6666666666667,
+            "median": 292,
+            "p95": 297
+          },
+          "result": {
+            "n": 90,
+            "mean": 1323.6666666666667,
+            "median": 1329,
+            "p95": 1342
+          },
+          "ms": {
+            "n": 90,
+            "mean": 3.3769677777777765,
+            "median": 0.8327999999999633,
+            "p95": 10.709700000000026
+          }
+        },
+        "paired_delta": {
+          "calls": {
+            "n": 90,
+            "mean": 0,
+            "median": 0,
+            "p95": 0
+          },
+          "request": {
+            "n": 90,
+            "mean": 31279.066666666666,
+            "median": 4908,
+            "p95": 89628
+          },
+          "result": {
+            "n": 90,
+            "mean": 63044.8,
+            "median": 9711,
+            "p95": 181029
+          },
+          "ms": {
+            "n": 90,
+            "mean": -1.229463333333332,
+            "median": -0.43465000000000487,
+            "p95": -0.10159999999999059
+          }
+        },
+        "provider_input_tokens": null,
+        "provider_output_tokens": null,
+        "cost": null,
+        "authorization": "separate RPC and PostgreSQL fixtures"
+      }
+    },
+    {
+      "write": {
+        "scope": "isolated synthetic writes with complete original already known. JSON arguments only. In-memory file bus and version simulation. Local helper elapsed time excludes provider, authorization, HTTP, discovery and disk.",
+        "date": "2026-12-19",
+        "node": "v22.16.0",
+        "tasks": 30,
+        "repetitions": 3,
+        "summary": {
+          "full": {
+            "bytes": {
+              "n": 90,
+              "mean": 31549.733333333334,
+              "median": 5182,
+              "p95": 89902
+            },
+            "ms": {
+              "n": 90,
+              "mean": 0.3132555555555541,
+              "median": 0.041100000000000136,
+              "p95": 1.219699999999989
+            },
+            "success": 90,
+            "failures": 0,
+            "selected_full": 90,
+            "selected_patch": 0
+          },
+          "patch": {
+            "bytes": {
+              "n": 90,
+              "mean": 228.2,
+              "median": 227,
+              "p95": 231
+            },
+            "ms": {
+              "n": 90,
+              "mean": 0.8042422222222207,
+              "median": 0.12955000000000894,
+              "p95": 2.9775999999999954
+            },
+            "success": 90,
+            "failures": 0,
+            "selected_full": 0,
+            "selected_patch": 90
+          },
+          "adaptive": {
+            "bytes": {
+              "n": 90,
+              "mean": 219.86666666666667,
+              "median": 225,
+              "p95": 231
+            },
+            "ms": {
+              "n": 90,
+              "mean": 1.3050355555555586,
+              "median": 0.20924999999998306,
+              "p95": 4.756900000000002
+            },
+            "success": 90,
+            "failures": 0,
+            "selected_full": 30,
+            "selected_patch": 60
+          }
+        },
+        "raw_regressions": 30,
+        "adaptive_regressions": 0,
+        "paired_bytes": {
+          "n": 90,
+          "mean": 31329.866666666665,
+          "median": 4951,
+          "p95": 89671
+        },
+        "paired_ms": {
+          "n": 90,
+          "mean": -0.9917800000000045,
+          "median": -0.16845,
+          "p95": -0.011099999999999
+        },
+        "model_tokens": null,
+        "cost": null
+      },
+      "read_write": {
+        "phase": 6,
+        "date": "2026-12-19",
+        "scope": "isolated real range, patch and serialization helpers with synthetic in-memory file bus. Known target lines. No HTTP, catalog, auth, disk, network or model in timing.",
+        "node": "v22.16.0",
+        "tasks": 30,
+        "repetitions": 3,
+        "equal_files": 90,
+        "failures": 0,
+        "retries": 0,
+        "full": {
+          "calls": {
+            "n": 90,
+            "mean": 2,
+            "median": 2,
+            "p95": 2
+          },
+          "request": {
+            "n": 90,
+            "mean": 31572.733333333334,
+            "median": 5205,
+            "p95": 89925
+          },
+          "result": {
+            "n": 90,
+            "mean": 64368.46666666667,
+            "median": 11047,
+            "p95": 182371
+          },
+          "ms": {
+            "n": 90,
+            "mean": 1.0299811111111097,
+            "median": 0.13569999999999283,
+            "p95": 3.2823999999999955
+          }
+        },
+        "ace": {
+          "calls": {
+            "n": 90,
+            "mean": 2,
+            "median": 2,
+            "p95": 2
+          },
+          "request": {
+            "n": 90,
+            "mean": 293.6666666666667,
+            "median": 292,
+            "p95": 297
+          },
+          "result": {
+            "n": 90,
+            "mean": 1005,
+            "median": 1009,
+            "p95": 1022
+          },
+          "ms": {
+            "n": 90,
+            "mean": 1.2906611111111124,
+            "median": 0.2544500000000198,
+            "p95": 4.351799999999997
+          }
+        },
+        "paired_delta": {
+          "calls": {
+            "n": 90,
+            "mean": 0,
+            "median": 0,
+            "p95": 0
+          },
+          "request": {
+            "n": 90,
+            "mean": 31279.066666666666,
+            "median": 4908,
+            "p95": 89628
+          },
+          "result": {
+            "n": 90,
+            "mean": 63363.46666666667,
+            "median": 10029,
+            "p95": 181349
+          },
+          "ms": {
+            "n": 90,
+            "mean": -0.2606800000000027,
+            "median": -0.1092000000000155,
+            "p95": 0.26319999999999766
+          }
+        },
+        "provider_input_tokens": null,
+        "provider_output_tokens": null,
+        "cost": null,
+        "authorization": "separate RPC and PostgreSQL fixtures"
+      }
+    }
+  ],
+  "verification_limits": [
+    "No authenticated native host refresh",
+    "No model calls or billing",
+    "No production rollout",
+    "No independent security assessment"
+  ],
+  "provider_input_tokens": null,
+  "provider_output_tokens": null,
+  "cost_usd": null
+}

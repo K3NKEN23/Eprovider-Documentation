@@ -5,7 +5,7 @@ Run from this repository's root using Node.js 22 or later. No package install, A
 The verification scripts in this folder are [MIT-licensed](../LICENSE-MIT.txt). This guide is covered by [CC BY 4.0](../LICENSE-CC-BY-4.0.txt).
 
 ```sh
-node --test verification/verify-mcp-catalog.test.mjs
+node --test verification/verify-mcp-catalog.test.mjs verification/benchmark-ace-mixed.test.mjs verification/benchmark-mcp-payload.test.mjs
 node verification/verify-mcp-catalog.mjs
 ```
 
@@ -21,8 +21,12 @@ A match proves what the anonymous discovery endpoint advertised at the time of t
 ## Anonymous vs. authenticated catalog revisions
 
 - **Anonymous discovery (`/mcp/catalog` and unauthenticated `tools/list`):** Computes its SHA-256 `revision` over single-project anonymous wire descriptors (`tools.json`).
-- **Authenticated `documentation_read` (`reference/mcp-tools`):** Computes `catalog.revision` over the active connection's wire descriptors. On multi-project OAuth connections, descriptors include a `project_id` input parameter and multi-project selection guidance, so `catalog.revision` intentionally differs from the anonymous snapshot revision even when both advertise the exact same 155 tool names.
+- **Authenticated `documentation_read` (`reference/mcp-tools`):** Computes `catalog.revision` over the active connection's wire descriptors. On multi-project OAuth connections, descriptors include a `project_id` input parameter and multi-project selection guidance, so `catalog.revision` intentionally differs from the anonymous snapshot revision even when both advertise the exact same tool names.
 
 ## Supplementary verification records
 
 - [Connected ChatGPT limited verification (2026-11-30)](./MCP_VERIFICATION_2026-11-30.md) ([JSON](./mcp-verification-2026-11-30.json))
+
+## Adaptive Context Engine research
+
+Keep the [original benchmark](./MCP_TOKEN_BASELINE_2026-12-14.md) and the mixed fixture separate. The adaptive comparator retains every oversized patch. The public tool snapshot was refreshed on 19 December 2026 and contains 161 names. See the [19 December verification notes](./ACE_EVIDENCE_2026-12-19.md).

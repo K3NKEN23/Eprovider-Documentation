@@ -22,5 +22,7 @@ Selected EProvider milestones, newest first. The dates below reflect the recorde
 | 2026-11-29 | 152 | Anonymous discovery after project-creation tooling was added |
 | 2026-11-29 | 153 | Anonymous discovery after first-project status guidance was added |
 | 2026-11-30 | 153 | Anonymous verifier matched the November 29 snapshot |
+| 2026-11-30 | 155 | Updated public snapshot after two more tools appeared |
+| 2026-12-19 | 161 | Verified anonymous names, advisory hints and revision against the public endpoints |
 
 These are historical observations, not a version numbering scheme or one connection's permissions over time. Anonymous and authenticated discovery need not show the same tools. See [evidence and limits](./EVIDENCE.md) and the [current public revision](https://supa.eprovider.site/mcp/catalog).

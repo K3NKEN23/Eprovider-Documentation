@@ -8,7 +8,7 @@
 
 [**Get Started**](./QUICKSTART.md) · [Official Website](https://eprovider.site/) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [MCP Reference](./MCP_TOOLS.md)
 
-**155 advertised MCP tools** · **AI-assisted and manual development** · **Public documentation, proprietary platform**
+**161 tools in the 19 December 2026 public catalog** · **AI-assisted and manual development** · **Public documentation, proprietary platform**
 
 </div>
 
@@ -18,6 +18,21 @@ EProvider is a **proprietary hosted full-stack development and hosting platform*
 
 > [!NOTE]
 > This is EProvider's public transparency and developer reference repository, not an open-source release of the platform. Private platform source code, internal infrastructure configuration, and security enforcement internals are not included.
+
+## Try a template before signing up
+
+Open the [template showcase](https://eprovider.site/#templates) or try any of these live demos. They use sample content. When you want your own workspace, choose **Create from Template**.
+
+| Template | What to try |
+| --- | --- |
+| [Coffee Shop](https://app.eprovider.site/template-demos/commerce-coffee/) | Open the menu, filter by Bakery and inspect the cinnamon bun. |
+| [Calendar Studio](https://app.eprovider.site/template-demos/calendar-workspace/) | Choose **New event** and explore the schedule. |
+| [Photographer Portfolio](https://app.eprovider.site/template-demos/portfolio-photographer/) | Choose **Portrait** to narrow the series. |
+| [Flower Shop](https://app.eprovider.site/template-demos/commerce-flowers/) | Select the market bouquet and inspect the order options. |
+| [Task Manager](https://app.eprovider.site/template-demos/task-manager/) | Add a task and move it to Done. |
+| [Brand Designer Portfolio](https://app.eprovider.site/template-demos/portfolio-brand-designer/) | Filter the work by Packaging. |
+
+[Build and deploy your own task board](./QUICKSTART.md) · [Browse the gallery](https://app.eprovider.site/projects?view=templates) · [Connect with AI](https://app.eprovider.site/connect-ai)
 
 ## One project. Two ways to build.
 
@@ -65,27 +80,35 @@ Client availability depends on the provider, account, region, and supported MCP 
 
 ## Get started
 
-1. Open [eprovider.site](https://eprovider.site/) and create an account.
-2. Create or select your project.
-3. Connect a compatible AI assistant or open the browser workspace.
+1. Try a [live demo](https://eprovider.site/#templates) and [create an account](https://app.eprovider.site/register) when you are ready.
+2. Choose **Create from Template** or open [an existing project](https://app.eprovider.site/projects).
+3. [Connect an AI assistant](https://app.eprovider.site/connect-ai) or open the browser editor.
 4. Build your application and configure its required services.
 5. Preview, verify, and deploy when ready.
 
 [Read the full quickstart](./QUICKSTART.md) · [Official hosted quickstart](https://app.eprovider.site/eproviderdocu/getting-started/quickstart)
 
+## Built-in development guides
+
+An assistant can choose an EProvider guide from the task description. Try asking it to review a checkout form on mobile or evaluate the database access behind a task board. The client decides which tools to use. The public catalog includes `skills_list` for guide descriptions and `skills_read` for loading a specific guide. [Check the tool reference](./MCP_TOOLS.md).
+
+## Adaptive Context Engine research
+
+The [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md) cover anonymous discovery, scoped context and reproducible payload experiments. Provider token and cost savings remain unverified.
+
 ## MCP tools and public verification
 
 | Public reference | Purpose |
 | --- | --- |
-| [MCP tool catalog guide](./MCP_TOOLS.md) | Plain-language guide to 155 advertised tools and their impact labels. |
-| [Machine-readable catalog](./tools.json) | Anonymous catalog metadata snapshot dated 2026-11-30. |
+| [MCP tool catalog guide](./MCP_TOOLS.md) | Plain-language guide to 161 advertised tools and their impact labels. |
+| [Machine-readable catalog](./tools.json) | Anonymous catalog metadata snapshot dated 2026-12-19. |
 | [Anonymous catalog endpoint](https://supa.eprovider.site/mcp/catalog) | Advertised tool count and revision. |
 | [Public verification suite](./verification/README.md) | Read-only public catalog verifier and synthetic tests without an account. |
 | [Evidence and limits](./EVIDENCE.md) | Dated observations, verification scope, and limitations. |
 | [Security review scope](./AUDIT_SCOPE.md) | Operator-led review categories and assurance limitations. |
 
 > [!IMPORTANT]
-> Tool discovery is not authorization or proof of execution. The 155-tool catalog is a dated snapshot, not a claim that every tool has been independently tested or audited. OAuth consent, project permissions, plan limits, maintenance state, and runtime prerequisites still apply.
+> Tool discovery is not authorization or proof of execution. The snapshot records the advertised names and advisory hints on the review date. It does not establish that each tool has been tested. OAuth consent, project permissions, plan limits, maintenance state, and runtime prerequisites still apply.
 
 ## Documentation library
 
