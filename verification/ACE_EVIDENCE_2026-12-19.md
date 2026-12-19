@@ -6,7 +6,8 @@
 
 | Scope | Result | Limits |
 | --- | --- | --- |
-| [30 November snapshot](./MCP_VERIFICATION_2026-11-30.md) | 155 public definitions | Historical inventory in the [November snapshot](https://github.com/K3NKEN23/Eprovider-Documentation/blob/541b8e84c6b158a96f3f1e046c3a0859128f0283/tools.json) |
+| [30 November connected review](./MCP_VERIFICATION_2026-11-30.md) | 153 names matched | One connected client compared with the inventory supplied for that review |
+| [30 November public snapshot](https://github.com/K3NKEN23/Eprovider-Documentation/blob/541b8e84c6b158a96f3f1e046c3a0859128f0283/tools.json) | 155 public definitions | Separate anonymous inventory recorded in the [changelog](../CHANGELOG.md) |
 | [14 December operator report](./MCP_TOKEN_BASELINE_2026-12-14.md) | 161 server definitions and 159 visible in one ChatGPT connection | The two reported omissions were skills_list and skills_read. The 85,070 bytes measured client-displayed signatures |
 | Original utility, anonymous rerun | 161 definitions, 98,067 bytes of serialized descriptors | Handpicked workflow subsets exclude discovery, execution and host adaptation |
 | Replacement utility, anonymous rerun | 161 unique names including both skill tools, same revision as the original rerun | Different revision from 14 December. No signed-in client retest |

@@ -38,6 +38,12 @@ Your project has its own workspace. Treat changes made in the public demo as tem
 
 Review the diff. If an expected tool is missing, check the selected project and permissions and refresh the client’s tools. [Compare discovery and access](./MCP_TOOLS.md). For Claude, Gemini, Cursor and other supported clients, follow the instructions for that client in [Connect with AI](https://app.eprovider.site/connect-ai).
 
+### Optional design review
+
+> Review the Launch Board on a phone. Can someone add a task using only a keyboard? Explain what happens if saving fails. Report what you could verify and leave the project unchanged.
+
+If your client shows tool activity, check which guide it read. The [design guide reference](./MCP_TOOLS.md#design-guides) explains how to check available guides and what each one covers.
+
 ## 4. Preview, test and deploy
 
 1. In **Editor**, select **Start preview**. Check the build logs if the page does not load. Sign into the sample application using a test account if prompted.

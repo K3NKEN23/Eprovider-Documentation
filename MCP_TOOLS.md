@@ -15,6 +15,51 @@ Guide selection depends on the client. An assistant can load a matching guide di
 | `skills_list` | Inspect | Lists available guide names and descriptions so the assistant can identify a relevant guide. |
 | `skills_read` | Inspect | Retrieves a named guide, such as a frontend design, security review or documentation guide. |
 
+### Design guides
+
+**Availability on 19 December 2026.** The hosted `skills_read` schema advertised 12 guide names, including seven for design. The staging build has 14, including nine for design. Both versions use the same two skill tools. Check your connection before requesting a staged guide.
+
+| What you can ask | Guide | What to look for | Availability |
+| --- | --- | --- | --- |
+| “Make the menu feel faster when I close and reopen it.” | `emil-design-eng` | Immediate feedback, timing and interruption | Hosted |
+| “Make this sheet follow my finger and settle naturally.” | `apple-design` | Gesture control, cancellation and keyboard alternatives | Hosted |
+| “Audit checkout on a phone before editing anything.” | `impeccable` | Ranked issues, affected steps and a way to reproduce them | Hosted |
+| “Give my photo portfolio an editorial identity.” | `design-taste-frontend` | Type, image direction and composition | Hosted |
+| “Improve the layout of the existing shop.” | `web-design` | Product hierarchy, reading order and responsive layout | Hosted |
+| “Keep the form values if the request fails.” | `frontend-design` | Component state and recovery | Hosted |
+| “Fix keyboard navigation in the booking flow.” | `ux-ui-design` | Focus, feedback and task completion | Hosted |
+| “Choose accessible charts for daily revenue.” | `ui-ux-pro-max` | Theme tokens, chart choice, units and text alternatives | Staging |
+| “Build a new landing page for a bakery.” | `hallmark` | A clear opening, real evidence and an action that works | Staging |
+
+The other five guides are `security-review`, `system-design`, `backend-design`, `documentation` and `release-verification`.
+
+#### Check your connection
+
+1. Inspect `tools/list` for `skills_list` and `skills_read`. The latter advertises guide names in `inputSchema.properties.name.enum`. A client may cache or filter the list.
+2. On an authorized connection, call `skills_list` with `{}` for titles, descriptions, resource URIs and revisions. If you know the relevant name, go directly to `skills_read` with arguments such as `{"name":"impeccable"}`.
+3. Read only what the task needs. Clients with resource support can use the returned URI. The revision identifies the returned Markdown, so a client can compare it with a cached copy.
+4. Ask for a specific check, such as what happens when a slow save fails. Inspect the tool history to see whether the assistant read a guide. A selection hint alone cannot establish that it used one.
+
+If a guide is absent, refresh discovery and use an available alternative such as `web-design` for page planning. A list-only connection can see descriptions without permission to read a guide. Keep project permissions limited to the task. Guide access grants no additional permission to edit, publish or access data.
+
+#### What changes in staging
+
+The updated guides start from the actual project and its primary task. They ask the assistant to preserve working flows, use substantiated copy and appropriate assets, and check the result on phone and desktop with a keyboard and reduced motion. They also ask it to distinguish observed behavior from checks it could not run.
+
+For example, a booking form that loses a date after a failed request needs a recovery fix. Keep the selected date, place the error beside the relevant control and offer a retry. Verify the retry creates only one booking. A broader redesign would need a separate brief.
+
+The standard MCP path supplies selection hints. The experimental ACE path can also match a short task description to up to two permitted guides. See [test scope](./EVIDENCE.md) for the distinction between server checks and assistant behavior.
+
+#### Design references
+
+The staged guides draw on these five revisions. They ship as EProvider-authored Markdown. The server reads them locally without fetching or executing upstream files.
+
+- [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/babcba7506f82f64221d38b2899698dcd046bced) informed theme roles, accessibility and chart selection.
+- [Taste Skill](https://github.com/leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb) informed art direction, image crops and product-specific writing.
+- [Emil Kowalski’s skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95) informed motion feedback, gesture handling and interruption tests.
+- [Hallmark](https://github.com/nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92) informed new-page composition and how evidence supports a visitor's decision.
+- [Impeccable](https://github.com/pbakaus/impeccable/tree/28f5b646621cecfd9b632d0064ca1f1bd9cb5076) informed task-based critiques, responsive checks and prioritizing fixes.
+
 ## Project and platform context
 
 These tools help an assistant understand which project it is working on and what is supported before it proposes changes. They do not grant additional project access.

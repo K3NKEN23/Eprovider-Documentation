@@ -4,6 +4,9 @@ Last updated **2026-12-19**. Each row records the date of its own check. These a
 
 | Capability | Verification method | Result | Verification scope | Date |
 | --- | --- | --- | --- | --- |
+| [Design guide discovery](./MCP_TOOLS.md#design-guides) | Anonymous hosted schema | 12 advertised guide names across 161 tools | Discovery only. The two additional guides are staged. | 2026-12-19 |
+| Design guide retrieval | Two fresh projects in isolated staging, one per build | All 14 guides matched their resource bodies and revisions on both builds. List-only reads were denied and unauthenticated reads returned HTTP 401. | Synthetic projects and temporary credentials. No hosted customer access tested. | 2026-12-19 |
+| Selective guide matching | ACE staging, 14 plain-language requests | The first guide matched the expected guide in all 14 cases. Summary mode, revision reuse and a restricted connection were checked. | Server-side matching only. Selection by ChatGPT, Claude, Cursor and other clients remains unverified for this build. | 2026-12-19 |
 | Public MCP discovery | [Anonymous verifier](./verification/README.md) against [tools.json](./tools.json) | 161 distinct names with matching hints and revision | Discovery only. No project operations or provider token measurements. | 2026-12-19 |
 | Public template demos | [Six homepage links](https://eprovider.site/#templates) in clean desktop and phone browser sessions | Opened all six and used a filter, product view or form in each | Sample data only. No signup, ordering, project provisioning or deployment tested by this check. | 2026-12-19 |
 | Public documentation reachability | HTTP GET + canonical tag check against [live sitemap](https://app.eprovider.site/sitemap.xml) | Passed (HTTP 200) | Five public guides and docs index; does not prove search indexing or ranking | 2026-11-30 |

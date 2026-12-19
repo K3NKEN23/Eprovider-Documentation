@@ -90,7 +90,9 @@ Client availability depends on the provider, account, region, and supported MCP 
 
 ## Built-in development guides
 
-An assistant can choose an EProvider guide from the task description. Try asking it to review a checkout form on mobile or evaluate the database access behind a task board. The client decides which tools to use. The public catalog includes `skills_list` for guide descriptions and `skills_read` for loading a specific guide. [Check the tool reference](./MCP_TOOLS.md).
+Try asking “Review the checkout on a phone. Where could a customer get stuck?” An assistant can use `skills_list` to find relevant guides or `skills_read` to read one by name. The client chooses whether to call a tool.
+
+The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog advertised **12 guides** on 19 December 2026. A **14-guide staging build** adds Hallmark for new landing pages and UI UX Pro Max for design systems and charts. See [verification scope](./EVIDENCE.md).
 
 ## Adaptive Context Engine research
 
