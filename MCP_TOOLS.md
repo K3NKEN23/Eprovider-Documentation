@@ -42,6 +42,8 @@ The other five guides are `security-review`, `system-design`, `backend-design`, 
 
 If a guide is absent, refresh discovery and use an available alternative such as `web-design` for page planning. A list-only connection can see descriptions without permission to read a guide. Keep project permissions limited to the task. Guide access grants no additional permission to edit, publish or access data.
 
+**If ChatGPT lists a guide but rejects its name**, open **Settings → Plugins → EProvider → Refresh tools** when that option is available. Wait for the refresh confirmation, then start a new chat and retry the same request. This refreshed the available guide names in the tested connection without changing its permissions. If project access is missing, check the authorized project separately.
+
 #### What the design guides cover
 
 The updated guides start from the actual project and its primary task. They ask the assistant to preserve working flows, use substantiated copy and appropriate assets, and check the result on phone and desktop with a keyboard and reduced motion. They also ask it to distinguish observed behavior from checks it could not run.
