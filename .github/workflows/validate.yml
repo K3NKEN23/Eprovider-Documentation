@@ -57,6 +57,16 @@ jobs:
             "tools.json",
             "llms.txt",
             "verification/README.md",
+            "verification/CHECKS_2026-12-19.md",
+            "verification/checks-2026-12-19.json",
+            "verification/CONTEXT_2026-12-19.md",
+            "verification/compare-context.mjs",
+            "verification/compare-edits.mjs",
+            "verification/context.test.mjs",
+            "verification/render-context.mjs",
+            "verification/context-2026-12-19.json",
+            "verification/context-2026-12-19.svg",
+            "verification/edits-2026-12-19.svg",
             "verification/verify-mcp-catalog.mjs",
             "verification/verify-mcp-catalog.test.mjs",
             "verification/fixtures/catalog-fixture.json",
@@ -100,6 +110,8 @@ jobs:
           import path from "node:path";
 
           for (const jf of [
+            "verification/checks-2026-12-19.json",
+            "verification/context-2026-12-19.json",
             "tools.json",
             "verification/fixtures/catalog-fixture.json",
             "verification/mcp-verification-2026-11-30.json",
@@ -166,4 +178,4 @@ jobs:
           EOF
 
       - name: Run public verifier unit tests
-        run: node --test verification/benchmark-ace-mixed.test.mjs verification/verify-mcp-catalog.test.mjs verification/benchmark-mcp-payload.test.mjs
+        run: node --test verification/context.test.mjs verification/benchmark-ace-mixed.test.mjs verification/verify-mcp-catalog.test.mjs verification/benchmark-mcp-payload.test.mjs

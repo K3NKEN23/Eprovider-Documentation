@@ -20,4 +20,6 @@ Do not send credentials or private user records through chat, GitHub, or an init
 
 ## Adaptive Context Engine research
 
-The prototype measures serialized bytes and operational metadata. It excludes prompts and file contents from activity events. External model usage is unavailable without a separate authorized source. See the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md).
+The isolated project activity prototype can tokenize MCP arguments and results locally. The activity record stores counts and operational metadata, including a project-specific connection reference and a recognized client family when available. It excludes raw content, prompts and credentials. Owners and administrators can filter and export the visible records. Exported copies are outside the service's 30-day history window.
+
+Model usage comes from a separate authorized response when available. A connected assistant's name or payload size cannot establish what its provider charged. [Measurement scope and test results](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure).

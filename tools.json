@@ -5,7 +5,7 @@
   "revision_source": "https://supa.eprovider.site/mcp/catalog",
   "scope": "anonymous_discovery_only",
   "note": "Read-only annotations are hints, not permissions or guarantees. Listing a tool does not grant access.",
-  "revision": "sha256:785877295e2cda0a2f997cc7fc66ea71d6843d2cffc21e93ac0b67a67bb7dcbe",
+  "revision": "sha256:bcbb42a2f8a63a91000dee4d14c1f17ee82eb2e938a58374489e1aaad59a149c",
   "tool_count": 161,
   "tools": [
     {
@@ -250,7 +250,7 @@
     },
     {
       "name": "github__detect_divergence",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "github__export_repo",
@@ -258,7 +258,7 @@
     },
     {
       "name": "github__get_link",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "github__pull",
@@ -498,7 +498,7 @@
     },
     {
       "name": "workspace__analyze_import_compatibility",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__apply_template",
@@ -506,7 +506,7 @@
     },
     {
       "name": "workspace__check_deployment_readiness",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__copy",
@@ -538,7 +538,7 @@
     },
     {
       "name": "workspace__discover_tests",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__duplicate",
@@ -546,59 +546,59 @@
     },
     {
       "name": "workspace__file_exists",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_diagnostics",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_file_metadata",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_history",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_info",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_logs",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_operations",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_preview_status",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_project_context",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__get_tree",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__list_checkpoints",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__list_locks",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__list_sessions",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__list_templates",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__move",
@@ -606,7 +606,7 @@
     },
     {
       "name": "workspace__read_file",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__release_lock",
@@ -626,7 +626,7 @@
     },
     {
       "name": "workspace__search",
-      "readOnlyHint": false
+      "readOnlyHint": true
     },
     {
       "name": "workspace__start_preview",

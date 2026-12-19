@@ -92,11 +92,17 @@ Client availability depends on the provider, account, region, and supported MCP 
 
 Try asking “Review the checkout on a phone. Where could a customer get stuck?” An assistant can use `skills_list` to find relevant guides or `skills_read` to read one by name. The client chooses whether to call a tool.
 
-The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog now advertises **14 guides**, including Hallmark for new landing pages and UI UX Pro Max for design systems and charts. See [verification scope](./EVIDENCE.md).
+The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog now advertises **14 guides**, including Hallmark for new landing pages and UI UX Pro Max for design systems and charts. In three read-only trials on the same storefront, ChatGPT and Claude each retrieved the expected guide for dashboard planning, storefront design and button interaction. Claude needed a tool refresh. Cursor completed OAuth, but its agent quota blocked the trials. [See what the clients actually did](./verification/CHECKS_2026-12-19.md).
 
 ## Adaptive Context Engine research
 
-The [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md) cover anonymous discovery, scoped context and reproducible payload experiments. Provider token and cost savings remain unverified.
+How much source does an assistant need? We compared a standard full-file MCP read with a targeted EProvider ACE read on isolated projects. Both used the same local model and synthetic tasks.
+
+[![Local lookup benchmark. Full files used 8,340 tokens and matching lines used 1,160. Both scored 16 of 16.](./verification/context-2026-12-19.svg)](./verification/CONTEXT_2026-12-19.md)
+
+For **TypeScript edits**, targeted context used **80.3% fewer local model tokens**. Both strategies passed 8 of 16 attempts, with different failures. The lookup test also had a slower median model call with targeted context. These experiments do not measure hosted assistant bills or establish coding quality.
+
+[Both charts and reproduction steps](./verification/CONTEXT_2026-12-19.md) · [Project activity and security checks](./verification/CHECKS_2026-12-19.md) · [Earlier payload benchmarks](./verification/ACE_EVIDENCE_2026-12-19.md)
 
 ## MCP tools and public verification
 

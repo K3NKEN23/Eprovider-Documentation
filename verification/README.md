@@ -29,4 +29,7 @@ A match proves what the anonymous discovery endpoint advertised at the time of t
 
 ## Adaptive Context Engine research
 
+- [Model token measurements, lookup and editing](./CONTEXT_2026-12-19.md) with [all attempts](./context-2026-12-19.json). Check totals and charts with `node --test verification/context.test.mjs`. Repeating inference requires a local model.
+- [Skills, access and project activity](./CHECKS_2026-12-19.md) separates hosted observations from isolated tests.
+
 Keep the [original benchmark](./MCP_TOKEN_BASELINE_2026-12-14.md) and the mixed fixture separate. The adaptive comparator retains every oversized patch. The public tool snapshot was refreshed on 19 December 2026 and contains 161 names. See the [19 December verification notes](./ACE_EVIDENCE_2026-12-19.md).

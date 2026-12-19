@@ -16,6 +16,12 @@ Read the [official Security guide](https://app.eprovider.site/eproviderdocu/secu
 
 Never confuse access with approval to share data. The [tool guide](./MCP_TOOLS.md) flags actions that can expose private code or records, send to an external destination, change access or credentials, or alter a live release. Even an inspect-only action can return sensitive information. See [Privacy, terms, and policies](./PRIVACY_AND_LEGAL.md) for the distinction between the platform and connected clients.
 
+## What we checked on 19 December 2026
+
+The hosted service required sign-in for guide content. In isolated tests, a workspace grant could read its intended project and could not read outside the grant. Revocation stopped access. A second owner could not read another project's activity history. Public discovery metadata and read-only hints never grant permission.
+
+[Review the controls checked, environments and limits](./verification/CHECKS_2026-12-19.md#what-did-the-access-checks-show).
+
 ## What this repository discloses
 
 The [evidence notes](./EVIDENCE.md) describe what was checked, where, and with what limits. The reproducible checks use public discovery or synthetic inputs; they do not need customer accounts or tokens. This repository does not publish internal operational procedures, private incident evidence, or instructions for bypassing access controls. No independent audit is claimed.

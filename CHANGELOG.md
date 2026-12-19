@@ -4,6 +4,10 @@ Notable public repository updates and user-facing platform milestones.
 
 ## 2026-12-19
 
+- Updated the hosted [catalog snapshot](./tools.json) after 21 read-only hints changed. The 161 tool names stayed the same. Documented optional companion guides and native OAuth discovery.
+- Added [client and access checks](./verification/CHECKS_2026-12-19.md), including Claude's tool refresh, the Cursor quota limit and a scoped activity fix verified in isolation.
+- Published [two local inference comparisons](./verification/CONTEXT_2026-12-19.md) with all 64 attempts, both charts, failed edits and offline checks. Hosted cost savings remain unverified.
+
 - Released `hallmark` and `ui-ux-pro-max` and updated seven design guides. The [hosted catalog](./tools.json) now advertises 14 guide names through the existing reader. Its revision changed while all 161 tool names and read-only hints stayed the same. See [task examples](./MCP_TOOLS.md#design-guides) and [verification scope](./EVIDENCE.md).
 - Added [six live template demos](./QUICKSTART.md) and a Task Manager walkthrough covering project creation, optional ChatGPT setup, preview and deployment.
 - Verified [161 public MCP tools](./tools.json), up from 155. The [tool guide](./MCP_TOOLS.md) now covers guide discovery and retrieval, GitHub pull, push and sync, and public key setup. No existing names or read-only hints changed.

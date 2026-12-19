@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">Model tokens for TypeScript edits</title>
+<desc id="desc">Full file reads used 7,166 tokens. Targeted reads used 1,412. Eight synthetic fixtures were each tested twice with a local model. Each workflow had two passes. Hosted usage was not measured.</desc>
+<rect width="1000" height="620" fill="#f5f8fa" rx="18"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142d39">
+<text x="42" y="44" font-size="16" fill="#007762" font-weight="700" text-anchor="start">EPROVIDER  /  LOCAL INFERENCE</text>
+<text x="956" y="44" font-size="16" fill="#4a6371" font-weight="700" text-anchor="end">19 DEC 2026</text>
+<text x="40" y="92" font-size="38" fill="#142d39" font-weight="700" text-anchor="start">What does a one-line edit cost in tokens?</text>
+<text x="42" y="126" font-size="20" fill="#4a6371" font-weight="400" text-anchor="start">Qwen2.5 0.5B  ·  8 synthetic files  ·  2 passes  ·  input + output tokens</text>
+<text x="42" y="184" font-size="22" fill="#142d39" font-weight="700" text-anchor="start">MCP full file</text>
+<rect x="220" y="160" width="520" height="32" fill="#142d39" rx="3"/>
+<text x="828" y="184" font-size="23" fill="#142d39" font-weight="700" text-anchor="end">7,166</text>
+<text x="958" y="183" font-size="17" fill="#4a6371" font-weight="400" text-anchor="end">8/16 exact</text>
+<text x="42" y="239" font-size="22" fill="#007762" font-weight="700" text-anchor="start">ACE targeted</text>
+<rect x="220" y="215" width="102.46162433714764" height="32" fill="#007762" rx="3"/>
+<text x="828" y="239" font-size="23" fill="#007762" font-weight="700" text-anchor="end">1,412</text>
+<text x="958" y="238" font-size="17" fill="#4a6371" font-weight="400" text-anchor="end">8/16 exact</text>
+<text x="42" y="300" font-size="30" fill="#007762" font-weight="700" text-anchor="start">5,754 fewer tokens (80.3%)</text>
+<text x="956" y="298" font-size="18" fill="#4a6371" font-weight="400" text-anchor="end">Local runtime counts only</text>
+<rect x="42" y="325" width="916" height="1" fill="#cbd9dc" rx="3"/>
+<text x="42" y="361" font-size="22" fill="#142d39" font-weight="700" text-anchor="start">Tokens per edit attempt by file length</text>
+<rect x="61" y="508" width="36" height="10" fill="#142d39" rx="3"/>
+<text x="79" y="499" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">89</text>
+<rect x="101" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="119" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">89</text>
+<text x="99" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">1 line</text>
+<rect x="175" y="500" width="36" height="18" fill="#142d39" rx="3"/>
+<text x="193" y="491" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">158</text>
+<rect x="215" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="233" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">88</text>
+<text x="213" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">8 lines</text>
+<rect x="289" y="491" width="36" height="27" fill="#142d39" rx="3"/>
+<text x="307" y="482" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">240</text>
+<rect x="329" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="347" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">84</text>
+<text x="327" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">16 lines</text>
+<rect x="403" y="480" width="36" height="38" fill="#142d39" rx="3"/>
+<text x="421" y="471" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">334</text>
+<rect x="443" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="461" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">89</text>
+<text x="441" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">24 lines</text>
+<rect x="517" y="470" width="36" height="48" fill="#142d39" rx="3"/>
+<text x="535" y="461" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">420</text>
+<rect x="557" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="575" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">88</text>
+<text x="555" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">32 lines</text>
+<rect x="631" y="450" width="36" height="68" fill="#142d39" rx="3"/>
+<text x="649" y="441" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">596</text>
+<rect x="671" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="689" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">88</text>
+<text x="669" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">48 lines</text>
+<rect x="745" y="429" width="36" height="89" fill="#142d39" rx="3"/>
+<text x="763" y="420" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">775</text>
+<rect x="785" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="803" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">91</text>
+<text x="783" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">64 lines</text>
+<rect x="859" y="407" width="36" height="111" fill="#142d39" rx="3"/>
+<text x="877" y="398" font-size="15" fill="#142d39" font-weight="700" text-anchor="middle">971</text>
+<rect x="899" y="508" width="36" height="10" fill="#007762" rx="3"/>
+<text x="917" y="499" font-size="15" fill="#007762" font-weight="700" text-anchor="middle">89</text>
+<text x="897" y="546" font-size="17" fill="#4a6371" font-weight="400" text-anchor="middle">80 lines</text>
+<rect x="42" y="518" width="916" height="1" fill="#b7c7cb" rx="3"/>
+<text x="42" y="592" font-size="18" fill="#4a6371" font-weight="400" text-anchor="start">Same total correct, different edits passed. Counts include failed attempts. No hosted billing data.</text>
+</g></svg>

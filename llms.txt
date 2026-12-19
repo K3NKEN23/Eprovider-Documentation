@@ -27,6 +27,8 @@
 - [Machine-readable public MCP tool names](tools.json)
 - [Public verification suite](verification/README.md)
 - [Evidence and limits](EVIDENCE.md)
+- [Hosted skill selection, access checks and experimental project activity](verification/CHECKS_2026-12-19.md)
+- [Local inference comparisons with exact-match failures and scope](verification/CONTEXT_2026-12-19.md)
 - [Security review scope and limitations](AUDIT_SCOPE.md)
 - [Product history and catalog milestones](HISTORY.md)
 - [Progress and roadmap](ROADMAP.md)

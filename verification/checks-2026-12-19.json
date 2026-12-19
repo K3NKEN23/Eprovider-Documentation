@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-19",
+  "source": "EProvider engineering",
+  "independentAudit": false,
+  "hostedDiscovery": {
+    "tools": 161,
+    "revision": "sha256:bcbb42a2f8a63a91000dee4d14c1f17ee82eb2e938a58374489e1aaad59a149c",
+    "guideNames": 14,
+    "anonymousGuideRead": "authorization required"
+  },
+  "isolated": {
+    "standard": {
+      "testedAt": "2026-12-19T13:24:14.696Z",
+      "guideBodiesMatched": 14,
+      "scopedGrantChecks": true,
+      "restrictedReadDenied": true
+    },
+    "candidate": {
+      "testedAt": "2026-12-19T13:26:43.584Z",
+      "guideBodiesMatched": 14,
+      "scopedGrantChecks": true,
+      "restrictedReadDenied": true,
+      "matchedFirstGuide": 14,
+      "queries": 14,
+      "activity": {
+        "observedEvents": 16,
+        "measuredEvents": 16,
+        "filteredCreates": 8,
+        "providerResponses": 0,
+        "otherOwnerDenied": true,
+        "stableAcrossRefresh": true
+      }
+    },
+    "guideRevisions": [
+      {
+        "name": "emil-design-eng",
+        "revision": "sha256:55bbe4c10e083c3ac18ca86fdbfa56702ce4573b17616cd0f6c53998683aa68e"
+      },
+      {
+        "name": "apple-design",
+        "revision": "sha256:ee9f25369e198167f4368491aaf5d132b52ce20149f4dfd1b87ddb64aee766c8"
+      },
+      {
+        "name": "impeccable",
+        "revision": "sha256:606243594b1447777f2251372bf6744fc244ad7cb0b376e685d11310b39d7ea6"
+      },
+      {
+        "name": "design-taste-frontend",
+        "revision": "sha256:2ab33389e8677fe8605f6522db46ca4b951c0bb748962837b92f8f8f3f332b43"
+      },
+      {
+        "name": "ui-ux-pro-max",
+        "revision": "sha256:90e85f1eea6c446299f51d84474cd508a6a94e2fb422400853a2613061046928"
+      },
+      {
+        "name": "hallmark",
+        "revision": "sha256:9f45028fda6d539a725dd99d2d9f4b9578578f07b315e9a5e5f09a299bd14539"
+      },
+      {
+        "name": "security-review",
+        "revision": "sha256:efdb2bb6bd74135f1bca68bc68396877eebeccb3d6ab05b35b84fc6f60a60f83"
+      },
+      {
+        "name": "web-design",
+        "revision": "sha256:6450ec2f8db3ef0b61b67c1e922e3ef8f10a4889f0381e0714bb50a7e0c81e82"
+      },
+      {
+        "name": "system-design",
+        "revision": "sha256:763d803b27124327f99a4420c4e910a4e8cd82db2a827aef414fc45cae325d30"
+      },
+      {
+        "name": "frontend-design",
+        "revision": "sha256:fc32066e44df69e286241c9130c90a7da38d46eb998993731adffc7dbfa95d75"
+      },
+      {
+        "name": "ux-ui-design",
+        "revision": "sha256:1b6464356c1d6c7be5ee6a29b076b1af1afe5c80b557e215e820fac27f0fd6fc"
+      },
+      {
+        "name": "backend-design",
+        "revision": "sha256:b2757593073ac65761cce1338a9b1b9392b4c25af0a3271be14c14d401caa1e7"
+      },
+      {
+        "name": "documentation",
+        "revision": "sha256:3088e6f99945bf47656a5963f7d91a93b15c7bb48d909850f77e1120cf181fd2"
+      },
+      {
+        "name": "release-verification",
+        "revision": "sha256:17acf58eacf59c19875819c6ece98dd85eeaf22df6e35651ed8ecc91d42e0c99"
+      }
+    ]
+  }
+}

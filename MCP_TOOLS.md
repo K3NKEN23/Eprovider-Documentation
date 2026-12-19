@@ -50,6 +50,19 @@ The updated guides start from the actual project and its primary task. They ask 
 
 For example, a booking form that loses a date after a failed request needs a recovery fix. Keep the selected date, place the error beside the relevant control and offer a retry. Verify the retry creates only one booking. A broader redesign would need a separate brief.
 
+An authorized assistant can request one guide alongside `workspace__read_file` or `workspace__get_tree` when the tool schema offers `design_goal`. This can save a separate guide call. Ordinary reads still work. Requesting a companion requires guide access as well as the workspace permission.
+
+| Optional goal | Companion guide |
+| --- | --- |
+| Dashboard or design tokens (`dashboard_or_tokens`) | UI UX Pro Max |
+| New page or storefront (`new_page_or_storefront`) | Hallmark |
+| Buttons or motion (`button_or_motion`) | Emil Design Engineering |
+| Gesture or spring (`gesture_or_spring`) | Apple Design |
+| Interface review (`ui_review`) | Impeccable |
+| Art direction (`art_direction`) | Design Taste Frontend |
+
+In the tested Claude web connection, refreshing the tools list in the EProvider connector and starting a fresh chat exposed these choices. [See the hosted client results](./verification/CHECKS_2026-12-19.md). Confirm the answer against the actual project, especially when a template overrides shared defaults.
+
 The standard MCP path supplies selection hints. The experimental ACE path can also match a short task description to up to two permitted guides. See [test scope](./EVIDENCE.md) for the distinction between server checks and assistant behavior.
 
 #### Design references
