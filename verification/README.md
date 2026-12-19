@@ -29,6 +29,8 @@ A match proves what the anonymous discovery endpoint advertised at the time of t
 
 ## Production MCP payloads
 
+The [workspace read retest](./READS_2026-12-19.md) shows before and after payloads for ChatGPT and Claude separately, with a fixed-depth control. Run `node --test verification/reads.test.mjs` to check the [sanitized data](./reads-2026-12-19.json) and [chart](./reads-2026-12-19.svg).
+
 The [build command comparison](./LOOKUP_2026-12-19.md) covers production activity and a separate local reference. [Recorded counts](./lookup-2026-12-19.json) include the eight live operations and their dashboard reconciliation. Run `node --test verification/lookup.test.mjs` offline to verify the numbers and graph. The optional [filesystem reference](./measure-filesystem.mjs) needs Node.js 24, pinned packages and a separate QA checkout.
 
 ## Adaptive Context Engine research

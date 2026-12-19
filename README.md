@@ -96,13 +96,13 @@ The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday reques
 
 ## MCP payloads in production
 
-ChatGPT and Claude found the correct build command in all four live trials. When the file is at the project root, asking for just that directory can cut the amount of data returned. In this test, setting `depth: 1` reduced EProvider's two-call payload from **8,897 to 3,322 tokens (62.7% fewer)**.
+ChatGPT and Claude both found the Cake Shop build command, `vite build`, in two EProvider calls. The default lookup now lists only the root. Its payload dropped from **8,897 tokens to 1,359 in ChatGPT and 2,669 in Claude**. Both clients repeated their results after rollout.
 
-The local filesystem MCP reference used fewer payload tokens than EProvider at both depths. The counts cover tool arguments and results. Model usage and costs were unavailable.
+[![Cake Shop MCP payloads before and after. With the same root scope, ChatGPT used 59.0% fewer tokens and Claude used 19.5% fewer.](./verification/reads-2026-12-19.svg)](./verification/READS_2026-12-19.md)
 
-[![Recursive and root-only payloads. Local filesystem MCP used 8,141 and 2,173 tokens. Production EProvider used 8,897 and 3,322.](./verification/lookup-2026-12-19.svg)](./verification/LOOKUP_2026-12-19.md)
+With depth fixed at one, EProvider used 1,363 tokens in ChatGPT and 2,673 in Claude. A separate local filesystem MCP run used 2,173. Claude needs a text copy of the file. These counts measure serialized arguments and results. Provider token usage and costs remain unknown.
 
-[Compare the two servers and reproduce the measurements](./verification/LOOKUP_2026-12-19.md) · [What AI activity records](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure)
+[Read the live results and limitations](./verification/READS_2026-12-19.md) · [Original benchmark](./verification/LOOKUP_2026-12-19.md) · [What AI activity records](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure)
 
 ## Adaptive Context Engine research
 

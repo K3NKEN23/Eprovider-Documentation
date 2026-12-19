@@ -183,6 +183,10 @@ Inspecting a workspace, queuing a preview, and making a release live are differe
 
 ## Workspace, GitHub, and imports
 
+**Choosing a workspace read.** For a known file, call `workspace__read_file` directly. For an ordinary root listing, recognized ChatGPT and Claude OAuth connections start at depth one. A directory with `children_listed: false` may contain files. Supply a path or explicit depth to expand the listing. The automatic depth applies when path, depth and design goal are omitted.
+
+Both read tools accept `read_mode`. Use `compact` for lighter results or `full` to restore legacy metadata, default recursion and text. Other clients keep their previous defaults. ChatGPT receives the full file in `structuredContent.content`. Claude also receives a complete text representation. A client that only sees a pointer should retry with `read_mode: "full"`. Project authorization stays the same in either mode. [See production measurements](./verification/READS_2026-12-19.md).
+
 Workspace tools operate on project files. File edits and preview actions may change project state. GitHub export is an external transfer, and archive replacement can replace many files at once.
 
 | Tool | Impact | Purpose |

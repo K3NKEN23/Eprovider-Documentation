@@ -4,6 +4,8 @@ Notable public repository updates and user-facing platform milestones.
 
 ## 2026-12-19
 
+- Rolled out compact workspace reads for ChatGPT and Claude across projects. Ordinary root listings start at depth one. Full mode preserves the previous behavior. The [Cake Shop retest](./verification/READS_2026-12-19.md) records the initial Claude incompatibility, the correction, and both post-rollout checks.
+
 - Verified AI activity in production with ChatGPT and Claude. The [matched lookup report](./verification/LOOKUP_2026-12-19.md) compares both tree depths with a separate local filesystem MCP server and includes per-call counts, a graph and a replay script. Direct clients supplied no billing data.
 
 - Updated the hosted [catalog snapshot](./tools.json) after 21 read-only hints changed. The 161 tool names stayed the same. Documented optional companion guides and native OAuth discovery.

@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-19",
+  "encoding": "o200k_base",
+  "unit": "MCP payload tokens",
+  "columns": [
+    "arguments",
+    "result"
+  ],
+  "task": "Confirm root package.json and report scripts.build",
+  "expected": "vite build",
+  "providerTokens": null,
+  "cost": null,
+  "snapshot": {
+    "fileCount": 94,
+    "pathsMatched": true,
+    "manifestMatched": true,
+    "stable": true
+  },
+  "before": [
+    {
+      "client": "ChatGPT",
+      "depth": "omitted",
+      "tree": [
+        26,
+        6436
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "bytes": 24348,
+      "matched": true
+    },
+    {
+      "client": "Claude",
+      "depth": "root",
+      "tree": [
+        30,
+        857
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "bytes": 8461,
+      "matched": true
+    },
+    {
+      "client": "Claude",
+      "depth": "omitted",
+      "tree": [
+        26,
+        6436
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "bytes": 24348,
+      "matched": true
+    },
+    {
+      "client": "ChatGPT",
+      "depth": "root",
+      "tree": [
+        30,
+        857
+      ],
+      "manifest": [
+        31,
+        2404
+      ],
+      "bytes": 8461,
+      "matched": true
+    }
+  ],
+  "after": [
+    {
+      "client": "ChatGPT",
+      "depth": "omitted",
+      "tree": [
+        26,
+        236
+      ],
+      "manifest": [
+        31,
+        1066
+      ],
+      "bytes": 3853,
+      "matched": true
+    },
+    {
+      "client": "Claude",
+      "depth": "root",
+      "tree": [
+        30,
+        236
+      ],
+      "manifest": [
+        31,
+        2376
+      ],
+      "bytes": 6960,
+      "matched": true
+    },
+    {
+      "client": "Claude",
+      "depth": "omitted",
+      "tree": [
+        26,
+        236
+      ],
+      "manifest": [
+        31,
+        2376
+      ],
+      "bytes": 6950,
+      "matched": true
+    },
+    {
+      "client": "ChatGPT",
+      "depth": "root",
+      "tree": [
+        30,
+        236
+      ],
+      "manifest": [
+        31,
+        1066
+      ],
+      "bytes": 3863,
+      "matched": true
+    }
+  ],
+  "promoted": [
+    {
+      "client": "ChatGPT",
+      "depth": "omitted",
+      "tree": [
+        26,
+        236
+      ],
+      "manifest": [
+        31,
+        1066
+      ],
+      "bytes": 3853,
+      "matched": true
+    },
+    {
+      "client": "Claude",
+      "depth": "omitted",
+      "tree": [
+        26,
+        236
+      ],
+      "manifest": [
+        31,
+        2376
+      ],
+      "bytes": 6950,
+      "matched": true
+    }
+  ],
+  "localRoot": {
+    "listing": "list_directory",
+    "tree": [
+      5,
+      230
+    ],
+    "manifest": [
+      6,
+      1932
+    ],
+    "matched": true
+  },
+  "probes": [
+    {
+      "client": "ChatGPT",
+      "attempt": "initial",
+      "exact": true
+    },
+    {
+      "client": "Claude",
+      "attempt": "initial",
+      "exact": false
+    },
+    {
+      "client": "Claude",
+      "attempt": "revised",
+      "exact": true
+    },
+    {
+      "client": "ChatGPT",
+      "attempt": "revised",
+      "exact": true
+    }
+  ],
+  "reconciliation": {
+    "prior": {
+      "events": 18,
+      "arguments": 535,
+      "results": 44118
+    },
+    "controlled": {
+      "events": 8,
+      "arguments": 236,
+      "results": 7828
+    },
+    "confirmation": {
+      "events": 4,
+      "arguments": 114,
+      "results": 3914
+    },
+    "final": {
+      "events": 30,
+      "arguments": 885,
+      "results": 55860
+    }
+  }
+}
