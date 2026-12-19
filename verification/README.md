@@ -1,5 +1,18 @@
 # Public MCP catalog verification
 
+## Documentation checks
+
+Use Node.js 22 from the repository root with public network access. No login or key is required for these read-only checks.
+
+```sh
+node verification/check-examples.mjs
+node verification/generate-api.mjs --check
+```
+
+The first command fetches the anonymous tool list and compares all [example calls](../MCP_EXAMPLES.md) with the JSON requests in the hosted MCP guide and tool reference. It checks tool names, required and unknown fields, the supported scalar constraints and six negative cases. It stops on unsupported schema keywords. It never submits the sample calls. A connected account may expose a different subset. To check a local render, add `--html PATH` with the folder containing `ai/mcp-guide.html` and `reference/mcp-tools.html`.
+
+The second command checks the tutorial routes and reproduces [API.md](../API.md) and [openapi.json](../openapi.json) in memory. Omit `--check` to regenerate both. Body and header contracts require review and the [disposable test](../QUICKSTART.md), which writes test data and is excluded from CI. See [research and verification](../RESEARCH.md) for coverage and limitations.
+
 Run from this repository's root using Node.js 22 or later. No package install, API keys, or EProvider account is required.
 
 The verification scripts in this folder are [MIT-licensed](../LICENSE-MIT.txt). This guide is covered by [CC BY 4.0](../LICENSE-CC-BY-4.0.txt).

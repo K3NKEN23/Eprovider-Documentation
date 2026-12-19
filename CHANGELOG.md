@@ -4,6 +4,9 @@ Notable public repository updates and user-facing platform milestones.
 
 ## 2026-12-19
 
+- Aligned the hosted and GitHub [Task Manager quickstart](./QUICKSTART.md), including a repeatable two-account isolation check, [API reference](./API.md), [OpenAPI file](./openapi.json) and [troubleshooting](./TROUBLESHOOTING.md).
+- Corrected [MCP examples](./MCP_EXAMPLES.md) and current-user authentication. Added live schema checks, public guide snapshots and expanded sitemap coverage. Moved benchmark detail to [Research and verification](./RESEARCH.md).
+
 - Rolled out compact workspace reads for ChatGPT and Claude across projects. Ordinary root listings start at depth one. Full mode preserves the previous behavior. The [Cake Shop retest](./verification/READS_2026-12-19.md) records the initial Claude incompatibility, the correction, and both post-rollout checks.
 
 - Verified AI activity in production with ChatGPT and Claude. The [matched lookup report](./verification/LOOKUP_2026-12-19.md) compares both tree depths with a separate local filesystem MCP server and includes per-call counts, a graph and a replay script. Direct clients supplied no billing data.

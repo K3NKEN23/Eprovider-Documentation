@@ -1,0 +1,1059 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "EProvider Task Manager",
+    "version": "1.0.0",
+    "description": "Requests and response fields used in the disposable Task Manager walkthrough. Row operations use the representation preference. Additional response fields may be present."
+  },
+  "servers": [
+    {
+      "url": "https://supa.eprovider.site"
+    }
+  ],
+  "paths": {
+    "/projects/{id}/auth/signup": {
+      "post": {
+        "summary": "Create an app account",
+        "security": [
+          {
+            "ProjectKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Create an app account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "refresh_token": {
+                      "type": "string"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "refresh_token",
+                    "user"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/auth/login": {
+      "post": {
+        "summary": "Start a session",
+        "security": [
+          {
+            "ProjectKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Start a session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "refresh_token": {
+                      "type": "string"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "refresh_token",
+                    "user"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/auth/user": {
+      "get": {
+        "summary": "Read the signed-in user",
+        "security": [
+          {
+            "TenantSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read the signed-in user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid tenant access token"
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        }
+      }
+    },
+    "/projects/{id}/auth/refresh": {
+      "post": {
+        "summary": "Rotate a refresh token",
+        "security": [
+          {
+            "ProjectKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rotate a refresh token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "refresh_token": {
+                      "type": "string"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "refresh_token",
+                    "user"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refresh_token": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "refresh_token"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/auth/logout": {
+      "post": {
+        "summary": "Revoke the supplied refresh token",
+        "security": [
+          {
+            "ProjectKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revoke the supplied refresh token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refresh_token": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "refresh_token"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/tasks": {
+      "post": {
+        "summary": "Create one task",
+        "security": [
+          {
+            "ProjectKey": [],
+            "TenantSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Content-Profile",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Prefer",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "return=representation"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Create one task",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Backlog",
+                          "In progress",
+                          "Done"
+                        ]
+                      },
+                      "details": {
+                        "type": "string",
+                        "maxLength": 12000
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "Low",
+                          "Normal",
+                          "High"
+                        ]
+                      },
+                      "due_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "user_id",
+                      "title",
+                      "status"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid tenant access token"
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "Backlog",
+                      "In progress",
+                      "Done"
+                    ]
+                  },
+                  "details": {
+                    "type": "string",
+                    "maxLength": 12000
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "Low",
+                      "Normal",
+                      "High"
+                    ]
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "user_id",
+                  "title"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Read by task ID",
+        "security": [
+          {
+            "ProjectKey": [],
+            "TenantSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Accept-Profile",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^eq\\.[0-9a-fA-F-]{36}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read by task ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Backlog",
+                          "In progress",
+                          "Done"
+                        ]
+                      },
+                      "details": {
+                        "type": "string",
+                        "maxLength": 12000
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "Low",
+                          "Normal",
+                          "High"
+                        ]
+                      },
+                      "due_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "user_id",
+                      "title",
+                      "status"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid tenant access token"
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit one matching task",
+        "security": [
+          {
+            "ProjectKey": [],
+            "TenantSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Content-Profile",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^eq\\.[0-9a-fA-F-]{36}$"
+            }
+          },
+          {
+            "name": "Prefer",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "return=representation"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Edit one matching task",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Backlog",
+                          "In progress",
+                          "Done"
+                        ]
+                      },
+                      "details": {
+                        "type": "string",
+                        "maxLength": 12000
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "Low",
+                          "Normal",
+                          "High"
+                        ]
+                      },
+                      "due_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "user_id",
+                      "title",
+                      "status"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid tenant access token"
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "Backlog",
+                      "In progress",
+                      "Done"
+                    ]
+                  },
+                  "details": {
+                    "type": "string",
+                    "maxLength": 12000
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "Low",
+                      "Normal",
+                      "High"
+                    ]
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true
+                  }
+                },
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete one matching task",
+        "security": [
+          {
+            "ProjectKey": [],
+            "TenantSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Content-Profile",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^eq\\.[0-9a-fA-F-]{36}$"
+            }
+          },
+          {
+            "name": "Prefer",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "return=representation"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete one matching task",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Backlog",
+                          "In progress",
+                          "Done"
+                        ]
+                      },
+                      "details": {
+                        "type": "string",
+                        "maxLength": 12000
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "Low",
+                          "Normal",
+                          "High"
+                        ]
+                      },
+                      "due_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "user_id",
+                      "title",
+                      "status"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Deleted without a response body"
+          },
+          "401": {
+            "description": "Missing or invalid tenant access token"
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        }
+      }
+    },
+    "/functions/v1/{projectSlug}/task-summary": {
+      "post": {
+        "summary": "Summarize the supplied rows",
+        "security": [
+          {
+            "ProjectKey": [],
+            "TenantSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectSlug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Summarize the supplied rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string",
+                      "enum": [
+                        "task-summary"
+                      ]
+                    },
+                    "summary": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "service",
+                    "summary"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid tenant access token"
+          },
+          "default": {
+            "description": "Request failed. See the troubleshooting guide."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "user_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 180
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "Backlog",
+                            "In progress",
+                            "Done"
+                          ]
+                        },
+                        "details": {
+                          "type": "string",
+                          "maxLength": 12000
+                        },
+                        "priority": {
+                          "type": "string",
+                          "enum": [
+                            "Low",
+                            "Normal",
+                            "High"
+                          ]
+                        },
+                        "due_date": {
+                          "type": "string",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "user_id",
+                        "title",
+                        "status"
+                      ]
+                    },
+                    "maxItems": 500
+                  }
+                },
+                "required": [
+                  "rows"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ProjectKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apikey"
+      },
+      "TenantSession": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

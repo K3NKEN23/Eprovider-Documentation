@@ -86,7 +86,7 @@ Client availability depends on the provider, account, region, and supported MCP 
 4. Build your application and configure its required services.
 5. Preview, verify, and deploy when ready.
 
-[Read the full quickstart](./QUICKSTART.md) · [Official hosted quickstart](https://app.eprovider.site/eproviderdocu/getting-started/quickstart)
+[Build Task Manager](./QUICKSTART.md) · [Hosted quickstart](https://app.eprovider.site/eproviderdocu/getting-started/quickstart) · [API and OpenAPI](./API.md) · [Troubleshooting](./TROUBLESHOOTING.md) · [MCP examples](./MCP_EXAMPLES.md)
 
 ## Built-in development guides
 
@@ -94,25 +94,11 @@ Try asking “Review the checkout on a phone. Where could a customer get stuck?�
 
 The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog now advertises **14 guides**, including Hallmark for new landing pages and UI UX Pro Max for design systems and charts. In three read-only trials on the same storefront, ChatGPT and Claude each retrieved the expected guide for dashboard planning, storefront design and button interaction. Claude needed a tool refresh. Cursor completed OAuth, but its agent quota blocked the trials. [See what the clients actually did](./verification/CHECKS_2026-12-19.md).
 
-## MCP payloads in production
+## Research and verification
 
-ChatGPT and Claude both found the Cake Shop build command, `vite build`, in two EProvider calls. The default lookup now lists only the root. Its payload dropped from **8,897 tokens to 1,359 in ChatGPT and 2,669 in Claude**. Both clients repeated their results after rollout.
+On one Cake Shop lookup, ChatGPT and Claude both found the correct build command in two calls. With the same root scope, serialized MCP payloads were 59.0% smaller for ChatGPT and 19.5% smaller for Claude by the benchmark tokenizer. Provider billing and total model tokens remain unknown.
 
-[![Cake Shop MCP payloads before and after. With the same root scope, ChatGPT used 59.0% fewer tokens and Claude used 19.5% fewer.](./verification/reads-2026-12-19.svg)](./verification/READS_2026-12-19.md)
-
-With depth fixed at one, EProvider used 1,363 tokens in ChatGPT and 2,673 in Claude. A separate local filesystem MCP run used 2,173. Claude needs a text copy of the file. These counts measure serialized arguments and results. Provider token usage and costs remain unknown.
-
-[Read the live results and limitations](./verification/READS_2026-12-19.md) · [Original benchmark](./verification/LOOKUP_2026-12-19.md) · [What AI activity records](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure)
-
-## Adaptive Context Engine research
-
-How much source does an assistant need? We compared a standard full-file MCP read with a targeted EProvider ACE read on isolated projects. Both used the same local model and synthetic tasks.
-
-[![Local lookup benchmark. Full files used 8,340 tokens and matching lines used 1,160. Both scored 16 of 16.](./verification/context-2026-12-19.svg)](./verification/CONTEXT_2026-12-19.md)
-
-For **TypeScript edits**, targeted context used **80.3% fewer local model tokens**. Both strategies passed 8 of 16 attempts, with different failures. The lookup test also had a slower median model call with targeted context. These experiments do not measure hosted assistant bills or establish coding quality.
-
-[Both charts and reproduction steps](./verification/CONTEXT_2026-12-19.md) · [Project activity and security checks](./verification/CHECKS_2026-12-19.md) · [Earlier payload benchmarks](./verification/ACE_EVIDENCE_2026-12-19.md)
+[Charts, methods and limitations](./RESEARCH.md) · [Reproduce the checks](./verification/README.md)
 
 ## MCP tools and public verification
 

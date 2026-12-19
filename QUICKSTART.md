@@ -1,55 +1,107 @@
-# Build a task board with EProvider
+# Build a task board with Task Manager
 
-Try a working example, then create a project you can change and deploy. You can use the browser editor throughout. Connecting an AI assistant or a GitHub repository is optional.
+Start with [the interactive demo](https://app.eprovider.site/template-demos/task-manager/). Move a card to **Done**. Changes there are temporary. This walkthrough uses a fresh project, two test accounts and one private task. Use fictional data throughout.
 
-## 1. Try a live demo
+## 1. Create Launch Board
 
-Open [Templates on the homepage](https://eprovider.site/#templates) or use a link below. Each example opens with sample content. Use fictional inputs and leave private information out of the demo.
+Open [EProvider Templates](https://app.eprovider.site/projects?view=templates), sign in, find **Task Manager**, choose **Create from Template** and name it **Launch Board**. Check the project name and setup report. Wait for the database, tenant authentication and `task-summary` Edge Function to be ready. Stop on a setup error.
 
-| Template | What to try |
-| --- | --- |
-| [Coffee Shop](https://app.eprovider.site/template-demos/commerce-coffee/) | Open the menu, filter by Bakery and inspect the cinnamon bun. |
-| [Calendar Studio](https://app.eprovider.site/template-demos/calendar-workspace/) | Choose **New event** and explore the schedule. |
-| [Photographer Portfolio](https://app.eprovider.site/template-demos/portfolio-photographer/) | Choose **Portrait** to narrow the series. |
-| [Flower Shop](https://app.eprovider.site/template-demos/commerce-flowers/) | Select the market bouquet and inspect the order options. |
-| [Task Manager](https://app.eprovider.site/template-demos/task-manager/) | Add a task and move it to Done. |
-| [Brand Designer Portfolio](https://app.eprovider.site/template-demos/portfolio-brand-designer/) | Filter the work by Packaging. |
+In **Editor**, start the preview. Find the board heading in the source, change the visible words “Task Manager” to “Launch Board”, save and check the preview. You can also [connect an assistant](https://app.eprovider.site/connect-ai) with access limited to this project. Ask it to change only the heading and show you the diff before deployment.
 
-## 2. Create your project
+## 2. Register and sign in
 
-1. In the [Task Manager demo](https://app.eprovider.site/template-demos/task-manager/), choose **Create from Template**. [Sign in](https://app.eprovider.site/login) or [register](https://app.eprovider.site/register) if prompted.
-2. You can also open [EProvider Templates](https://app.eprovider.site/projects?view=templates), find Task Manager and choose **Create from Template**.
-3. Name the project **Launch Board** and select **Create Project**. Check the setup report for the database, authentication and the `task-summary` Edge Function. Confirm the project name in the console before editing.
+The preview uses its own app accounts. Create test user A in the preview, sign out and sign back in. In a private window register test user B. Keep each window open.
 
-Your project has its own workspace. Treat changes made in the public demo as temporary.
+To follow the same flow in code, use the template’s API client or run the following snippets in order in a local module with top-level await. Supply `projectId` (UUID), `projectSlug` (public slug), `schema` and `publicKey` from this project's configuration. Supply `email` and `password` for a fresh test user. Never use a console session, agent key or service-role secret in browser code.
 
-## 3. Change the heading
+```js
+const base = "https://supa.eprovider.site"
+const auth = "/projects/" + projectId + "/auth/"
+const key = { apikey: publicKey }
+async function send(path, method, headers, body) {
+  const response = await fetch(base + path, {
+    method, headers: body ? { ...headers, "Content-Type": "application/json" } : headers,
+    body: JSON.stringify(body)
+  })
+  if (!response.ok) throw Error(method + " returned " + response.status)
+  return response.status === 204 ? null : response.json()
+}
+const registered = await send(auth + "signup", "POST", key, { email, password })
+await send(auth + "logout", "POST", key, { refresh_token: registered.refresh_token })
+const session = await send(auth + "login", "POST", key, { email, password })
+const bearer = { Authorization: "Bearer " + session.access_token }
+const me = await send(auth + "user", "GET", bearer)
+```
 
-**In the editor**, locate the board heading in `src/pages/WorkspacePage.tsx`, change its visible text from “Task Manager” to “Launch Board” and save. Keep the surrounding markup and event handlers intact.
+For an existing account, skip signup and the first logout. The current-user request uses the **tenant access token**. A project key by itself returns 401. Keep tokens out of logs, chat and commits.
 
-**With ChatGPT**, open [Connect with AI](https://app.eprovider.site/connect-ai), select ChatGPT and copy the MCP server URL. The hosted address is `https://supa.eprovider.site/mcp`.
+## 3. Connect to the project database
 
-1. If your workspace supports it, open **Plugins**, choose **Add** and select **Add custom MCP server**. The available controls depend on your account and workspace.
-2. Enter **EProvider** as the name, paste the server URL and select **OAuth**. Read the warning and proceed only if you trust the server.
-3. Review the EProvider consent screen. Choose only Launch Board and the file permissions needed for this edit. Check the access summary, then authorize the connection.
-4. Return to EProvider to check the connection. Select EProvider in a new chat and try this prompt.
+In **Table Editor**, check that `tasks` exists in the selected project. Leave its row policies enabled. Each task has a `user_id`, `title` and `status`. The status options are `Backlog`, `In progress` and `Done`. The optional fields are `details`, `priority` and `due_date`.
 
-> In the Launch Board project, change the task board heading from “Task Manager” to “Launch Board”. Keep sign-in and database logic unchanged. Show me the diff and wait before deploying.
+```js
+const read = { ...key, ...bearer, "Accept-Profile": schema }
+const write = { ...key, ...bearer, "Content-Profile": schema,
+  Prefer: "return=representation" }
+const table = "/rest/tasks"
+```
 
-Review the diff. If an expected tool is missing, check the selected project and permissions and refresh the client’s tools. [Compare discovery and access](./MCP_TOOLS.md). For Claude, Gemini, Cursor and other supported clients, follow the instructions for that client in [Connect with AI](https://app.eprovider.site/connect-ai).
+## 4. Create, read and change a private task
 
-### Optional design review
+In the preview as A, add “Publish the homepage”, move it to **Done** and reload. The saved status should survive. The equivalent requests below create a separate row. Filter edits and deletes by its ID.
 
-> Review the Launch Board on a phone. Can someone add a task using only a keyboard? Explain what happens if saving fails. Report what you could verify and leave the project unchanged.
+```js
+const [task] = await send(table, "POST", write, {
+  id: crypto.randomUUID(), user_id: me.id, title: "Publish the homepage", status: "Backlog"
+})
+const row = table + "?id=eq." + task.id
+const [saved] = await send(row, "GET", read)
+if (saved?.user_id !== me.id) throw Error("Owner check failed")
+const updated = await send(row, "PATCH", write, { status: "Done" })
+if (updated.length !== 1 || updated[0].status !== "Done") throw Error("Update failed")
+```
 
-If your client shows tool activity, check which guide it read. The [design guide reference](./MCP_TOOLS.md#design-guides) explains how to check available guides and what each one covers.
+## 5. Call the Edge Function
 
-## 4. Preview, test and deploy
+The report summarizes the rows supplied by the caller. Send only rows you just read or changed, up to 500 at a time. With one finished task, expect zero open and one completed.
 
-1. In **Editor**, select **Start preview**. Check the build logs if the page does not load. Sign into the sample application using a test account if prompted.
-2. Verify the new heading. Choose **New task**, add “Publish the homepage”, edit the status to **Done** and save. Refresh and check that the task is still there. Test the layout on a narrow screen too.
-3. Review the build and test results. A readiness message marked **Not checked** means you still need to run those checks. Resolve errors before publishing. Keep private keys in **Secret Cloud** and out of browser code and chat.
-4. Open **Deploy**, claim an available site name, select the intended site and choose **Deploy site** when ready to publish. Follow the build in deployment history. Open the site link after success and repeat the task test.
+```js
+const report = await send("/functions/v1/" + projectSlug + "/task-summary",
+  "POST", { ...key, ...bearer }, { rows: updated })
+if (!report.ok || !report.summary.includes("1 completed")) throw Error("Check report")
+```
 
-See [Platform capabilities](./CAPABILITIES.md), [EProvider documentation](https://app.eprovider.site/eproviderdocu) and [verification limits](./EVIDENCE.md).
+## 6. Prove isolation and delete the test row
 
+In B’s window, reload the board. A’s task should be absent. Create a task as B and check that A cannot see it either. For an API test, read A’s row using B’s headers, then try changing that same row as B. Both responses should be empty arrays. Confirm as A that the title is unchanged. An HTTP 200 alone proves nothing about which rows were affected.
+
+```js
+await send(row, "DELETE", write)
+if ((await send(row, "GET", read)).length) throw Error("Delete failed")
+await send(auth + "logout", "POST", key, { refresh_token: session.refresh_token })
+```
+
+### Run the complete check
+
+Use a **disposable project** with open tenant signup. The [Node.js check](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/verification/task-manager.mjs) creates two synthetic accounts, checks both positive and negative cases, deletes its test task on success, and tests refresh rotation and logout. The accounts remain until you remove the test project. Never run this against a customer database.
+
+From a checkout of [the public repository](https://github.com/K3NKEN23/Eprovider-Documentation), use Node.js 22 or later. Create a private local file outside the checkout named `task.env` with the following values from the same project.
+
+```text
+VITE_EPROVIDER_PROJECT_ID=your-project-uuid
+VITE_EPROVIDER_SCHEMA=your-project-schema
+VITE_EPROVIDER_ANON_KEY=your-public-project-key
+EPROVIDER_PROJECT_SLUG=your-public-slug
+```
+
+```sh
+node --env-file=../task.env verification/task-manager.mjs --disposable-project
+```
+
+Expect a single “Passed account…” line. A failed check stops the script. Review [troubleshooting](https://app.eprovider.site/eproviderdocu/resources/troubleshooting) and the [Task Manager API](https://app.eprovider.site/eproviderdocu/reference/rest-api) before retrying.
+
+## 7. Deploy and verify
+
+Review the source diff and the build output. Check the preview on a narrow screen and test keyboard entry. Resolve any skipped or failed checks. In **Deploy**, claim an available site name, confirm the target and choose **Deploy site** when ready to publish. Follow the build in deployment history.
+
+Open the resulting URL in a clean browser session. Sign in with a test account, create a task, reload, verify the report and remove the task. Check the second account again. If a user sees someone else’s rows, stop sharing the site and investigate access policies immediately. A site rollback alone cannot restore database rows.

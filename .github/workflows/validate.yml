@@ -1,6 +1,8 @@
 name: Validate public transparency repository
 
 on:
+  schedule:
+    - cron: "17 4 * * 1"
   push:
     branches: [main]
   pull_request:
@@ -42,6 +44,13 @@ jobs:
             "ABOUT_EPROVIDER.md",
             "CAPABILITIES.md",
             "QUICKSTART.md",
+            "API.md",
+            "TROUBLESHOOTING.md",
+            "RESEARCH.md",
+            "MCP_EXAMPLES.md",
+            "verification/generate-api.mjs",
+            "verification/check-examples.mjs",
+            "verification/task-manager.mjs",
             "FAQ.md",
             "MCP_TOOLS.md",
             "EVIDENCE.md",
@@ -55,6 +64,7 @@ jobs:
             "LICENSE-CC-BY-4.0.txt",
             "LICENSE-MIT.txt",
             "tools.json",
+            "openapi.json",
             "llms.txt",
             "verification/README.md",
             "verification/LOOKUP_2026-12-19.md",
@@ -126,6 +136,7 @@ jobs:
             "verification/checks-2026-12-19.json",
             "verification/context-2026-12-19.json",
             "tools.json",
+            "openapi.json",
             "verification/fixtures/catalog-fixture.json",
             "verification/mcp-verification-2026-11-30.json",
             "verification/ace-evidence-2026-12-19.json",
@@ -190,5 +201,9 @@ jobs:
           console.log(`Validated ${tools.tool_count} tools and ${mdFiles.length} Markdown files.`);
           EOF
 
+      - name: Check tutorial endpoints and generated files
+        run: node verification/generate-api.mjs --check
+      - name: Compare MCP examples with the public catalog and rendered guides
+        run: node verification/check-examples.mjs
       - name: Run public verifier unit tests
         run: node --test verification/reads.test.mjs verification/lookup.test.mjs verification/context.test.mjs verification/benchmark-ace-mixed.test.mjs verification/verify-mcp-catalog.test.mjs verification/benchmark-mcp-payload.test.mjs
