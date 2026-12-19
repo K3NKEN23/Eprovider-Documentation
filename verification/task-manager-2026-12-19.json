@@ -71,5 +71,45 @@
     ],
     "testTasksRemoved": 2,
     "sessionsLoggedOut": 4
+  },
+  "headerRetest": {
+    "scope": "Launch Board hostname only, unchanged app assets",
+    "beforeUtc": "2026-12-19T16:47:42.816Z",
+    "before": {"policy": "absent", "passed": 4, "warnings": 1, "failed": 0},
+    "afterUtc": "2026-12-19T16:48:28.752Z",
+    "after": {"policy": "enforcing", "passed": 5, "warnings": 0, "failed": 0},
+    "previewStudioConfirmed": true,
+    "matchedPolicyHttp200": ["GET /", "HEAD /", "GET /index.html", "GET /tasks"],
+    "checks": [
+      ["check", "before", "after"],
+      ["root_ok", "ok", "ok"],
+      ["spa_fallback", "ok", "ok"],
+      ["asset_load", "ok", "ok"],
+      ["compression", "ok", "ok"],
+      ["security_headers", "warning", "ok"]
+    ]
+  },
+  "deployedBrowser": {
+    "completedUtc": "2026-12-19T16:51:38.161Z",
+    "client": "Codex built-in browser",
+    "environment": "published site",
+    "newSyntheticUsers": 2,
+    "concurrentSignedInTabs": 2,
+    "signupAndExplicitLoginPassed": true,
+    "secondBoardEmptyAfterFirstInsertAndReload": true,
+    "columns": ["phase", "tab", "account", "onlyVisibleTaskStatus", "overdue", "open", "completed"],
+    "observations": [
+      ["reload", 1, "A", "Done", 0, 0, 1],
+      ["reload", 2, "B", "In progress", 0, 1, 0],
+      ["swapAndReload", 1, "B", "In progress", 0, 1, 0],
+      ["swapAndReload", 2, "A", "Done", 0, 0, 1]
+    ],
+    "recheck": "One automated wait timed out after the swap. Explicit tab checks and a repeat reload confirmed both boards and reports.",
+    "secondTaskIntactAfterFirstDeletion": true,
+    "testTasksRemoved": 2,
+    "emptyBoardsAfterReload": 2,
+    "signedOutTabsAfterReload": 2,
+    "consoleWarningsCaptured": 0,
+    "consoleErrorsCaptured": 0
   }
 }

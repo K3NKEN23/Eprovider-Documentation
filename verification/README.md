@@ -8,6 +8,17 @@ The 13 `additional` requests were separate checks. To repeat them, call the repo
 
 The separate `postRelease` section records a client integration test after publication. The two new users started with empty boards. Each created a task, retrieved their own list and ran the report. The first user also changed the task status. Both removed their rows and signed out. This follow-up used the template API client with the deployed origin in Node.js. It is outside the tutorial script and CI.
 
+### Repeat the deployed browser check
+
+The [browser retest](../RESEARCH.md#signed-in-browser-retest-on-the-deployed-site) has its own `deployedBrowser` record. To repeat it on a disposable deployment, use fictional data and two fresh accounts. These steps create accounts that remain after sign-out.
+
+1. Check the document’s response headers for an enforcing `Content-Security-Policy`. Open Preview Studio and confirm the audit results for the same hostname.
+2. Open the public URL in two separate tabs. Register A and B, then sign out and sign back in. Check that both boards are empty.
+3. As A, submit a task with Enter. Reload B’s tab and check it is still empty. As B, add a different task with **Add task**. Set A’s task to **Done** and B’s to **In progress**.
+4. Reload both tabs. Check that each user sees only their own task. Select **Review overdue work** in both tabs. Expect one completed task for A, one open task for B and no overdue tasks.
+5. Sign out in both tabs, exchange which account signs in to which tab and repeat step 4. Compare by account. Check the browser console for errors and policy violations.
+6. Delete only A’s test task as A. Reload B’s board and confirm B’s task remains. Remove that task as B, reload both boards, sign out and reload again to verify the sign-in screen.
+
 ## Read-only documentation checks
 
 Use Node.js 22 from the repository root with public network access. No login or key is required for these read-only checks.

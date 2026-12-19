@@ -38,11 +38,24 @@ On 19 December 2026 we followed the [Task Manager quickstart](./QUICKSTART.md) w
 
 **Editor preview.** With a separate pair of test accounts, we submitted a task with the keyboard, changed its status to Done and reloaded. The saved status and one completed task appeared in the report. The second account started with an empty board. After adding a different task there, we signed back in as the first user and saw only the first task.
 
-**Build and deployment.** Both template tests, TypeScript checking and the Vite production build passed on an isolated copy of the saved source. We checked that the source and lockfile still matched before publishing. EProvider marked the first deployment live after a 44-second build. In Brave, the public site showed the new heading and sign-in form on first load and reload. The HTML, JavaScript and CSS each returned 200. The hosting audit reported four passes, one response-header warning and zero failures. The warning remains open.
+**Build and deployment.** Both template tests, TypeScript checking and the Vite production build passed on an isolated copy of the saved source. We checked that the source and lockfile still matched before publishing. EProvider marked the first deployment live after a 44-second build. In Brave, the public site showed the new heading and sign-in form on first load and reload. The HTML, JavaScript and CSS each returned 200. The first hosting audit reported four passes, one response-header warning and zero failures.
 
 **Post-release API test.** We matched the public bundle’s client configuration to the tested project. In Node.js we ran the template’s TypeScript API client with the live site’s origin and two new synthetic accounts. Both signed in, created tasks and read back only their own row. The first user moved a task to Done. Each report matched its input. Both owners removed their test rows and confirmed empty boards. All four signup and login sessions were logged out. The [release record](./verification/task-manager-2026-12-19.json) lists 21 requests and eight cross-origin preflights separately from the original 32 requests.
 
-**Limits.** The signed-in browser flow ran in the editor preview. Browser checks on the public domain covered the signed-out page. The post-release API test does not establish signed-in browser behavior. These results cover one project and one Edge Function. The function summarizes supplied rows, so the database checks establish which rows each user could access.
+### Signed-in browser retest on the deployed site
+
+**19 December 2026, UTC.** We added an enforcing `Content-Security-Policy` response header to Launch Board’s hostname. The same deployed JavaScript and CSS remained in use. Direct HTTP checks confirmed the expected policy on the home page (GET and HEAD), the index document and a client-side route. Preview Studio recorded **5 passes, 0 warnings and 0 failures**. The original warning remains in the [dated record](./verification/task-manager-2026-12-19.json) for comparison.
+
+We registered two new synthetic users in separate tabs of the Codex built-in browser, signed them out and signed them back in on the public site. Each started with an empty board. A submitted a task with Enter. B’s board stayed empty after a reload. B then added a different task using the button.
+
+| Signed-in user | Only visible card after reload | Report after reload | After signing in on the opposite tab |
+| --- | --- | --- | --- |
+| A | Done | 0 overdue, 0 open, 1 completed | Same card and counts |
+| B | In progress | 0 overdue, 1 open, 0 completed | Same card and counts |
+
+One automated wait timed out during the swap. We inspected the two tabs by their identities, reloaded both and repeated the card and report checks successfully. Deleting A’s task left B’s card intact. After B deleted their task, both boards were empty on reload. Both users signed out and stayed signed out after reload. The browser captured no console warnings or errors in either test tab.
+
+**Scope.** This covers one deployed hostname, two tabs in one browser and one Edge Function. The report summarizes supplied rows. The separate database tests above check which rows each account could access. The hosting audit checks header presence. It does not assess every policy directive or certify other deployments.
 
 ## Documentation checks
 
