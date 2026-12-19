@@ -5,7 +5,7 @@
   "revision_source": "https://supa.eprovider.site/mcp/catalog",
   "scope": "anonymous_discovery_only",
   "note": "Read-only annotations are hints, not permissions or guarantees. Listing a tool does not grant access.",
-  "revision": "sha256:c1a01cc875203def4d4f198b766521e8833fceb313103d4846e8c93990c92b05",
+  "revision": "sha256:785877295e2cda0a2f997cc7fc66ea71d6843d2cffc21e93ac0b67a67bb7dcbe",
   "tool_count": 161,
   "tools": [
     {

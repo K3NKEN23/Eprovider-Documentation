@@ -92,7 +92,7 @@ Client availability depends on the provider, account, region, and supported MCP 
 
 Try asking “Review the checkout on a phone. Where could a customer get stuck?” An assistant can use `skills_list` to find relevant guides or `skills_read` to read one by name. The client chooses whether to call a tool.
 
-The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog advertised **12 guides** on 19 December 2026. A **14-guide staging build** adds Hallmark for new landing pages and UI UX Pro Max for design systems and charts. See [verification scope](./EVIDENCE.md).
+The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog now advertises **14 guides**, including Hallmark for new landing pages and UI UX Pro Max for design systems and charts. See [verification scope](./EVIDENCE.md).
 
 ## Adaptive Context Engine research
 

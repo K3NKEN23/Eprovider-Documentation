@@ -4,7 +4,7 @@ Notable public repository updates and user-facing platform milestones.
 
 ## 2026-12-19
 
-- Documented [design guide selection](./MCP_TOOLS.md#design-guides), a read-only example and [staging checks](./EVIDENCE.md). The staging build adds `hallmark` and `ui-ux-pro-max` and updates seven existing design guides. The hosted reader schema still advertises the original 12 guide names.
+- Released `hallmark` and `ui-ux-pro-max` and updated seven design guides. The [hosted catalog](./tools.json) now advertises 14 guide names through the existing reader. Its revision changed while all 161 tool names and read-only hints stayed the same. See [task examples](./MCP_TOOLS.md#design-guides) and [verification scope](./EVIDENCE.md).
 - Added [six live template demos](./QUICKSTART.md) and a Task Manager walkthrough covering project creation, optional ChatGPT setup, preview and deployment.
 - Verified [161 public MCP tools](./tools.json), up from 155. The [tool guide](./MCP_TOOLS.md) now covers guide discovery and retrieval, GitHub pull, push and sync, and public key setup. No existing names or read-only hints changed.
 - Added the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md), the [original benchmark](./verification/MCP_TOKEN_BASELINE_2026-12-14.md), an independent mixed fixture, an adaptive byte comparison and CI checks.

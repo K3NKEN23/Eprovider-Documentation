@@ -17,7 +17,7 @@ Guide selection depends on the client. An assistant can load a matching guide di
 
 ### Design guides
 
-**Availability on 19 December 2026.** The hosted `skills_read` schema advertised 12 guide names, including seven for design. The staging build has 14, including nine for design. Both versions use the same two skill tools. Check your connection before requesting a staged guide.
+**Availability on 19 December 2026.** The hosted `skills_read` schema advertises 14 guides, including nine for design. These guides use the existing two skill tools. Check the tools on your authorized connection before requesting a guide.
 
 | What you can ask | Guide | What to look for | Availability |
 | --- | --- | --- | --- |
@@ -28,8 +28,8 @@ Guide selection depends on the client. An assistant can load a matching guide di
 | “Improve the layout of the existing shop.” | `web-design` | Product hierarchy, reading order and responsive layout | Hosted |
 | “Keep the form values if the request fails.” | `frontend-design` | Component state and recovery | Hosted |
 | “Fix keyboard navigation in the booking flow.” | `ux-ui-design` | Focus, feedback and task completion | Hosted |
-| “Choose accessible charts for daily revenue.” | `ui-ux-pro-max` | Theme tokens, chart choice, units and text alternatives | Staging |
-| “Build a new landing page for a bakery.” | `hallmark` | A clear opening, real evidence and an action that works | Staging |
+| “Choose accessible charts for daily revenue.” | `ui-ux-pro-max` | Theme tokens, chart choice, units and text alternatives | Hosted |
+| “Build a new landing page for a bakery.” | `hallmark` | A clear opening, real evidence and an action that works | Hosted |
 
 The other five guides are `security-review`, `system-design`, `backend-design`, `documentation` and `release-verification`.
 
@@ -42,7 +42,7 @@ The other five guides are `security-review`, `system-design`, `backend-design`, 
 
 If a guide is absent, refresh discovery and use an available alternative such as `web-design` for page planning. A list-only connection can see descriptions without permission to read a guide. Keep project permissions limited to the task. Guide access grants no additional permission to edit, publish or access data.
 
-#### What changes in staging
+#### What the design guides cover
 
 The updated guides start from the actual project and its primary task. They ask the assistant to preserve working flows, use substantiated copy and appropriate assets, and check the result on phone and desktop with a keyboard and reduced motion. They also ask it to distinguish observed behavior from checks it could not run.
 
@@ -52,7 +52,7 @@ The standard MCP path supplies selection hints. The experimental ACE path can al
 
 #### Design references
 
-The staged guides draw on these five revisions. They ship as EProvider-authored Markdown. The server reads them locally without fetching or executing upstream files.
+The hosted design guides draw on these five revisions. They ship as EProvider-authored Markdown. The server reads them locally without fetching or executing upstream files.
 
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/babcba7506f82f64221d38b2899698dcd046bced) informed theme roles, accessibility and chart selection.
 - [Taste Skill](https://github.com/leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb) informed art direction, image crops and product-specific writing.

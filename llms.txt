@@ -23,7 +23,7 @@
 - [Quickstart guide](QUICKSTART.md)
 - [Frequently asked questions](FAQ.md)
 - [What each public MCP tool does](MCP_TOOLS.md)
-- [Design guides, example tasks and hosted versus staging availability](MCP_TOOLS.md#design-guides)
+- [Design guides, example tasks and availability on your connection](MCP_TOOLS.md#design-guides)
 - [Machine-readable public MCP tool names](tools.json)
 - [Public verification suite](verification/README.md)
 - [Evidence and limits](EVIDENCE.md)
