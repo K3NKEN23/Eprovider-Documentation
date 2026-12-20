@@ -19,6 +19,14 @@ Yes. You can connect Claude web/desktop custom connectors and Claude Code CLI us
 ## Can EProvider connect to Gemini?
 Yes. You can connect Gemini Connected Apps (where supported by your Google account/region) and Gemini CLI using the OAuth MCP setup instructions.
 
+## How do I connect Cursor or Codex?
+
+Follow the [client instructions](./CONNECT_AI.md) for your workspace or terminal. Start by asking the assistant to find your build command without making changes.
+
+## Does EProvider automatically share users across all projects?
+
+No. The [linked app example](./HOSTING.md) has dedicated identity and synchronization functions. Independent projects still need their own access controls and explicit integration.
+
 ## Can I use EProvider without AI?
 Yes. Every project can be built and managed manually through the browser console (Code Editor, Table Editor, Schema & RLS, Migrations, Edge Functions, Secret Cloud, and Deployments).
 

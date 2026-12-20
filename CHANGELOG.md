@@ -2,6 +2,12 @@
 
 Notable public repository updates and user-facing platform milestones.
 
+## 2026-12-20
+
+- Added [client setup and a read-only first prompt](./CONNECT_AI.md), including how to check AI activity and interpret missing provider usage.
+- Published [hosting checks](./HOSTING.md) for a group of 37 sites. Four more moved to strict enforcement. The remaining 15 retain report-only checks for the stricter rules.
+- Documented linked session handling in three example projects, task date synchronization and a fix for forum profile creation.
+
 ## 2026-12-19
 
 - Resolved Launch Board’s missing Content-Security-Policy header. [The deployed browser retest](./RESEARCH.md#signed-in-browser-retest-on-the-deployed-site) verified two users’ private task lists and reports after reloads and an account swap. Preview Studio passed all five checks.

@@ -19,6 +19,14 @@ EProvider is a **proprietary hosted full-stack development and hosting platform*
 > [!NOTE]
 > This is EProvider's public transparency and developer reference repository, not an open-source release of the platform. Private platform source code, internal infrastructure configuration, and security enforcement internals are not included.
 
+## From idea to live app
+
+[Try the interactive examples](https://app.eprovider.site/) · [Connect ChatGPT, Claude, Gemini, Cursor or Codex](./CONNECT_AI.md) · [Check a published site](./HOSTING.md)
+
+Choose a sample, copy a starter prompt and verify the assistant is looking at your project. Check **AI activity** to see the recorded operations. Review the change in Preview before deploying.
+
+**20 December 2026.** Four additional sites passed the strict hosting policy checks. [Read the rollout results and limits](./HOSTING.md), including the linked task, note and calendar example.
+
 ## Try a template before signing up
 
 Open the [template showcase](https://eprovider.site/#templates) or try any of these live demos. They use sample content. When you want your own workspace, choose **Create from Template**.

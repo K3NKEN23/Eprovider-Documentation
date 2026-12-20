@@ -4,6 +4,9 @@
 
 ## Official sources
 
+- [AI clients and first prompt](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/CONNECT_AI.md)
+- [Hosting checks and linked projects](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/HOSTING.md)
+
 - [Platform](https://eprovider.site/)
 - [Live sample templates](https://eprovider.site/#templates)
 - [Project gallery](https://app.eprovider.site/projects?view=templates)
