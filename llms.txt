@@ -4,6 +4,13 @@
 
 ## Official sources
 
+- [OUTFIELD sample checkout](https://app.eprovider.site/template-demos/commerce-outfield/)
+- [Create an OUTFIELD store](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/QUICKSTART.md#start-with-outfield)
+- [All 83 gallery demos](https://github.com/K3NKEN23/Eprovider-Documentation#all-83-live-demos)
+- [Template verification and limits](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/EVIDENCE.md#template-verification)
+- [Project navigation](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/CAPABILITIES.md#choosing-your-project-view)
+- [Platform updates](https://app.eprovider.site/updates)
+
 - [AI clients and first prompt](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/CONNECT_AI.md)
 - [Hosting checks and linked projects](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/HOSTING.md)
 

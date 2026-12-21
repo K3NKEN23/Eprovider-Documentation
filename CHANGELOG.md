@@ -2,7 +2,17 @@
 
 Notable public repository updates and user-facing platform milestones.
 
+## 2026-12-21
+
+- Featured [OUTFIELD](https://eprovider.site/#outfield) on the shared homepage. The [store walkthrough](./QUICKSTART.md#start-with-outfield) covers three seasonal looks, stock by size, sign-in, pay-on-delivery orders and downloadable receipts.
+- Refreshed 82 other gallery demos and five developer starters with individual layouts, new artwork, animations and reduced-motion support. Browse [all 83 demos](./README.md#all-83-live-demos) or review the [verification scope](./EVIDENCE.md#template-verification). Existing projects retain their files.
+- The homepage now uses current gallery screenshots. Coffee Shop, Calendar Studio and Task Manager remain in the hero. The [What’s new section](https://eprovider.site/#new-in-eprovider) shows the three latest published updates from the [public archive](https://app.eprovider.site/updates).
+- Updated the public, documentation, sign-in, registration and password recovery pages to share the homepage design. [Connect with AI](https://app.eprovider.site/connect-ai) offers client-specific setup paths.
+- Simplified [project navigation](./CAPABILITIES.md#choosing-your-project-view) to 12 everyday shortcuts in Simple. Advanced retains the full menu. Compact and its external assistant handoff remain an administrator beta.
+
 ## 2026-12-20
+
+- Updated Coffee Shop dependencies and corrected a preview warning about Vite’s built-in base path. The [maintenance checks](./EVIDENCE.md#coffee-shop-and-assistant-checks) covered sign-in, saved orders and receipt validation.
 
 - Added [client setup and a read-only first prompt](./CONNECT_AI.md), including how to check AI activity and interpret missing provider usage.
 - Published [hosting checks](./HOSTING.md) for a group of 37 sites. Four more moved to strict enforcement. The remaining 15 retain report-only checks for the stricter rules.

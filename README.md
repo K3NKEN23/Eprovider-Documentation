@@ -25,22 +25,145 @@ EProvider is a **proprietary hosted full-stack development and hosting platform*
 
 Choose a sample, copy a starter prompt and verify the assistant is looking at your project. Check **AI activity** to see the recorded operations. Review the change in Preview before deploying.
 
+**21 December 2026.** [OUTFIELD](https://eprovider.site/#outfield) leads the refreshed [template gallery](#all-83-live-demos). See the [release notes](./CHANGELOG.md) for the new designs, simpler project navigation and public page updates.
+
 **20 December 2026.** Four additional sites passed the strict hosting policy checks. [Read the rollout results and limits](./HOSTING.md), including the linked task, note and calendar example.
 
 ## Try a template before signing up
+
+[![OUTFIELD storefront with the Ridge Shell in the first of three seasonal looks](https://app.eprovider.site/template-previews/commerce-outfield.jpg?v=29efe9a450653c95)](https://app.eprovider.site/template-demos/commerce-outfield/)
+
+[**Open OUTFIELD**](https://app.eprovider.site/template-demos/commerce-outfield/) and pick the Ridge Shell. Choose a size, add it to your bag and complete the demo checkout for a sample receipt. No payment, address or account is required. [Create your own store](./QUICKSTART.md#start-with-outfield) to use customer accounts, inventory by size and order history.
 
 Open the [template showcase](https://eprovider.site/#templates) or try any of these live demos. They use sample content. When you want your own workspace, choose **Create from Template**.
 
 | Template | What to try |
 | --- | --- |
-| [Coffee Shop](https://app.eprovider.site/template-demos/commerce-coffee/) | Open the menu, filter by Bakery and inspect the cinnamon bun. |
-| [Calendar Studio](https://app.eprovider.site/template-demos/calendar-workspace/) | Choose **New event** and explore the schedule. |
-| [Photographer Portfolio](https://app.eprovider.site/template-demos/portfolio-photographer/) | Choose **Portrait** to narrow the series. |
-| [Flower Shop](https://app.eprovider.site/template-demos/commerce-flowers/) | Select the market bouquet and inspect the order options. |
+| [Coffee Shop](https://app.eprovider.site/template-demos/commerce-coffee/) | Pick a drink and add it to a sample order. |
+| [Calendar Studio](https://app.eprovider.site/template-demos/calendar-workspace/) | Schedule an event and check the agenda. |
+| [Photographer Portfolio](https://app.eprovider.site/template-demos/portfolio-photographer/) | Browse editorial and portrait assignments. |
+| [Flower Shop](https://app.eprovider.site/template-demos/commerce-flowers/) | Choose a bouquet and check the order options. |
 | [Task Manager](https://app.eprovider.site/template-demos/task-manager/) | Add a task and move it to Done. |
-| [Brand Designer Portfolio](https://app.eprovider.site/template-demos/portfolio-brand-designer/) | Filter the work by Packaging. |
+| [Brand Designer Portfolio](https://app.eprovider.site/template-demos/portfolio-brand-designer/) | Compare visual identity and packaging projects. |
 
 [Build and deploy your own task board](./QUICKSTART.md) · [Browse the gallery](https://app.eprovider.site/projects?view=templates) · [Connect with AI](https://app.eprovider.site/connect-ai)
+
+## All 83 live demos
+
+The [homepage](https://eprovider.site/#templates) highlights seven examples. The full directory below covers the public gallery on 21 December 2026. Demos use sample content. In [Projects](https://app.eprovider.site/projects?view=templates), **Create from Template** gives you a separate workspace. Existing projects keep their files. [What we verified](./EVIDENCE.md#template-verification)
+
+<details>
+<summary>Storefronts (13)</summary>
+
+- [Accessories Store](https://app.eprovider.site/template-demos/commerce-accessories/)
+- [Bicycle Workshop](https://app.eprovider.site/template-demos/commerce-bicycle/)
+- [Cake Shop](https://app.eprovider.site/template-demos/commerce-cakes/)
+- [Ceramics Preorder](https://app.eprovider.site/template-demos/commerce-ceramics/)
+- [Coffee Shop](https://app.eprovider.site/template-demos/commerce-coffee/)
+- [Flower Shop](https://app.eprovider.site/template-demos/commerce-flowers/)
+- [Food Store](https://app.eprovider.site/template-demos/commerce-food/)
+- [General Store](https://app.eprovider.site/template-demos/commerce-store/)
+- [Motors & Auto](https://app.eprovider.site/template-demos/commerce-motors/)
+- [OUTFIELD](https://app.eprovider.site/template-demos/commerce-outfield/)
+- [Plant Shop](https://app.eprovider.site/template-demos/commerce-plants/)
+- [Restaurant Website](https://app.eprovider.site/template-demos/commerce-restaurant/)
+- [Shoe Store](https://app.eprovider.site/template-demos/commerce-shoes/)
+
+</details>
+
+<details>
+<summary>Full-stack apps (9)</summary>
+
+- [Bookmarks Hub](https://app.eprovider.site/template-demos/bookmarks-fullstack/)
+- [Calendar Studio](https://app.eprovider.site/template-demos/calendar-workspace/)
+- [Community Forum](https://app.eprovider.site/template-demos/forum-page/)
+- [Counter POS](https://app.eprovider.site/template-demos/point-of-sale/)
+- [E-Library](https://app.eprovider.site/template-demos/digital-library/)
+- [Feedback Board](https://app.eprovider.site/template-demos/feedback-board-fullstack/)
+- [Notepad App](https://app.eprovider.site/template-demos/notepad-fullstack/)
+- [Reading List](https://app.eprovider.site/template-demos/reading-list-fullstack/)
+- [Task Manager](https://app.eprovider.site/template-demos/task-manager/)
+
+</details>
+
+<details>
+<summary>Pages (14)</summary>
+
+- [Cabin Retreat](https://app.eprovider.site/template-demos/cabin-retreat/)
+- [Digital Business Card](https://app.eprovider.site/template-demos/card-page/)
+- [Dog Walking & Pet Care](https://app.eprovider.site/template-demos/dog-services/)
+- [Editorial Blog](https://app.eprovider.site/template-demos/blog-editorial/)
+- [Event Website & RSVP](https://app.eprovider.site/template-demos/event-registration/)
+- [Item Advertisement](https://app.eprovider.site/template-demos/item-advertisement/)
+- [Movie Watchlist](https://app.eprovider.site/template-demos/movie-page/)
+- [Places Map](https://app.eprovider.site/template-demos/map-page/)
+- [Pricing Page](https://app.eprovider.site/template-demos/pricing-page/)
+- [Product Changelog](https://app.eprovider.site/template-demos/changelog-page/)
+- [Product Hero](https://app.eprovider.site/template-demos/hero-page/)
+- [Recipe Journal](https://app.eprovider.site/template-demos/recipe-page/)
+- [Vlog Journal](https://app.eprovider.site/template-demos/vlog-page/)
+- [Weather Dashboard](https://app.eprovider.site/template-demos/weather-page/)
+
+</details>
+
+<details>
+<summary>Portfolios (13)</summary>
+
+- [Applicant Portfolio](https://app.eprovider.site/template-demos/portfolio-applicant/)
+- [Artistic Portfolio](https://app.eprovider.site/template-demos/portfolio-artistic/)
+- [Brand Designer Portfolio](https://app.eprovider.site/template-demos/portfolio-brand-designer/)
+- [Cartoon & Animation Portfolio](https://app.eprovider.site/template-demos/portfolio-cartoon/)
+- [Creative Studio](https://app.eprovider.site/template-demos/creative-studio/)
+- [Designer Portfolio](https://app.eprovider.site/template-demos/designer-portfolio/)
+- [Editorial Lookbook](https://app.eprovider.site/template-demos/editorial-lookbook/)
+- [Game Developer Portfolio](https://app.eprovider.site/template-demos/portfolio-game-developer/)
+- [Minimalist Portfolio](https://app.eprovider.site/template-demos/portfolio-minimal/)
+- [Photographer Portfolio](https://app.eprovider.site/template-demos/portfolio-photographer/)
+- [Professional Portfolio](https://app.eprovider.site/template-demos/portfolio-professional/)
+- [Programmer Portfolio](https://app.eprovider.site/template-demos/portfolio-programmer/)
+- [Website Developer Portfolio](https://app.eprovider.site/template-demos/portfolio-website-developer/)
+
+</details>
+
+<details>
+<summary>Design and marketing (34)</summary>
+
+- [Arc Lamp Archive](https://app.eprovider.site/template-demos/landing-arc-lamp-exhibition/)
+- [Bookend](https://app.eprovider.site/template-demos/landing-bookend-plans/)
+- [Breakwater Advisory](https://app.eprovider.site/template-demos/landing-breakwater-advisory/)
+- [Cinderworks Industrial Catalogue](https://app.eprovider.site/template-demos/landing-cinderworks/)
+- [City Field Guide Book Launch](https://app.eprovider.site/template-demos/landing-city-field-guide/)
+- [Clockwork Relay](https://app.eprovider.site/template-demos/landing-clockwork-relay/)
+- [Common Room Studio](https://app.eprovider.site/template-demos/landing-common-room-studio/)
+- [Crossing Summit](https://app.eprovider.site/template-demos/landing-crossing-summit/)
+- [Dawn Checklist](https://app.eprovider.site/template-demos/landing-dawn-checklist/)
+- [Dream Build & Renovation](https://app.eprovider.site/template-demos/dream-build/)
+- [Dream Car Showcase](https://app.eprovider.site/template-demos/dream-car/)
+- [Dream House Listing](https://app.eprovider.site/template-demos/dream-house/)
+- [Edition Publicity](https://app.eprovider.site/template-demos/landing-edition-publicity/)
+- [Ember Identity](https://app.eprovider.site/template-demos/landing-ember-identity/)
+- [Ferry Weekend](https://app.eprovider.site/template-demos/landing-ferry-weekend/)
+- [Focus Notes](https://app.eprovider.site/template-demos/landing-focus-notes/)
+- [Fretboard Studio](https://app.eprovider.site/template-demos/landing-fretboard-studio/)
+- [Late Shift Cinema](https://app.eprovider.site/template-demos/landing-late-shift-cinema/)
+- [Lumen Workshop](https://app.eprovider.site/template-demos/landing-lumen-workshop/)
+- [Measured](https://app.eprovider.site/template-demos/landing-measured-pricing/)
+- [Motion Club](https://app.eprovider.site/template-demos/landing-motion-club/)
+- [Night Frequency Press Kit](https://app.eprovider.site/template-demos/landing-night-frequency/)
+- [Parallax Ops](https://app.eprovider.site/template-demos/landing-parallax-ops/)
+- [Pocket Pantry](https://app.eprovider.site/template-demos/landing-pocket-pantry/)
+- [Pollen Studio](https://app.eprovider.site/template-demos/landing-pollen-studio/)
+- [Print Lab](https://app.eprovider.site/template-demos/landing-print-lab/)
+- [Quiet Frame](https://app.eprovider.site/template-demos/landing-quiet-frame-exhibit/)
+- [Relayline Workflow Launch](https://app.eprovider.site/template-demos/landing-relayline/)
+- [SaaS landing page](https://app.eprovider.site/template-demos/landing-page/)
+- [Signal Garden](https://app.eprovider.site/template-demos/landing-signal-garden/)
+- [Sunday Scoop Gelateria](https://app.eprovider.site/template-demos/landing-sunday-scoop/)
+- [Sundial Journal](https://app.eprovider.site/template-demos/landing-sundial-journal/)
+- [Switchyard Lab](https://app.eprovider.site/template-demos/landing-switchyard/)
+- [Tideline Retreat](https://app.eprovider.site/template-demos/landing-tideline-retreat/)
+
+</details>
 
 ## One project. Two ways to build.
 

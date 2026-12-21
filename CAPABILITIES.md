@@ -6,7 +6,7 @@ A searchable overview of user-facing capabilities on the hosted EProvider platfo
 - **AI-assisted development:** Connect compatible AI assistants over MCP to inspect project context, scaffold starters, propose migrations, manage Edge Functions, and check deployment readiness.
 - **MCP integration:** OAuth-authenticated MCP endpoint with per-project consent, read-only vs. write scopes, catalog revision tracking, and a guided workflow entry point (`workflow_get_guidance`).
 - **Project management:** Isolated projects with separate workspaces, schemas, API keys, sites, and role-based team access via Organizations.
-- **Workspace editing:** Browser Code Editor with Beginner, Developer, and Visual modes, file tree, live preview, problems/logs dock, and checkpoints.
+- **Workspace editing** includes a file tree, live preview, problems and logs, and checkpoints. Visual Mode and Website Builder remain limited to eligible administrators.
 - **Databases:** Per-project Postgres schema with a Table Editor (CSV import/export, inline edits), Schema & RLS designer, SQL Editor, and versioned Up/Down Migrations.
 - **Application authentication:** Built-in per-project user sign-up, sign-in, and session tokens for generated applications.
 - **Edge Functions:** Sandboxed TypeScript backend functions with per-function caller roles (`anon`, `authenticated`, `service_role`, `agent`), versioned deploys, and logs.
@@ -16,6 +16,22 @@ A searchable overview of user-facing capabilities on the hosted EProvider platfo
 - **Application previews & deployment:** Live dev-server previews, build diagnostics, reserved `.eprovider.site` preview URLs, custom domain routing, and release promotion/rollback.
 - **Logs & monitoring:** Phased build logs, Edge Function logs, runtime instance status, and audit logs with automatic secret redaction.
 - **Developer workflows:** Move seamlessly between AI chat and manual console editing on the same project.
+
+## Choosing your project view
+
+**Simple** groups everyday tasks in the sidebar. Some actions depend on project access and plan.
+
+| Group | Shortcuts |
+| --- | --- |
+| Project | Overview, AI Assistant, AI activity, Notes |
+| Build | Editor, Table Editor, Migrations, Deploy |
+| Account | Settings, Appearance, Security, Download App |
+
+Switch to **Advanced** for the full navigation, including SQL Editor, Edge Functions, API Keys and Secret Cloud. Switching views keeps the same project and permissions. **Compact** is a separate administrator beta. Its browser handoff opens an external assistant. Sign in there and check the connection and project before asking it to work. Review edits in Preview before publishing.
+
+## Starting from a template
+
+The [public directory](./README.md#all-83-live-demos) includes apps, storefronts, standalone pages, portfolios and marketing sites. A demo lets you try the interface with sample content. A project created in the [gallery](https://app.eprovider.site/projects?view=templates) has its own workspace and the services listed for that template. [OUTFIELD](./QUICKSTART.md#start-with-outfield) includes authentication, inventory, checkout and downloadable receipts. A static portfolio has different requirements.
 
 ## Adaptive Context Engine research
 

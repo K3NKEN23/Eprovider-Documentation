@@ -1,9 +1,11 @@
 # Evidence and limits
 
-Last updated **2026-12-19**. Each row records the date of its own check. These are EProvider operator observations and sanitized supplementary checks. Some checks are reproducible without an account; none is an independent security audit or a guarantee that every tool, client, and project combination works.
+Last updated **2026-12-21**. Each row records the date of its own check. These are EProvider operator observations and sanitized supplementary checks. Some checks are reproducible without an account; none is an independent security audit or a guarantee that every tool, client, and project combination works.
 
 | Capability | Verification method | Result | Verification scope | Date |
 | --- | --- | --- | --- | --- |
+| [Template gallery](#template-verification) | Public demo entry and cover comparisons | 83 demo pages with matching titles and entry assets, 83 matching covers | Public HTTP checks. Selected flows received additional browser tests. | 2026-12-21 |
+| [OUTFIELD](./QUICKSTART.md#start-with-outfield) | Two fresh staging projects and public demo checkout | Checked sign-in, stock reservations, order history, receipt retry and customer isolation in staging | Public demo uses sample data. No payment processed. | 2026-12-21 |
 | [Task Manager quickstart](./RESEARCH.md#signed-in-browser-retest-on-the-deployed-site) | Fresh project, editor preview, [API results and deployed browser checks](./verification/task-manager-2026-12-19.json) | Six cross-account API operations returned zero rows. Private cards and report counts followed each user across tabs. The hosting audit passed 5/5 after the CSP fix. | One hostname, one browser, two signed-in test accounts. | 2026-12-19 |
 | [Production MCP payloads](./verification/LOOKUP_2026-12-19.md) | Eight recorded project calls in four fresh chats and a matched local filesystem MCP reference | All four live answers correct. Root-only EProvider payloads fell from 8,897 to 3,322 tokens. The local reference used fewer tokens at both depths. | One task, explicit scope, no provider usage or cost figures | 2026-12-19 |
 | [Token measurements](./verification/CONTEXT_2026-12-19.md) | Isolated projects and 64 local model calls | Targeted context reduced total tokens 86.1% for lookups and 80.3% for edits. Both edit paths passed 8/16 on different cases. | Synthetic tasks, no hosted token or cost data | 2026-12-19 |
@@ -25,6 +27,34 @@ Last updated **2026-12-19**. Each row records the date of its own check. These a
 | Console onboarding UI | Browser checks with simulated account data | Passed at tested desktop & mobile widths | Deployed console welcome, first visits, navigation, and Guide Me replay; does not test real signup | 2026-11-29 |
 | Application authentication & private data (SDK alpha) | Isolated two-user functional test | Passed in local stack | Two synthetic app users managed private notes and invoked an authenticated Edge Function; cross-user writes and anonymous calls denied. Not yet verified on hosted preview | 2026-11-30 |
 | Scoped cross-project sharing pilot | Live pilot with synthetic data | Passed, then closed | One approved read succeeded and was denied after revocation; not generally available | 2026-11-27 |
+
+## Template verification
+
+The 21 December 2026 release includes [83 gallery demos](./README.md#all-83-live-demos). OUTFIELD is the new storefront. The two design passes cover the other 82 demos and five developer starters. The empty workspace is separate.
+
+| Check | Result and scope |
+| --- | --- |
+| Public gallery | Compared each public HTML title and referenced entry assets with the release, then compared the JPEG bytes for each versioned cover. The public delivery service can rewrite contact links, so these checks do not require byte-identical HTML. |
+| First design pass | 27 demos received individual entrances. Ten generated scenes replaced duplicate photos. Five obsolete files were removed. All 27 local builds, type checks and test suites passed. Nineteen desktop covers changed after recapture. |
+| Second design pass | 55 demos and five developer starters received 32 generated images and 28 SVG illustrations. All 60 built and passed type checks. The 56 available test suites passed. Four developer starters lacked a built-in suite. |
+| Motion and layout | Desktop and phone browser tests covered normal and reduced motion. The last pass also checked narrow layouts at 360, 390, 820 and 1440 CSS pixels. These were emulated Chromium viewports. Physical devices and other browser engines remain outside this evidence. |
+| Storefronts | Staging checked sample orders and selected fresh projects, including Coffee Shop, Cake Shop, Food Store and Shoe Store. Checks covered sign-up, order persistence and receipt functions on selected projects. This is not proof of every checkout on every host. |
+| OUTFIELD | Two staging projects passed setup and preview. Tests exercised sign-up, order history after sign-in, access separation between customers, stock contention and retrying a failed receipt download without a second order. The public demo produced a sample receipt at 1440 and 390 pixels. |
+| Console | Simulated desktop and mobile roles checked Simple and Advanced navigation and the restricted Compact option. These checks concern menu visibility. They do not independently audit authorization. |
+
+To repeat the public check, open [OUTFIELD](https://app.eprovider.site/template-demos/commerce-outfield/) in a private window, select a size and follow **Add to bag → Demo checkout → Complete demo**. Check that the receipt says the order was simulated. Try another [gallery demo](./README.md#all-83-live-demos) with reduced motion enabled. For persistent customer data use the [separate project test](./QUICKSTART.md#start-with-outfield).
+
+### Homepage release checks
+
+Both [eprovider.site](https://eprovider.site/) and [app.eprovider.site](https://app.eprovider.site/) served the same homepage HTML, scripts and styles in the release check. We checked all seven demo links and cover images, canonical metadata, account redirects and the three most recent published entries. The first staged toolbar overran its row by six pixels. After correcting the margin we checked ten viewport widths from 320 to 1440 pixels. We repeated the preview switch, enlarged view, gallery expansion and sample checkout at desktop and phone widths on the released build. No real order was sent.
+
+## Coffee Shop and assistant checks
+
+On 20 December a dependency audit of the Coffee Shop candidate reported zero advisories, down from two in the previous lockfile. This is a dated check of that dependency set. The preview inspector now recognizes Vite’s built-in `import.meta.env.BASE_URL`. Projects that explicitly require a server environment variable still need it configured.
+
+A test customer placed a no-charge pickup order in Preview. On the deployed test shop, a return sign-in showed the saved order and its receipt check succeeded. This is a separate test from the sample storefront demos above.
+
+In a read-only Coffee Shop exercise, ChatGPT identified build and menu details. Claude answered the three lookup questions using an existing connection and five successful operations appeared in project activity. The Gemini consent screen still included write access, so the read-only test stopped before granting access. Cursor hit an agent usage limit and the retry recorded no project read. These results describe those sessions only. [Setup and verification steps](./CONNECT_AI.md)
 
 ## Terminology
 

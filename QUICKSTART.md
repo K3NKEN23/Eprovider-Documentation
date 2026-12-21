@@ -2,6 +2,8 @@
 
 Start with [the interactive demo](https://app.eprovider.site/template-demos/task-manager/). Move a card to **Done**. Changes there are temporary. This walkthrough uses a fresh project, two test accounts and one private task. Use fictional data throughout.
 
+Prefer a shop? [Start with OUTFIELD](#start-with-outfield) or [browse all 83 demos](./README.md#all-83-live-demos).
+
 ## 1. Create Launch Board
 
 Open [EProvider Templates](https://app.eprovider.site/projects?view=templates), sign in, find **Task Manager**, choose **Create from Template** and name it **Launch Board**. Check the project name and setup report. Wait for the database, tenant authentication and `task-summary` Edge Function to be ready. Stop on a setup error.
@@ -105,3 +107,24 @@ Expect a single “Passed account…” line. A failed check stops the script. R
 Review the source diff and the build output. Check the preview on a narrow screen and test keyboard entry. Resolve any skipped or failed checks. In **Deploy**, claim an available site name, confirm the target and choose **Deploy site** when ready to publish. Follow the build in deployment history.
 
 Open the resulting URL in a clean browser session. Sign in with a test account, create a task, reload, verify the report and remove the task. Check the second account again. If a user sees someone else’s rows, stop sharing the site and investigate access policies immediately. A site rollback alone cannot restore database rows.
+
+## Start with OUTFIELD
+
+The [public demo](https://app.eprovider.site/template-demos/commerce-outfield/) is a way to try the shop before creating a project. Use the arrows to change the seasonal look, then return to the first look. Select **Ridge Shell**, choose a size and select **Add to bag → Demo checkout → Complete demo**. The receipt is a sample. This flow stays in the browser and sends no order.
+
+### Create a working store
+
+1. Sign in to the [template gallery](https://app.eprovider.site/projects?view=templates). Select **Storefronts → OUTFIELD → Create from Template**. Name your project and wait for setup to finish. Creating from the gallery provisions app authentication, the database and the receipt Edge Function. Copying the source files alone skips that setup.
+2. Open **Editor**, start Preview and select an available size. From the bag, sign up with an app test account. The app account is separate from your EProvider console login.
+3. On your own test project, place a test order with fictional delivery details. Check the total, stock for the selected size and the receipt download. Sign out, sign back in and check order history. If the order saved but the download failed, retry the receipt from the existing order.
+4. Before launch, use a second test customer to check that the first customer's orders are private. Review your products, prices, shipping, returns and contact information. Use **Deploy** and repeat the checks on the published site.
+
+OUTFIELD records payment due on delivery. A receipt shows the amount owed. Online card collection, tax handling, email delivery and fulfillment require separate work.
+
+### Ask an assistant to review the flow
+
+After you [connect an assistant](./CONNECT_AI.md), substitute your own project name in this request.
+
+> Inspect only my OUTFIELD test store. Show where stock is checked by size and where an order receipt is created. Explain what happens if I retry the download. Leave files, inventory and orders unchanged.
+
+See the [staging checks and their limits](./EVIDENCE.md#template-verification).

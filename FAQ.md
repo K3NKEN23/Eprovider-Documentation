@@ -4,6 +4,18 @@
 
 Yes. Open the [template showcase](https://eprovider.site/#templates) and choose **Live Demo**. Use sample data. To make your own copy, select **Create from Template** and sign in. The [quickstart](./QUICKSTART.md) walks through a task board.
 
+## Will the redesign change a site I already built?
+
+Existing project files and published sites stay in place. Create a separate project to try the new layout. Compare it in Preview before bringing changes into your own site.
+
+## Why does OUTFIELD show a sample receipt?
+
+[Demo checkout](https://app.eprovider.site/template-demos/commerce-outfield/) runs locally with sample content. For persistent orders, create a project from the gallery and use an app account. The [store walkthrough](./QUICKSTART.md#start-with-outfield) explains payment on delivery.
+
+## Where did my project tools go?
+
+Use **Advanced** to find SQL Editor, Edge Functions, Secret Cloud and the other technical tools. [Simple mode](./CAPABILITIES.md#choosing-your-project-view) keeps 12 common shortcuts. Compact is currently an admin beta.
+
 ## What is EProvider?
 EProvider is a proprietary hosted full-stack development and hosting platform at [eprovider.site](https://eprovider.site/) that combines workspaces, Postgres databases, authentication, storage, Edge Functions, Secret Cloud, and deployment.
 

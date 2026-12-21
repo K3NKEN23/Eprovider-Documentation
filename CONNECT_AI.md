@@ -9,6 +9,12 @@ EProvider gives you a browser editor, a database and a place to publish. An assi
 3. Configure your client below. Follow the browser sign-in, check the account and read the access summary. Select the narrowest grant that suits your task. Decline if it covers projects or actions you do not intend to share.
 4. Return to the client and enable the connection in the conversation. If a client shows a server as configured but lists no tools, finish authorization, refresh the tool list and check your workspace policy.
 
+## Working from the console
+
+Use [Connect with AI](https://app.eprovider.site/connect-ai) for setup. In a project, **AI Assistant** and **AI activity** are available in Simple mode. If you open an assistant in another tab, sign in with that provider and confirm EProvider is available in the chat. Opening a tab alone proves neither a connection nor permission to send messages. A browser sign-in, MCP authorization and a separately configured model API provider serve different purposes.
+
+For an example that checks a real shop without submitting an order, try the [OUTFIELD review prompt](./QUICKSTART.md#ask-an-assistant-to-review-the-flow). Check the project name and access scope again before approving a change.
+
 ## Client setup
 
 ### ChatGPT
@@ -65,4 +71,4 @@ Open **AI activity** in your project. Look under **Activity by client** for the 
 
 Start a preview from the editor. Add a test task, change its status and reload. Open Deploy, check readiness, choose an available site name and start the deployment when ready. Open the public link and repeat the checks with test accounts. [Verify hosting policies](./HOSTING.md)
 
-These instructions describe setup paths. They do not certify a fresh end-to-end run for every client, account tier or version.
+See the [Coffee Shop client checks](./EVIDENCE.md#coffee-shop-and-assistant-checks) for successful reads and the Gemini and Cursor limits. These instructions describe setup paths. They do not certify a fresh end-to-end run for every client, account tier or version.
