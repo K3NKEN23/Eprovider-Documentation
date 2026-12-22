@@ -5,9 +5,9 @@ Notable public repository updates and user-facing platform milestones.
 ## Latest published announcements
 
 <!-- sync:updates -->
+- 2026-12-22 · [Meet OUTFIELD and explore 82 redesigned templates](https://app.eprovider.site/updates)
 - 2026-12-09 · [A better Updates page and built-in AI guidance](https://app.eprovider.site/updates)
 - 2026-12-09 · [ChatGPT can find the right guidance during a website build](https://app.eprovider.site/updates)
-- 2026-12-09 · [Built-in AI skills and a simpler project setup](https://app.eprovider.site/updates)
 <!-- /sync:updates -->
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
