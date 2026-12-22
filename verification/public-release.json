@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "projects": {
+    "free": 2,
+    "pro": 10,
+    "team": 25
+  },
+  "demos": [
+    {
+      "id": "blog-editorial",
+      "name": "Editorial Blog",
+      "category": "pages"
+    },
+    {
+      "id": "bookmarks-fullstack",
+      "name": "Bookmarks Hub",
+      "category": "fullstack"
+    },
+    {
+      "id": "cabin-retreat",
+      "name": "Cabin Retreat",
+      "category": "pages"
+    },
+    {
+      "id": "calendar-workspace",
+      "name": "Calendar Studio",
+      "category": "fullstack"
+    },
+    {
+      "id": "card-page",
+      "name": "Digital Business Card",
+      "category": "pages"
+    },
+    {
+      "id": "changelog-page",
+      "name": "Product Changelog",
+      "category": "pages"
+    },
+    {
+      "id": "commerce-accessories",
+      "name": "Accessories Store",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-bicycle",
+      "name": "Bicycle Workshop",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-cakes",
+      "name": "Cake Shop",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-ceramics",
+      "name": "Ceramics Preorder",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-coffee",
+      "name": "Coffee Shop",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-flowers",
+      "name": "Flower Shop",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-food",
+      "name": "Food Store",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-motors",
+      "name": "Motors & Auto",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-outfield",
+      "name": "OUTFIELD",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-plants",
+      "name": "Plant Shop",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-restaurant",
+      "name": "Restaurant Website",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-shoes",
+      "name": "Shoe Store",
+      "category": "commerce"
+    },
+    {
+      "id": "commerce-store",
+      "name": "General Store",
+      "category": "commerce"
+    },
+    {
+      "id": "creative-studio",
+      "name": "Creative Studio",
+      "category": "designer"
+    },
+    {
+      "id": "designer-portfolio",
+      "name": "Designer Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "digital-library",
+      "name": "E-Library",
+      "category": "fullstack"
+    },
+    {
+      "id": "dog-services",
+      "name": "Dog Walking & Pet Care",
+      "category": "pages"
+    },
+    {
+      "id": "dream-build",
+      "name": "Dream Build & Renovation",
+      "category": "marketing"
+    },
+    {
+      "id": "dream-car",
+      "name": "Dream Car Showcase",
+      "category": "marketing"
+    },
+    {
+      "id": "dream-house",
+      "name": "Dream House Listing",
+      "category": "marketing"
+    },
+    {
+      "id": "editorial-lookbook",
+      "name": "Editorial Lookbook",
+      "category": "designer"
+    },
+    {
+      "id": "event-registration",
+      "name": "Event Website & RSVP",
+      "category": "pages"
+    },
+    {
+      "id": "feedback-board-fullstack",
+      "name": "Feedback Board",
+      "category": "fullstack"
+    },
+    {
+      "id": "forum-page",
+      "name": "Community Forum",
+      "category": "fullstack"
+    },
+    {
+      "id": "hero-page",
+      "name": "Product Hero",
+      "category": "pages"
+    },
+    {
+      "id": "item-advertisement",
+      "name": "Item Advertisement",
+      "category": "pages"
+    },
+    {
+      "id": "landing-arc-lamp-exhibition",
+      "name": "Arc Lamp Archive",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-bookend-plans",
+      "name": "Bookend",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-breakwater-advisory",
+      "name": "Breakwater Advisory",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-cinderworks",
+      "name": "Cinderworks Industrial Catalogue",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-city-field-guide",
+      "name": "City Field Guide Book Launch",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-clockwork-relay",
+      "name": "Clockwork Relay",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-common-room-studio",
+      "name": "Common Room Studio",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-crossing-summit",
+      "name": "Crossing Summit",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-dawn-checklist",
+      "name": "Dawn Checklist",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-edition-publicity",
+      "name": "Edition Publicity",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-ember-identity",
+      "name": "Ember Identity",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-ferry-weekend",
+      "name": "Ferry Weekend",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-focus-notes",
+      "name": "Focus Notes",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-fretboard-studio",
+      "name": "Fretboard Studio",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-late-shift-cinema",
+      "name": "Late Shift Cinema",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-lumen-workshop",
+      "name": "Lumen Workshop",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-measured-pricing",
+      "name": "Measured",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-motion-club",
+      "name": "Motion Club",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-night-frequency",
+      "name": "Night Frequency Press Kit",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-page",
+      "name": "SaaS landing page",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-parallax-ops",
+      "name": "Parallax Ops",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-pocket-pantry",
+      "name": "Pocket Pantry",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-pollen-studio",
+      "name": "Pollen Studio",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-print-lab",
+      "name": "Print Lab",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-quiet-frame-exhibit",
+      "name": "Quiet Frame",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-relayline",
+      "name": "Relayline Workflow Launch",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-signal-garden",
+      "name": "Signal Garden",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-sunday-scoop",
+      "name": "Sunday Scoop Gelateria",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-sundial-journal",
+      "name": "Sundial Journal",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-switchyard",
+      "name": "Switchyard Lab",
+      "category": "marketing"
+    },
+    {
+      "id": "landing-tideline-retreat",
+      "name": "Tideline Retreat",
+      "category": "marketing"
+    },
+    {
+      "id": "map-page",
+      "name": "Places Map",
+      "category": "pages"
+    },
+    {
+      "id": "movie-page",
+      "name": "Movie Watchlist",
+      "category": "pages"
+    },
+    {
+      "id": "notepad-fullstack",
+      "name": "Notepad App",
+      "category": "fullstack"
+    },
+    {
+      "id": "point-of-sale",
+      "name": "Counter POS",
+      "category": "fullstack"
+    },
+    {
+      "id": "portfolio-applicant",
+      "name": "Applicant Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-artistic",
+      "name": "Artistic Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-brand-designer",
+      "name": "Brand Designer Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-cartoon",
+      "name": "Cartoon & Animation Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-game-developer",
+      "name": "Game Developer Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-minimal",
+      "name": "Minimalist Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-photographer",
+      "name": "Photographer Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-professional",
+      "name": "Professional Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-programmer",
+      "name": "Programmer Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "portfolio-website-developer",
+      "name": "Website Developer Portfolio",
+      "category": "designer"
+    },
+    {
+      "id": "pricing-page",
+      "name": "Pricing Page",
+      "category": "pages"
+    },
+    {
+      "id": "reading-list-fullstack",
+      "name": "Reading List",
+      "category": "fullstack"
+    },
+    {
+      "id": "recipe-page",
+      "name": "Recipe Journal",
+      "category": "pages"
+    },
+    {
+      "id": "task-manager",
+      "name": "Task Manager",
+      "category": "fullstack"
+    },
+    {
+      "id": "vlog-page",
+      "name": "Vlog Journal",
+      "category": "pages"
+    },
+    {
+      "id": "weather-page",
+      "name": "Weather Dashboard",
+      "category": "pages"
+    }
+  ],
+  "video": "/guides/connect-v2/walkthrough.mp4",
+  "duration": 331.333,
+  "chapters": [
+    {
+      "title": "Before you connect",
+      "start": 0
+    },
+    {
+      "title": "ChatGPT",
+      "start": 19.375
+    },
+    {
+      "title": "Claude",
+      "start": 62.875
+    },
+    {
+      "title": "Gemini",
+      "start": 107
+    },
+    {
+      "title": "Grok",
+      "start": 152.417
+    },
+    {
+      "title": "Microsoft Copilot",
+      "start": 176.583
+    },
+    {
+      "title": "Cursor",
+      "start": 195.708
+    },
+    {
+      "title": "GitHub Copilot in VS Code",
+      "start": 211.417
+    },
+    {
+      "title": "Codex CLI",
+      "start": 228.125
+    },
+    {
+      "title": "Claude Code",
+      "start": 238.25
+    },
+    {
+      "title": "Gemini CLI",
+      "start": 249.958
+    },
+    {
+      "title": "Other MCP clients",
+      "start": 263.125
+    },
+    {
+      "title": "Project permissions & verification",
+      "start": 275.375
+    }
+  ],
+  "updates": [
+    {
+      "title": "A better Updates page and built-in AI guidance",
+      "published_at": "2026-12-09T14:22:05.979Z"
+    },
+    {
+      "title": "ChatGPT can find the right guidance during a website build",
+      "published_at": "2026-12-09T11:14:45.777Z"
+    },
+    {
+      "title": "Built-in AI skills and a simpler project setup",
+      "published_at": "2026-12-09T10:49:20.582Z"
+    }
+  ],
+  "mcp": {
+    "toolCount": 161,
+    "revision": "sha256:3c8db7fe0d2f242d158f8d4b05aa523eb77af2b37c2fd961fe4e3cd36f5842c7"
+  }
+}

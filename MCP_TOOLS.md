@@ -4,6 +4,10 @@ This is a human-readable companion to the [161-tool anonymous snapshot](./tools.
 
 **Impact labels** describe what to expect if an authorized call succeeds, not security classifications or OAuth scopes. **Inspect** means the primary purpose is to return information; results can contain private data, logs, or code. **Manage** means it can change settings, data, or session state. **Sensitive** means use extra care: the action can handle credentials, grant temporary access, transfer information, send messages, execute code, delete data, or change what is live. Confirm the destination and intended impact before consequential actions. This guide intentionally omits invocation recipes, internal enforcement details, and unpublished tools.
 
+## Current execution limits
+
+As checked on 22 December 2026, MCP database backup and restore are disabled. A file checkpoint cannot recover database records. MCP test execution and archive replacement are restricted to isolated test fixtures. Console imports, validation and readiness checks are separate operations. Read the [hosted reference](https://app.eprovider.site/eproviderdocu/reference/mcp-tools) and check current platform policy before relying on a tool.
+
 ## Discovering tools and guides
 
 This snapshot records the anonymous catalog. A connected assistant may expose a subset, cache older tool definitions, or load tools on demand. If a guide is missing, compare the [public revision](https://supa.eprovider.site/mcp/catalog) with your client’s discovery results, check the selected connection and refresh its tools. Keep the original project permissions in place.
@@ -104,12 +108,12 @@ These tools help an assistant understand which project it is working on and what
 
 ## Database and migrations
 
-Typed row tools handle everyday data work. Migration tools separate review from schema changes. Backup and restore availability must be checked on the actual connection.
+Typed row tools handle everyday data work. Migration tools separate review from schema changes. Check the [current execution limits](#current-execution-limits) before planning recovery.
 
 | Tool | Impact | Purpose |
 | --- | --- | --- |
-| `database_create_backup` | Sensitive | Requests a snapshot of the authorized project's schema and data, when available. |
-| `database_restore_backup` | Sensitive | Requests restoring project data and schema to a verified backup, when available; can replace current state. |
+| `database_create_backup` | Sensitive | Disabled. Reserved for database snapshots. |
+| `database_restore_backup` | Sensitive | Disabled. Reserved for restoring a verified database backup. |
 | `delete_rows` | Sensitive | Deletes matching rows in the authorized table. |
 | `describe_table` | Inspect | Returns table structure and key relationships. |
 | `insert_row` | Manage | Adds a row to an authorized table. |
@@ -179,7 +183,7 @@ Inspecting a workspace, queuing a preview, and making a release live are differe
 | `deployment_rollback` | Sensitive | Makes a previous eligible release live again. |
 | `deployment_status` | Inspect | Reports deployment service and job state. |
 | `deployment_validate_production` | Inspect | Reports production readiness and checks that lack evidence. |
-| `testing_run_suite` | Sensitive | Requests supported isolated test execution when available; it is not a general shell. |
+| `testing_run_suite` | Sensitive | Isolated fixture only. Requests execution of an approved test suite. |
 
 ## Workspace, GitHub, and imports
 
@@ -237,7 +241,7 @@ Workspace tools operate on project files. File edits and preview actions may cha
 | `workspace__stop_preview` | Manage | Stops the development preview without deleting workspace files. |
 | `workspace__update_file` | Manage | Saves new contents to an existing workspace file. |
 | `workspace__upload_file` | Manage | Saves supplied file content into a new workspace file. |
-| `workspace_import_archive` | Sensitive | Requests workspace replacement from a validated archive when available; a recovery point is required. |
+| `workspace_import_archive` | Sensitive | Isolated fixture only. Replacing files requires a validated archive and recovery point. |
 | `workspace_validate_archive` | Inspect | Examines an archive and reports compatibility and safety checks without importing it. |
 
 ## Storage

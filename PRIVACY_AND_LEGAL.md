@@ -18,8 +18,8 @@ The [privacy policy](https://eprovider.site/privacy) covers EProvider's hosted s
 
 Do not send credentials or private user records through chat, GitHub, or an initial contact message. For a security report, follow [responsible disclosure](./SECURITY.md). For the checks behind this repository's claims, see [audit scope](./AUDIT_SCOPE.md).
 
-## Adaptive Context Engine research
+## Project activity and usage
 
-The isolated project activity prototype can tokenize MCP arguments and results locally. The activity record stores counts and operational metadata, including a project-specific connection reference and a recognized client family when available. It excludes raw content, prompts and credentials. Owners and administrators can filter and export the visible records. Exported copies are outside the service's 30-day history window.
+[AI activity on a hosted test project](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure) measured MCP arguments and results separately from provider billing. The [broader research workflow](./verification/ACE_EVIDENCE_2026-12-19.md) remains experimental. The activity record stores counts and operational metadata, including a project-specific connection reference and a recognized client family when available. It excludes raw content, prompts and credentials. Owners and administrators can filter and export the visible records. Exported copies are outside the service's 30-day history window.
 
 Model usage comes from a separate authorized response when available. A connected assistant's name or payload size cannot establish what its provider charged. [Measurement scope and test results](./verification/CHECKS_2026-12-19.md#what-can-a-project-owner-measure).

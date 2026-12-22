@@ -8,7 +8,9 @@
 
 [**Get Started**](./QUICKSTART.md) · [Official Website](https://eprovider.site/) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [MCP Reference](./MCP_TOOLS.md)
 
-**161 tools in the 19 December 2026 public catalog** · **AI-assisted and manual development** · **Public documentation, proprietary platform**
+<!-- sync:overview -->
+**161 advertised tools** in the [live catalog](https://supa.eprovider.site/mcp/catalog) · **83 [template demos](https://app.eprovider.site/eproviderdocu/resources/templates)**
+<!-- /sync:overview -->
 
 </div>
 
@@ -21,11 +23,15 @@ EProvider is a **proprietary hosted full-stack development and hosting platform*
 
 ## From idea to live app
 
+<!-- sync:watch -->
+[Watch the 5:31 walkthrough](https://app.eprovider.site/guides/connect-v2/walkthrough.mp4) · [Open the interactive player and transcript](https://app.eprovider.site/connect-ai)
+<!-- /sync:watch -->
+
 [Try the interactive examples](https://app.eprovider.site/) · [Connect ChatGPT, Claude, Gemini, Cursor or Codex](./CONNECT_AI.md) · [Check a published site](./HOSTING.md)
 
 Choose a sample, copy a starter prompt and verify the assistant is looking at your project. Check **AI activity** to see the recorded operations. Review the change in Preview before deploying.
 
-**21 December 2026.** [OUTFIELD](https://eprovider.site/#outfield) leads the refreshed [template gallery](#all-83-live-demos). See the [release notes](./CHANGELOG.md) for the new designs, simpler project navigation and public page updates.
+**21 December 2026.** [OUTFIELD](https://eprovider.site/#outfield) leads the refreshed [template gallery](#live-demos). See the [release notes](./CHANGELOG.md) for the new designs, simpler project navigation and public page updates.
 
 **20 December 2026.** Four additional sites passed the strict hosting policy checks. [Read the rollout results and limits](./HOSTING.md), including the linked task, note and calendar example.
 
@@ -48,9 +54,13 @@ Open the [template showcase](https://eprovider.site/#templates) or try any of th
 
 [Build and deploy your own task board](./QUICKSTART.md) · [Browse the gallery](https://app.eprovider.site/projects?view=templates) · [Connect with AI](https://app.eprovider.site/connect-ai)
 
+<a id="all-83-live-demos"></a>
+<a id="live-demos"></a>
+
+<!-- sync:gallery -->
 ## All 83 live demos
 
-The [homepage](https://eprovider.site/#templates) highlights seven examples. The full directory below covers the public gallery on 21 December 2026. Demos use sample content. In [Projects](https://app.eprovider.site/projects?view=templates), **Create from Template** gives you a separate workspace. Existing projects keep their files. [What we verified](./EVIDENCE.md#template-verification)
+Try the examples with sample data. [Create from Template](https://app.eprovider.site/projects?view=templates) gives you a separate workspace. [Verification scope](./EVIDENCE.md#template-verification)
 
 <details>
 <summary>Storefronts (13)</summary>
@@ -164,6 +174,7 @@ The [homepage](https://eprovider.site/#templates) highlights seven examples. The
 - [Tideline Retreat](https://app.eprovider.site/template-demos/landing-tideline-retreat/)
 
 </details>
+<!-- /sync:gallery -->
 
 ## One project. Two ways to build.
 
@@ -223,7 +234,7 @@ Client availability depends on the provider, account, region, and supported MCP 
 
 Try asking “Review the checkout on a phone. Where could a customer get stuck?” An assistant can use `skills_list` to find relevant guides or `skills_read` to read one by name. The client chooses whether to call a tool.
 
-The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The hosted catalog now advertises **14 guides**, including Hallmark for new landing pages and UI UX Pro Max for design systems and charts. In three read-only trials on the same storefront, ChatGPT and Claude each retrieved the expected guide for dashboard planning, storefront design and button interaction. Claude needed a tool refresh. Cursor completed OAuth, but its agent quota blocked the trials. [See what the clients actually did](./verification/CHECKS_2026-12-19.md).
+The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday requests with specific guides. The 19 December snapshot documented **14 guides**, including Hallmark for new landing pages and UI UX Pro Max for design systems and charts. In three read-only trials on the same storefront, ChatGPT and Claude each retrieved the expected guide for dashboard planning, storefront design and button interaction. Claude needed a tool refresh. Cursor completed OAuth, but its agent quota blocked the trials. [See what the clients actually did](./verification/CHECKS_2026-12-19.md).
 
 ## Research and verification
 
@@ -235,7 +246,7 @@ On one Cake Shop lookup, ChatGPT and Claude both found the correct build command
 
 | Public reference | Purpose |
 | --- | --- |
-| [MCP tool catalog guide](./MCP_TOOLS.md) | Plain-language guide to 161 advertised tools and their impact labels. |
+| [MCP tool catalog guide](./MCP_TOOLS.md) | Dated reference for 161 advertised tools and their impact labels. |
 | [Machine-readable catalog](./tools.json) | Anonymous catalog metadata snapshot dated 2026-12-19. |
 | [Anonymous catalog endpoint](https://supa.eprovider.site/mcp/catalog) | Advertised tool count and revision. |
 | [Public verification suite](./verification/README.md) | Read-only public catalog verifier and synthetic tests without an account. |

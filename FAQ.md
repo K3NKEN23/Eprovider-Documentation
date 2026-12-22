@@ -1,5 +1,9 @@
 # Frequently Asked Questions
 
+## Which plan and assistant do I need?
+
+[Compare the plans](https://eprovider.site/PagePricing) and [project defaults](./CAPABILITIES.md#project-limits). External providers decide which accounts can add connectors. The [video and setup steps](./CONNECT_AI.md#watch-the-walkthrough) show where to look. [Recorded results](./EVIDENCE.md#outfield-connection-checks) are specific to the tested accounts.
+
 ## Can I try a template before signing up?
 
 Yes. Open the [template showcase](https://eprovider.site/#templates) and choose **Live Demo**. Use sample data. To make your own copy, select **Create from Template** and sign in. The [quickstart](./QUICKSTART.md) walks through a task board.

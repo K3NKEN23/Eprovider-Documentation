@@ -2,6 +2,21 @@
 
 Notable public repository updates and user-facing platform milestones.
 
+## Latest published announcements
+
+<!-- sync:updates -->
+- 2026-12-09 · [A better Updates page and built-in AI guidance](https://app.eprovider.site/updates)
+- 2026-12-09 · [ChatGPT can find the right guidance during a website build](https://app.eprovider.site/updates)
+- 2026-12-09 · [Built-in AI skills and a simpler project setup](https://app.eprovider.site/updates)
+<!-- /sync:updates -->
+
+[Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
+
+## 2026-12-22
+
+- Added the [chapter guide](./CONNECT_AI.md#watch-the-walkthrough) and [OUTFIELD authorization results](./EVIDENCE.md#outfield-connection-checks). The guide covers the permission screen and how to check a connection.
+- Updated [plan defaults](./CAPABILITIES.md#project-limits), [template directory](./README.md#live-demos) and [availability labels](./MCP_TOOLS.md#current-execution-limits). [How the public pages stay current](./CONTRIBUTING.md#keeping-public-information-current).
+
 ## 2026-12-21
 
 - Featured [OUTFIELD](https://eprovider.site/#outfield) on the shared homepage. The [store walkthrough](./QUICKSTART.md#start-with-outfield) covers three seasonal looks, stock by size, sign-in, pay-on-delivery orders and downloadable receipts.

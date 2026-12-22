@@ -32,6 +32,10 @@ jobs:
           const ALLOWED_FILES = new Set([
             ".gitignore",
             ".github/workflows/validate.yml",
+            ".github/workflows/sync.yml",
+            "verification/public-release.json",
+            "verification/sync-public.mjs",
+            "verification/sync-public.test.mjs",
             ".github/workflows/secret-scan.yml",
             ".github/ISSUE_TEMPLATE/bug_report.md",
             ".github/ISSUE_TEMPLATE/docs_issue.md",
@@ -205,6 +209,10 @@ jobs:
           console.log(`Validated ${tools.tool_count} tools and ${mdFiles.length} Markdown files.`);
           EOF
 
+      - name: Verify public facts and generated sections
+        run: |
+          node --test verification/sync-public.test.mjs
+          node verification/sync-public.mjs --check
       - name: Check tutorial endpoints and generated files
         run: node verification/generate-api.mjs --check
       - name: Compare MCP examples with the public catalog and rendered guides

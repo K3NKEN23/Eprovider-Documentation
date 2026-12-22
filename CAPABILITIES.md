@@ -17,6 +17,18 @@ A searchable overview of user-facing capabilities on the hosted EProvider platfo
 - **Logs & monitoring:** Phased build logs, Edge Function logs, runtime instance status, and audit logs with automatic secret redaction.
 - **Developer workflows:** Move seamlessly between AI chat and manual console editing on the same project.
 
+## Project limits
+
+<!-- sync:limits -->
+| Project defaults | Free | Pro | Team |
+| --- | --- | --- | --- |
+| Projects | 2 | 10 | 25 |
+
+[Compare public plans](https://eprovider.site/PagePricing) · [Check limits](https://app.eprovider.site/eproviderdocu/reference/limits). Confirm availability in your account.
+<!-- /sync:limits -->
+
+An AI provider may limit custom connectors by plan, region or administrator policy. Access to EProvider’s built-in AI features and access to an external assistant are separate questions.
+
 ## Choosing your project view
 
 **Simple** groups everyday tasks in the sidebar. Some actions depend on project access and plan.
@@ -31,8 +43,8 @@ Switch to **Advanced** for the full navigation, including SQL Editor, Edge Funct
 
 ## Starting from a template
 
-The [public directory](./README.md#all-83-live-demos) includes apps, storefronts, standalone pages, portfolios and marketing sites. A demo lets you try the interface with sample content. A project created in the [gallery](https://app.eprovider.site/projects?view=templates) has its own workspace and the services listed for that template. [OUTFIELD](./QUICKSTART.md#start-with-outfield) includes authentication, inventory, checkout and downloadable receipts. A static portfolio has different requirements.
+The [public directory](./README.md#live-demos) includes apps, storefronts, standalone pages, portfolios and marketing sites. A demo lets you try the interface with sample content. A project created in the [gallery](https://app.eprovider.site/projects?view=templates) has its own workspace and the services listed for that template. [OUTFIELD](./QUICKSTART.md#start-with-outfield) includes authentication, inventory, checkout and downloadable receipts. A static portfolio has different requirements.
 
 ## Adaptive Context Engine research
 
-The experimental workflow narrows discovery to authorized operations and uses version checks for small edits. It has not been released. See the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md).
+The complete experimental workflow remains under evaluation. Project AI activity and [narrower workspace reads](./verification/READS_2026-12-19.md) have separate production evidence. See the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md).

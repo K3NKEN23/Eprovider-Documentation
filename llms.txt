@@ -6,10 +6,16 @@
 
 - [OUTFIELD sample checkout](https://app.eprovider.site/template-demos/commerce-outfield/)
 - [Create an OUTFIELD store](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/QUICKSTART.md#start-with-outfield)
-- [All 83 gallery demos](https://github.com/K3NKEN23/Eprovider-Documentation#all-83-live-demos)
+<!-- sync:live -->
+- [Browse 83 demos](https://app.eprovider.site/eproviderdocu/resources/templates)
+- [Video guide with 13 chapters](https://app.eprovider.site/guides/connect-v2/walkthrough.mp4)
+- [Project limits](https://app.eprovider.site/eproviderdocu/reference/limits) — Free 2, Pro 10, Team 25
+- [Current catalog with 161 advertised tools](https://supa.eprovider.site/mcp/catalog)
+- [Published announcements](https://app.eprovider.site/updates)
+<!-- /sync:live -->
 - [Template verification and limits](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/EVIDENCE.md#template-verification)
 - [Project navigation](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/CAPABILITIES.md#choosing-your-project-view)
-- [Platform updates](https://app.eprovider.site/updates)
+- [Hosted changelog](https://app.eprovider.site/eproviderdocu/resources/changelog)
 
 - [AI clients and first prompt](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/CONNECT_AI.md)
 - [Hosting checks and linked projects](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/HOSTING.md)

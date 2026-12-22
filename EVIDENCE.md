@@ -1,6 +1,6 @@
 # Evidence and limits
 
-Last updated **2026-12-21**. Each row records the date of its own check. These are EProvider operator observations and sanitized supplementary checks. Some checks are reproducible without an account; none is an independent security audit or a guarantee that every tool, client, and project combination works.
+Last updated **2026-12-22**. Each row records the date of its own check. These are EProvider operator observations and sanitized supplementary checks. Some checks are reproducible without an account; none is an independent security audit or a guarantee that every tool, client, and project combination works.
 
 | Capability | Verification method | Result | Verification scope | Date |
 | --- | --- | --- | --- | --- |
@@ -47,6 +47,14 @@ To repeat the public check, open [OUTFIELD](https://app.eprovider.site/template-
 ### Homepage release checks
 
 Both [eprovider.site](https://eprovider.site/) and [app.eprovider.site](https://app.eprovider.site/) served the same homepage HTML, scripts and styles in the release check. We checked all seven demo links and cover images, canonical metadata, account redirects and the three most recent published entries. The first staged toolbar overran its row by six pixels. After correcting the margin we checked ten viewport widths from 320 to 1440 pixels. We repeated the preview switch, enlarged view, gallery expansion and sample checkout at desktop and phone widths on the released build. No real order was sent.
+
+## OUTFIELD connection checks
+
+During the December 2026 [setup recording](./CONNECT_AI.md#watch-the-walkthrough), we used a fresh unpublished OUTFIELD project. ChatGPT, Claude and Gemini each completed authorization for that single project. We checked the resulting grants. Gemini required a fresh link after the first one expired. The grants allowed writes across tool groups. Project creation, public key setup and applying migrations remained off. No assistant was asked to edit or deploy the store.
+
+Grok saved the server address without a verified project grant. Microsoft Copilot web offered no custom source on that account. The Cursor, GitHub Copilot in VS Code and command-line chapters demonstrate configuration only. The earlier client exercises below used different projects and scopes.
+
+The 1080p player passed desktop and mobile browser viewport checks, including seeking to the permissions chapter. [Chapter track](https://app.eprovider.site/guides/connect-v2/chapters.vtt) · [Captions](https://app.eprovider.site/guides/connect-v2/english.vtt)
 
 ## Coffee Shop and assistant checks
 
