@@ -247,6 +247,21 @@ To repeat the offline sequence, follow [Try it](#try-it) in a disposable project
 
 **Scope.** These tests ran locally against isolated services. Each viewport used its own browser session. The run did not cover the hosted site, a physical iOS or Android device, or a handoff between devices. Earlier catalog checks covered the bundled templates separately.
 
+### Local apps using only the npm client
+
+On 23 December 2026 we repeated the four browser runs in fresh, isolated Notepad and Task Manager projects. These local builds used `@eprovider/client@0.2.0-alpha.1` for every app request, including reports. The browser app needed no database password, service key or custom API proxy. The stock gallery templates still ship their own SDK source.
+
+| App | Local browser origin | Desktop Chromium | Touch phone emulation | Authenticated report |
+| --- | --- | --- | --- | --- |
+| Notepad | `http://127.0.0.1:4173` | Passed | Passed | `notes-summary` returned 200 |
+| Task Manager | `http://127.0.0.1:4174` | Passed | Passed | `task-summary` returned 200 |
+
+A second session signed in through the installed SDK and read the same user's rows with `client.db.from(...).select(...)`. During an offline edit, addition, deletion and reload, the second session still saw the original records unchanged. When the browser reconnected, the second session saw exactly the edited and new records without a manual sync. Both apps also passed conflict review, sign-out and account isolation checks.
+
+**Connecting a local app.** Use one provisioned project per app. Pass its API origin, project UUID, public anon key and tenant schema to [`createClient`](#connect-a-custom-app). Use `client.auth` for sign-in, `client.offline.from` for offline collections and `client.functions.invoke` with `auth: "required"` for signed-in reports. Test a production build in a standalone tab and wait for **Available offline in this tab** before [disconnecting](#try-it).
+
+**Hosted connection still pending.** The local tests used isolated EProvider services. Separate checks of the hosted API returned HTTP 200 for the browser preflight but omitted `Access-Control-Allow-Origin` for the two local origins above on both reads and edits. The EProvider web app origin received the matching header. These checks sent no credentials and accessed no project records. Local browser sync against a live project and physical phone behavior remain unverified. See [local connection troubleshooting](./TROUBLESHOOTING.md#local-sdk-connections).
+
 ## Start with OUTFIELD
 
 The [public demo](https://app.eprovider.site/template-demos/commerce-outfield/) is a way to try the shop before creating a project. Use the arrows to change the seasonal look, then return to the first look. Select **Ridge Shell**, choose a size and select **Add to bag → Demo checkout → Complete demo**. The receipt is a sample. This flow stays in the browser and sends no order.

@@ -25,6 +25,16 @@ Send the public key on signup, login, refresh and logout. On refresh, replace th
 
 For private rows send both the public key and the app user’s Bearer token. Set `Accept-Profile` on reads and `Content-Profile` on writes to the exact schema. If a second test user can see or change the first user’s task, stop the rollout, restrict access and follow the [private security reporting instructions](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/SECURITY.md). Keep customer data out of public issues.
 
+## Local SDK connections
+
+The browser checks whether the API permits the exact origin that served your app. `localhost` and `127.0.0.1` are different hosts. A different port also changes the origin.
+
+1. In the browser's Network tab, check the `OPTIONS` request for the failing call. A 200 response alone does not grant access. Look for the matching `Access-Control-Allow-Origin` value and the requested method and headers.
+2. If the origin is missing, use an approved origin or ask the service operator to review the origin for app authentication, data and functions. Keep browser protections enabled. A service key cannot fix this.
+3. After sign-in succeeds, use a built app in its own tab for the [offline test](./QUICKSTART.md#try-it). Check that a second session sees the saved change after reconnection. Keep the original tab and site data until all pending writes have synced.
+
+See the [local test results](./QUICKSTART.md#local-apps-using-only-the-npm-client) for the environments checked.
+
 ## Workspace, MCP and preview
 
 - **Missing tool** — Check the account, selected project and consent scope. Refresh the client’s tool list and compare it with [the connected reference](https://app.eprovider.site/eproviderdocu/reference/mcp-tools). Discoverability and permission to execute are separate.
