@@ -12,6 +12,10 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-23 · Browser SDK alpha on npm
+
+[Install the SDK](./QUICKSTART.md#install-the-browser-sdk) with `npm install --save-exact @eprovider/client@alpha`. Version [0.2.0-alpha.1](https://www.npmjs.com/package/@eprovider/client/v/0.2.0-alpha.1) includes TypeScript declarations, project sign-in, database access, offline sync and Edge Function calls. Notepad and Task Manager already bundle the client.
+
 ## 2026-12-23 · Offline editing in Notepad and Task Manager
 
 New projects include a browser SDK for offline edits, a pending count, automatic reconnect sync and conflict review. Built apps can reload in the same tab after initial setup. Existing project files and databases are unchanged. [Read the four isolated browser results and limits](./QUICKSTART.md#work-offline-in-notepad-and-task-manager).

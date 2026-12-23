@@ -68,4 +68,4 @@ No. Anonymous discovery (`tools/list`) only advertises tool names and advisory h
 Yes. Fresh Notepad and Task Manager projects support offline edits after signing in online. Open the built app in its own tab and wait for the offline indicator before disconnecting. [Read the steps, storage limits and verification results](./QUICKSTART.md#work-offline-in-notepad-and-task-manager).
 
 ## What is the current availability of the SDK and CLI?
-The two templates bundle the browser TypeScript SDK alpha. Standalone npm publication is pending. The dedicated Developer CLI is planned. See the [roadmap](./ROADMAP.md).
+For a custom app, [install the MIT-licensed browser SDK](./QUICKSTART.md#install-the-browser-sdk) with `npm install --save-exact @eprovider/client@alpha`. New Notepad and Task Manager projects already include it. The dedicated Developer CLI is planned. See the [roadmap](./ROADMAP.md).

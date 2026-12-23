@@ -31,6 +31,8 @@ EProvider is a **proprietary hosted full-stack development and hosting platform*
 
 Choose a sample, copy a starter prompt and verify the assistant is looking at your project. Check **AI activity** to see the recorded operations. Review the change in Preview before deploying.
 
+**Browser SDK alpha.** [Install `@eprovider/client`](./QUICKSTART.md#install-the-browser-sdk) in a custom app for sign-in, database access, offline editing and Edge Function calls. [View version 0.2.0-alpha.1 on npm](https://www.npmjs.com/package/@eprovider/client/v/0.2.0-alpha.1).
+
 **23 December 2026.** [Work offline in Notepad and Task Manager](./QUICKSTART.md#work-offline-in-notepad-and-task-manager). New projects can save edits without a connection, review conflicting versions and sync when the connection returns.
 
 **21 December 2026.** [OUTFIELD](https://eprovider.site/#outfield) leads the refreshed [template gallery](#live-demos). See the [release notes](./CHANGELOG.md) for the new designs, simpler project navigation and public page updates.
@@ -284,6 +286,7 @@ On one Cake Shop lookup, ChatGPT and Claude both found the correct build command
 | --- | --- |
 | Original documentation prose and [llms.txt](./llms.txt) | [CC BY 4.0](./LICENSE-CC-BY-4.0.txt) |
 | [Public catalog verifier](./verification/verify-mcp-catalog.mjs) and [its tests](./verification/verify-mcp-catalog.test.mjs) | [MIT](./LICENSE-MIT.txt) |
+| [EProvider browser SDK on npm](https://www.npmjs.com/package/@eprovider/client/v/0.2.0-alpha.1) | [MIT](./LICENSE-MIT.txt) |
 | EProvider platform implementation | Proprietary |
 | EProvider names and logos | Not granted under CC BY 4.0 or MIT |
 

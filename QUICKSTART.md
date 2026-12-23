@@ -4,6 +4,8 @@ Start with [the interactive demo](https://app.eprovider.site/template-demos/task
 
 Already have the built app? [Try offline editing in Notepad or Task Manager](#work-offline-in-notepad-and-task-manager).
 
+Building your own app? [Install the browser SDK](#install-the-browser-sdk).
+
 Prefer a shop? [Start with OUTFIELD](#start-with-outfield) or [browse all 83 demos](./README.md#all-83-live-demos).
 
 ## 1. Create Launch Board
@@ -141,11 +143,48 @@ The app checks the version you edited before updating or deleting a row. If the 
 
 ### For developers
 
-The starters bundle the TypeScript client in `src/api/sdk`. Version `0.2.0-alpha.1` is an alpha. The templates work without installing a registry package. The proposed npm name is `@eprovider/client`. No npm release is claimed here.
+The templates include a working example of offline sync. [Install the browser SDK](#install-the-browser-sdk) for an app you maintain separately.
 
-For a custom integration, configure tenant authentication, owner-based row policies and UUID fields named `id` and `sync_version`. The starter defaults ownership to the signed-in user and verifies the owner on insert. Older clients may still supply their own user ID. Every writer must advance the version, including SQL writers. Never re-use deleted IDs. Review your existing schema and test changes in a separate environment first. Do not replay a starter migration over live data.
+## Install the browser SDK
 
-A minimal subscription for an already signed-in client looks like this.
+Use [`@eprovider/client`](https://www.npmjs.com/package/@eprovider/client/v/0.2.0-alpha.1) to add email sign-in, database queries, offline editing and Edge Function calls to your own web app. Notepad and Task Manager already include the client in `src/api/sdk`. Skip the npm install when using those starters.
+
+The MIT-licensed package ships ES modules and TypeScript declarations with no runtime dependencies. The hosted EProvider platform remains proprietary.
+
+```sh
+npm install --save-exact @eprovider/client@alpha
+```
+
+The `alpha` tag can move to a newer preview. At release, npm also pointed `latest` at this alpha. An unqualified install could therefore select a prerelease. To reproduce the version tested here, run `npm install --save-exact @eprovider/client@0.2.0-alpha.1` instead. Commit your lockfile.
+
+### Connect a custom app
+
+The following Vite example reads the four public values from your project connection details. Use the API origin without a path, the project UUID, the project's public anon key and its tenant schema. Browser variables are visible to users. Keep service keys, tokens and secrets on the server. Allow the exact browser origin in your project's API configuration.
+
+```ts
+import { createClient } from "@eprovider/client"
+
+const client = createClient({
+  projectUrl: import.meta.env.VITE_EPROVIDER_URL,
+  projectId: import.meta.env.VITE_EPROVIDER_PROJECT_ID,
+  publicKey: import.meta.env.VITE_EPROVIDER_PUBLIC_KEY,
+  schema: import.meta.env.VITE_EPROVIDER_SCHEMA,
+})
+
+async function signIn(email: string, password: string) {
+  const result = await client.auth.signInWithPassword({ email, password })
+  if (result.error) throw new Error(result.error.message)
+  return result.data.user
+}
+```
+
+Call `signIn` from your sign-in form while online. By default, the client keeps the session in memory. You can opt into `sessionPersistence: "sessionStorage"` for same-tab reloads on a trusted device. To reload the page while offline, your app also needs a service worker that caches only its public static files.
+
+### Subscribe to offline changes
+
+For offline edits, configure tenant authentication, owner-based row policies and UUID fields named `id` and `sync_version`. The starter assigns ownership to the signed-in user and verifies the owner on insert. Older clients may still supply their own user ID. Every writer must advance the version, including SQL writers. Never re-use deleted IDs. Review your existing schema and test changes in a separate environment first. Do not replay a starter migration over live data.
+
+After signing in, subscribe to changes while the view is open. This example assumes a table matching the Notepad schema.
 
 ```ts
 type Note = {
@@ -174,7 +213,20 @@ const stop = notes.subscribe(({ data, error }) => {
 
 Keep a single consistent column list for the collection across versions. Writable values may be strings, finite numbers, booleans, null or lists of strings. Pass the exact row the user saw to `update(row, patch)` and `delete(row)`. Local success confirms a browser write. Check the pending count and conflicts before reporting server success. Normal database calls remain online. Keep payments, emails and other external effects out of this queue.
 
+For conflict resolution, offline storage limits and API details, see `OFFLINE.md` and `API_CONTRACT.md` in the installed package.
+
 ### Verification on 23 December 2026
+
+**Public npm install.** The `alpha` tag resolved to `0.2.0-alpha.1` in a fresh project with an empty cache and no npm login. The archive integrity and all 17 installed files matched the release candidate. The TypeScript examples compiled. All 16 SDK tests passed against the installed package using simulated API responses and an in-memory IndexedDB implementation. The browser runs below used separate, isolated template projects.
+
+To check your installation, run these commands from your app folder after installing the package.
+
+```sh
+npm ls @eprovider/client
+node --input-type=module -e "import { createClient } from '@eprovider/client'; console.log(typeof createClient)"
+```
+
+The second command should print `function`. It checks the import without calling a project API.
 
 | Isolated Chromium run | Notepad | Task Manager |
 | --- | --- | --- |
@@ -183,7 +235,7 @@ Keep a single consistent column list for the collection across versions. Writabl
 
 Each run exercised online account creation, offline creation, editing and deletion, a disconnected reload, automatic synchronization, an authenticated report and a second account. The checks compared PostgreSQL rows before and after reconnection and verified that the second user could not read, update or delete the first user's records. Each run also checked that a caller could supply their own ID on insert and received HTTP 403 for a different user ID. Desktop kept the device copy during conflict review. Phone emulation chose the server copy.
 
-The production catalog check compared the two released templates with the tested builds. Browser verification used isolated projects. Physical iOS and Android devices, live customer projects and npm registry publication were outside this test.
+The production catalog check compared the two released templates with the tested builds. Browser verification used isolated projects. These checks did not cover physical iOS or Android devices or live customer projects.
 
 ## Start with OUTFIELD
 
