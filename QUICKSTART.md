@@ -2,6 +2,8 @@
 
 Start with [the interactive demo](https://app.eprovider.site/template-demos/task-manager/). Move a card to **Done**. Changes there are temporary. This walkthrough uses a fresh project, two test accounts and one private task. Use fictional data throughout.
 
+Already have the built app? [Try offline editing in Notepad or Task Manager](#work-offline-in-notepad-and-task-manager).
+
 Prefer a shop? [Start with OUTFIELD](#start-with-outfield) or [browse all 83 demos](./README.md#all-83-live-demos).
 
 ## 1. Create Launch Board
@@ -39,7 +41,7 @@ For an existing account, skip signup and the first logout. The current-user requ
 
 ## 3. Connect to the project database
 
-In **Table Editor**, check that `tasks` exists in the selected project. Leave its row policies enabled. Each task has a `user_id`, `title` and `status`. The status options are `Backlog`, `In progress` and `Done`. The optional fields are `details`, `priority` and `due_date`.
+In **Table Editor**, check that `tasks` exists in the selected project. Leave its row policies enabled. Each task has a `user_id`, `title` and `status`. The status options are `Backlog`, `In progress` and `Done`. Fresh offline projects also have a `sync_version` field. The optional fields are `details`, `priority` and `due_date`.
 
 ```js
 const read = { ...key, ...bearer, "Accept-Profile": schema }
@@ -59,7 +61,8 @@ const [task] = await send(table, "POST", write, {
 const row = table + "?id=eq." + task.id
 const [saved] = await send(row, "GET", read)
 if (saved?.user_id !== me.id) throw Error("Owner check failed")
-const updated = await send(row, "PATCH", write, { status: "Done" })
+const versioned = value => row + (value.sync_version ? "&sync_version=eq." + value.sync_version : "")
+const updated = await send(versioned(saved), "PATCH", write, { status: "Done" })
 if (updated.length !== 1 || updated[0].status !== "Done") throw Error("Update failed")
 ```
 
@@ -78,7 +81,7 @@ if (!report.ok || !report.summary.includes("1 completed")) throw Error("Check re
 In B’s window, reload the board. A’s task should be absent. Create a task as B and check that A cannot see it either. For an API test, read A’s row using B’s headers, then try changing that same row as B. Both responses should be empty arrays. Confirm as A that the title is unchanged. An HTTP 200 alone proves nothing about which rows were affected.
 
 ```js
-await send(row, "DELETE", write)
+await send(versioned(updated[0]), "DELETE", write)
 if ((await send(row, "GET", read)).length) throw Error("Delete failed")
 await send(auth + "logout", "POST", key, { refresh_token: session.refresh_token })
 ```
@@ -107,6 +110,80 @@ Expect a single “Passed account…” line. A failed check stops the script. R
 Review the source diff and the build output. Check the preview on a narrow screen and test keyboard entry. Resolve any skipped or failed checks. In **Deploy**, claim an available site name, confirm the target and choose **Deploy site** when ready to publish. Follow the build in deployment history.
 
 Open the resulting URL in a clean browser session. Sign in with a test account, create a task, reload, verify the report and remove the task. Check the second account again. If a user sees someone else’s rows, stop sharing the site and investigate access policies immediately. A site rollback alone cannot restore database rows.
+
+## Work offline in Notepad and Task Manager
+
+New projects created from **Notepad App** and **Task Manager** include EProvider's browser SDK. You can save a note or move a task without a connection. The app sends saved changes to your project when it reconnects.
+
+Use a new project from [Create from Template](https://app.eprovider.site/projects/new/manual?intent=manual). The public gallery demos use sample content. Existing projects keep their original code and database.
+
+### Try it
+
+1. Open the built app in its own HTTPS tab on a trusted device. Create an account or sign in while online.
+2. Wait for **Synced** and **Available offline in this tab**. Save one note or task. Wait for **Synced** again.
+3. Disconnect. In Notepad, edit the title, tags or Markdown and choose **Save note**. In Task Manager, open a task, change its status or due date and choose **Save task**.
+4. Check the pending count. Reload the same tab and confirm your saved changes are visible. Unsaved form text is outside the queue.
+5. Reconnect with the tab open. Wait for **Synced** and confirm the saved version in a second signed-in session. Use **Sync now** to retry a check.
+
+**Synced** means the latest check succeeded and this browser has no queued writes for the collection. Other devices may make later changes. Focus the tab or use **Sync now** to check again. **Keep this tab open** means the app hasn't confirmed offline reload support. The development server and embedded previews do not install the reload cache.
+
+### When two people or devices edit the same record
+
+The app checks the version you edited before updating or deleting a row. If the server has changed, compare **This device** with **Server**. Copy any text you want to combine before selecting a version. **Keep device version** sends the reviewed local change. **Use server version** discards the pending change for that item. A missing record can mean the row was deleted or you lost access. Keeping a local edit in that case creates a new row under your own account.
+
+### Limits and privacy
+
+- Sign-in, session renewal, notebook export and overdue reports require a connection. Reports wait until the pending changes have synced. The app does not sync in the background after you close it.
+- The session lives in the current tab. If you close it, sign in online with the same account in the same browser profile and site to resume pending work.
+- Browser storage is separated by API origin, project, schema, account and table. It is readable by the browser profile and scripts running on the same site. Signing out leaves local copies on the device. Avoid shared devices or sensitive data.
+- Browser storage can be cleared or evicted. Wait for sync before clearing site data. The public page cache contains the app shell and static files. Private rows use IndexedDB.
+- Use a modern browser with IndexedDB, Web Locks and service workers. Each collection supports up to 1,000 visible rows and 500 queued operations. Server reports accept up to 500 rows.
+
+### For developers
+
+The starters bundle the TypeScript client in `src/api/sdk`. Version `0.2.0-alpha.1` is an alpha. The templates work without installing a registry package. The proposed npm name is `@eprovider/client`. No npm release is claimed here.
+
+For a custom integration, configure tenant authentication, owner-based row policies and UUID fields named `id` and `sync_version`. The starter defaults ownership to the signed-in user and verifies the owner on insert. Older clients may still supply their own user ID. Every writer must advance the version, including SQL writers. Never re-use deleted IDs. Review your existing schema and test changes in a separate environment first. Do not replay a starter migration over live data.
+
+A minimal subscription for an already signed-in client looks like this.
+
+```ts
+type Note = {
+  title: string
+  body: string
+  tags: string[]
+  pinned: boolean
+  archived: boolean
+  created_at?: string
+  revisions?: { title: string, body: string, saved_at: string }[]
+}
+const notes = client.offline.from<Note>(
+  "notes",
+  ["title", "body", "tags", "pinned", "archived"],
+  { readOnly: ["created_at", "revisions"] }
+)
+const stop = notes.subscribe(({ data, error }) => {
+  if (error) {
+    console.warn(error.code)
+    return
+  }
+  console.log(data.pending, data.conflicts.length)
+})
+// Call stop() when leaving this view.
+```
+
+Keep a single consistent column list for the collection across versions. Writable values may be strings, finite numbers, booleans, null or lists of strings. Pass the exact row the user saw to `update(row, patch)` and `delete(row)`. Local success confirms a browser write. Check the pending count and conflicts before reporting server success. Normal database calls remain online. Keep payments, emails and other external effects out of this queue.
+
+### Verification on 23 December 2026
+
+| Isolated Chromium run | Notepad | Task Manager |
+| --- | --- | --- |
+| Desktop, 1440 × 900 | Passed | Passed |
+| Touch phone emulation, 390 × 844 | Passed | Passed |
+
+Each run exercised online account creation, offline creation, editing and deletion, a disconnected reload, automatic synchronization, an authenticated report and a second account. The checks compared PostgreSQL rows before and after reconnection and verified that the second user could not read, update or delete the first user's records. Each run also checked that a caller could supply their own ID on insert and received HTTP 403 for a different user ID. Desktop kept the device copy during conflict review. Phone emulation chose the server copy.
+
+The production catalog check compared the two released templates with the tested builds. Browser verification used isolated projects. Physical iOS and Android devices, live customer projects and npm registry publication were outside this test.
 
 ## Start with OUTFIELD
 

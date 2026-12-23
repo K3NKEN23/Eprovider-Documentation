@@ -12,6 +12,10 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-23 · Offline editing in Notepad and Task Manager
+
+New projects include a browser SDK for offline edits, a pending count, automatic reconnect sync and conflict review. Built apps can reload in the same tab after initial setup. Existing project files and databases are unchanged. [Read the four isolated browser results and limits](./QUICKSTART.md#work-offline-in-notepad-and-task-manager).
+
 ## 2026-12-23 · Encrypted database backups
 
 Enabled daily encrypted database backups for operators. Two staging drills recovered sample data while preserving a newer write on the source. See the [recovery guide](./RECOVERY.md) and [verification record](./verification/recovery-2026-12-23.json) for what was tested and what remains unverified.

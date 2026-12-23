@@ -31,6 +31,8 @@ EProvider is a **proprietary hosted full-stack development and hosting platform*
 
 Choose a sample, copy a starter prompt and verify the assistant is looking at your project. Check **AI activity** to see the recorded operations. Review the change in Preview before deploying.
 
+**23 December 2026.** [Work offline in Notepad and Task Manager](./QUICKSTART.md#work-offline-in-notepad-and-task-manager). New projects can save edits without a connection, review conflicting versions and sync when the connection returns.
+
 **21 December 2026.** [OUTFIELD](https://eprovider.site/#outfield) leads the refreshed [template gallery](#live-demos). See the [release notes](./CHANGELOG.md) for the new designs, simpler project navigation and public page updates.
 
 **20 December 2026.** Four additional sites passed the strict hosting policy checks. [Read the rollout results and limits](./HOSTING.md), including the linked task, note and calendar example.

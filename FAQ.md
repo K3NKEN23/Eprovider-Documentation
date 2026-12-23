@@ -64,5 +64,8 @@ It contains public documentation, the machine-readable anonymous MCP tool snapsh
 ## Does discovering an MCP tool grant permission to execute it?
 No. Anonymous discovery (`tools/list`) only advertises tool names and advisory hints. Actual execution requires authentication, OAuth consent, project ownership/permissions, and any applicable feature or plan gates.
 
+## Can I edit without an internet connection?
+Yes. Fresh Notepad and Task Manager projects support offline edits after signing in online. Open the built app in its own tab and wait for the offline indicator before disconnecting. [Read the steps, storage limits and verification results](./QUICKSTART.md#work-offline-in-notepad-and-task-manager).
+
 ## What is the current availability of the SDK and CLI?
-The browser TypeScript SDK is in **local alpha** (not yet published to npm), and the dedicated Developer CLI is **planned** (see [ROADMAP.md](./ROADMAP.md)).
+The two templates bundle the browser TypeScript SDK alpha. Standalone npm publication is pending. The dedicated Developer CLI is planned. See the [roadmap](./ROADMAP.md).
