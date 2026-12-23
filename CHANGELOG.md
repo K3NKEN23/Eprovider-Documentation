@@ -12,6 +12,10 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-23 · Public service status
+
+Check [current availability and incident history](https://eprovider.site/status) without an account. [Measurement notes](./STATUS.md) cover sample counts, unknown periods, retention and the separate checks from GitHub.
+
 ## 2026-12-22
 
 - Added the [chapter guide](./CONNECT_AI.md#watch-the-walkthrough) and [OUTFIELD authorization results](./EVIDENCE.md#outfield-connection-checks). The guide covers the permission screen and how to check a connection.

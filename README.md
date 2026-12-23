@@ -6,7 +6,7 @@
 
 **Build in your browser. Connect your preferred AI assistant. Deploy from the same project.**
 
-[**Get Started**](./QUICKSTART.md) · [Official Website](https://eprovider.site/) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [MCP Reference](./MCP_TOOLS.md)
+[**Get Started**](./QUICKSTART.md) · [Official Website](https://eprovider.site/) · [System status](https://eprovider.site/status) · [How uptime works](./STATUS.md) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [MCP Reference](./MCP_TOOLS.md)
 
 <!-- sync:overview -->
 **161 advertised tools** in the [live catalog](https://supa.eprovider.site/mcp/catalog) · **83 [template demos](https://app.eprovider.site/eproviderdocu/resources/templates)**

@@ -4,6 +4,9 @@
 
 ## Official sources
 
+- [Live status and incident history](https://eprovider.site/status)
+- [Uptime measurement and coverage](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/STATUS.md)
+
 - [OUTFIELD sample checkout](https://app.eprovider.site/template-demos/commerce-outfield/)
 - [Create an OUTFIELD store](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/QUICKSTART.md#start-with-outfield)
 <!-- sync:live -->

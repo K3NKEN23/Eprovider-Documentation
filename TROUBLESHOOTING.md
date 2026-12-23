@@ -1,5 +1,7 @@
 # Troubleshooting EProvider
 
+Check [service status and incidents](https://eprovider.site/status) first. If that page is unavailable, check the [external observations](./STATUS.md).
+
 Start in the affected project. Note the project name, current branch, time in UTC and whether the failure happens in the editor, preview or deployed site. In the browser’s Network tab, reproduce the problem once. Look for the first failing request, its HTTP method, status and request ID. Do not share raw headers, cookies, tokens, private rows or an unredacted network export.
 
 ## Fast triage
