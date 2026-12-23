@@ -270,6 +270,23 @@ As the project owner, open **Advanced → API Keys → Local development**. Ente
 
 See [local connection troubleshooting](./TROUBLESHOOTING.md#local-sdk-connections) for checks to run before clearing any data.
 
+### Live sync with private projects
+
+On 23 December 2026, we created one private Notepad project and one private Task Manager project on the hosted EProvider service. We served both apps locally with the published `@eprovider/client@0.2.0-alpha.1` package. Both sites stayed unpublished. Each owner grant covered only the app's own loopback address for 24 hours.
+
+| Local app | Browser viewport | Changes queued after reload | Live records before / during / after | Result |
+| --- | --- | --- | --- | --- |
+| Notepad | 1280 × 720 | 4 | 2 / 2 / 3 | Passed |
+| Task Manager | 1440 × 900 | 2 | 2 / 2 / 3 | Passed |
+| Notepad | 390 × 844 | 4 | 1 / 1 / 2 | Passed |
+| Task Manager | 390 × 844 | 2 | 1 / 1 / 2 | Passed |
+
+Each run used a separate test user. We signed in a second SDK session as that same user to read the live rows directly. A temporary service worker blocked the app's requests to EProvider while the second session stayed connected. The app kept its edits and a new record across a tab reload. The live rows stayed unchanged until we restored access. The number of queued operations can exceed the number of records because creating a draft, saving it and pinning it are separate actions.
+
+Without pressing **Sync now**, each app returned to **Synced**. The second session saw the edited text, the pinned note or completed task, and exactly one new record. The untouched desktop record stayed unchanged. Both mobile layouts also retained the result after another online reload.
+
+**Scope.** These were browser viewport tests with a controlled service outage. Physical phones, device-wide airplane mode and sync after closing the app were outside the test. The first Task Manager cache install failed because our temporary server omitted two images. We served both files and verified the offline indicator before starting its test.
+
 ## Start with OUTFIELD
 
 The [public demo](https://app.eprovider.site/template-demos/commerce-outfield/) is a way to try the shop before creating a project. Use the arrows to change the seasonal look, then return to the first look. Select **Ridge Shell**, choose a size and select **Add to bag → Demo checkout → Complete demo**. The receipt is a sample. This flow stays in the browser and sends no order.
