@@ -260,7 +260,15 @@ A second session signed in through the installed SDK and read the same user's ro
 
 **Connecting a local app.** Use one provisioned project per app. Pass its API origin, project UUID, public anon key and tenant schema to [`createClient`](#connect-a-custom-app). Use `client.auth` for sign-in, `client.offline.from` for offline collections and `client.functions.invoke` with `auth: "required"` for signed-in reports. Test a production build in a standalone tab and wait for **Available offline in this tab** before [disconnecting](#try-it).
 
-**Hosted connection still pending.** The local tests used isolated EProvider services. Separate checks of the hosted API returned HTTP 200 for the browser preflight but omitted `Access-Control-Allow-Origin` for the two local origins above on both reads and edits. The EProvider web app origin received the matching header. These checks sent no credentials and accessed no project records. Local browser sync against a live project and physical phone behavior remain unverified. See [local connection troubleshooting](./TROUBLESHOOTING.md#local-sdk-connections).
+### Allow a local browser app
+
+As the project owner, open **Advanced → API Keys → Local development**. Enter the address from the browser, including the port, then select **Allow for 24 hours**. For the two examples above, approve `http://127.0.0.1:4173` in Notepad and `http://127.0.0.1:4174` in Task Manager. Each project starts with local access off. You can keep both sites unpublished.
+
+- Use HTTP or HTTPS with `localhost`, `127.0.0.1` or `[::1]` and a port from 1024 through 65535. The scheme, host and port must match. Leave out paths and query strings.
+- Only approve ports you control. Another app running at the same address can use that origin. Choose **Revoke** when you finish, or let the permission expire.
+- Use the project's public anon key and an app user's sign-in. The address alone gives no access to records. If access expires while offline, keep the tab and its site data, reapprove the same address and check that pending changes sync.
+
+See [local connection troubleshooting](./TROUBLESHOOTING.md#local-sdk-connections) for checks to run before clearing any data.
 
 ## Start with OUTFIELD
 

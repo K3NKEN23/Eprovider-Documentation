@@ -30,7 +30,7 @@ For private rows send both the public key and the app user’s Bearer token. Set
 The browser checks whether the API permits the exact origin that served your app. `localhost` and `127.0.0.1` are different hosts. A different port also changes the origin.
 
 1. In the browser's Network tab, check the `OPTIONS` request for the failing call. A 200 response alone does not grant access. Look for the matching `Access-Control-Allow-Origin` value and the requested method and headers.
-2. If the origin is missing, use an approved origin or ask the service operator to review the origin for app authentication, data and functions. Keep browser protections enabled. A service key cannot fix this.
+2. In the correct project, the owner can open **Advanced → API Keys → Local development** and [approve the exact address](./QUICKSTART.md#allow-a-local-browser-app) for 24 hours. Check the expiry, project ID, schema, public anon key and sign-in. A successful preflight only permits the browser to try the request. The API checks the project again on each operation. Keep browser protections enabled and service keys out of the app.
 3. After sign-in succeeds, use a built app in its own tab for the [offline test](./QUICKSTART.md#try-it). Check that a second session sees the saved change after reconnection. Keep the original tab and site data until all pending writes have synced.
 
 See the [local test results](./QUICKSTART.md#local-apps-using-only-the-npm-client) for the environments checked.
