@@ -16,6 +16,8 @@ Notable public repository updates and user-facing platform milestones.
 
 [Install the SDK](./QUICKSTART.md#install-the-browser-sdk) with `npm install --save-exact @eprovider/client@alpha`. Version [0.2.0-alpha.1](https://www.npmjs.com/package/@eprovider/client/v/0.2.0-alpha.1) includes TypeScript declarations, project sign-in, database access, offline sync and Edge Function calls. Notepad and Task Manager already bundle the client.
 
+[All four browser checks](./QUICKSTART.md#verification-on-23-december-2026) passed with the published npm package in fresh, isolated projects. Desktop Chromium and touch phone emulation covered sign-in, offline reload, automatic sync, conflict review and account isolation.
+
 ## 2026-12-23 · Offline editing in Notepad and Task Manager
 
 New projects include a browser SDK for offline edits, a pending count, automatic reconnect sync and conflict review. Built apps can reload in the same tab after initial setup. Existing project files and databases are unchanged. [Read the four isolated browser results and limits](./QUICKSTART.md#work-offline-in-notepad-and-task-manager).

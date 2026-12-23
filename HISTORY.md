@@ -4,7 +4,7 @@ Selected EProvider milestones, newest first. The dates below reflect the recorde
 
 | Date | Milestone | What was verified |
 | --- | --- | --- |
-| 2026-12-23 | **[Browser SDK on npm](./QUICKSTART.md#install-the-browser-sdk).** Released `@eprovider/client@0.2.0-alpha.1` under the `alpha` tag. | A fresh public install matched the reviewed archive and passed all 16 SDK tests. The bundled Notepad and Task Manager apps were tested separately on isolated services. |
+| 2026-12-23 | **[Browser SDK on npm](./QUICKSTART.md#install-the-browser-sdk).** Released `@eprovider/client@0.2.0-alpha.1` under the `alpha` tag. | A fresh public install matched the reviewed archive and passed all 16 SDK tests. [Four Chromium runs](./QUICKSTART.md#verification-on-23-december-2026) passed with the published package in isolated Notepad and Task Manager projects on desktop and an emulated phone. |
 | 2026-12-21 | **[OUTFIELD and the gallery](./README.md#all-83-live-demos).** New full-stack store, 82 other refreshed demos and five updated developer starters. | [Public checks and separate staging tests](./EVIDENCE.md#template-verification) covered the demo, account access, stock and receipts. |
 | 2026-12-21 | **[Console navigation](./CAPABILITIES.md#choosing-your-project-view).** Simple groups twelve shortcuts. Advanced keeps technical tools. | Desktop and mobile checks used simulated roles for the Compact beta. |
 | 2026-12-20 | **[Hosting checks](./HOSTING.md) and [assistant setup](./CONNECT_AI.md).** | The hosting report distinguishes enforced rules from observation. The client guide explains consent and usage reporting. |

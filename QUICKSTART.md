@@ -217,7 +217,7 @@ For conflict resolution, offline storage limits and API details, see `OFFLINE.md
 
 ### Verification on 23 December 2026
 
-**Public npm install.** The `alpha` tag resolved to `0.2.0-alpha.1` in a fresh project with an empty cache and no npm login. The archive integrity and all 17 installed files matched the release candidate. The TypeScript examples compiled. All 16 SDK tests passed against the installed package using simulated API responses and an in-memory IndexedDB implementation. The browser runs below used separate, isolated template projects.
+**Public npm install.** The `alpha` tag resolved to `0.2.0-alpha.1` in a fresh project with an empty cache and no npm login. The archive integrity and all 17 installed files matched the release candidate. The TypeScript examples compiled. All 16 SDK tests passed against the installed package using simulated API responses and an in-memory IndexedDB implementation.
 
 To check your installation, run these commands from your app folder after installing the package.
 
@@ -228,14 +228,24 @@ node --input-type=module -e "import { createClient } from '@eprovider/client'; c
 
 The second command should print `function`. It checks the import without calling a project API.
 
-| Isolated Chromium run | Notepad | Task Manager |
-| --- | --- | --- |
-| Desktop, 1440 × 900 | Passed | Passed |
-| Touch phone emulation, 390 × 844 | Passed | Passed |
+**Browser tests with the npm package.** We created two fresh, isolated EProvider projects and built test copies of Notepad and Task Manager. We excluded the bundled `src/api/sdk`, switched the imports to `@eprovider/client` and pinned `0.2.0-alpha.1`. Both lockfiles matched the npm archive integrity. Each production build included all six SDK modules from the installed package. The two apps passed their TypeScript checks and all six starter tests.
 
-Each run exercised online account creation, offline creation, editing and deletion, a disconnected reload, automatic synchronization, an authenticated report and a second account. The checks compared PostgreSQL rows before and after reconnection and verified that the second user could not read, update or delete the first user's records. Each run also checked that a caller could supply their own ID on insert and received HTTP 403 for a different user ID. Desktop kept the device copy during conflict review. Phone emulation chose the server copy.
+| Chromium setup | Notepad | Task Manager | Conflict choice tested |
+| --- | --- | --- | --- |
+| Desktop, 1440 × 900 | Passed | Passed | Keep device version |
+| Touch phone emulation, 390 × 844 | Passed | Passed | Use server version |
 
-The production catalog check compared the two released templates with the tested builds. Browser verification used isolated projects. These checks did not cover physical iOS or Android devices or live customer projects.
+Each of the four runs used two test accounts and real EProvider app authentication, PostgreSQL and Edge Functions. Here is what passed.
+
+1. **Sign in online.** The first user created an account and saved two records. A separate SDK session signed in with the same credentials.
+2. **Edit offline.** With the browser offline, the user edited one record, added another and deleted the other original. Reloading the same tab showed the pending changes. PostgreSQL still held the original two titles. The report action was disabled.
+3. **Reconnect.** With no click on **Sync now**, the app reached **Synced**. PostgreSQL contained exactly the edited and new records. The edit kept its ID, changed its version and preserved the saved text. An authenticated report returned HTTP 200.
+4. **Resolve a conflict.** A separate session changed the same record during a second disconnection. After reconnecting, the user reviewed both copies. The database reflected the choice shown above.
+5. **Switch accounts.** The second account could neither read nor change the first user's rows. An insert claiming the first user's ID returned HTTP 403. After sign-out and sign-in as the second user, the first user's items were absent from the view.
+
+To repeat the offline sequence, follow [Try it](#try-it) in a disposable project. The stock templates still include their own SDK source. For an npm-specific check, verify that your build imports the installed package and excludes the bundled copy.
+
+**Scope.** These tests ran locally against isolated services. Each viewport used its own browser session. The run did not cover the hosted site, a physical iOS or Android device, or a handoff between devices. Earlier catalog checks covered the bundled templates separately.
 
 ## Start with OUTFIELD
 
