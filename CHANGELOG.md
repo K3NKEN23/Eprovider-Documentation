@@ -12,6 +12,10 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-23 · Encrypted database backups
+
+Enabled daily encrypted database backups for operators. Two staging drills recovered sample data while preserving a newer write on the source. See the [recovery guide](./RECOVERY.md) and [verification record](./verification/recovery-2026-12-23.json) for what was tested and what remains unverified.
+
 ## 2026-12-23 · Public service status
 
 Check [current availability and incident history](https://eprovider.site/status) without an account. [Measurement notes](./STATUS.md) cover sample counts, unknown periods, retention and the separate checks from GitHub.

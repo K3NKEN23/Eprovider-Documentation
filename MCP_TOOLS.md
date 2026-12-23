@@ -6,7 +6,7 @@ This is a human-readable companion to the [161-tool anonymous snapshot](./tools.
 
 ## Current execution limits
 
-As checked on 22 December 2026, MCP database backup and restore are disabled. A file checkpoint cannot recover database records. MCP test execution and archive replacement are restricted to isolated test fixtures. Console imports, validation and readiness checks are separate operations. Read the [hosted reference](https://app.eprovider.site/eproviderdocu/reference/mcp-tools) and check current platform policy before relying on a tool.
+MCP database backup and restore remain disabled. The [automated database backup service](./RECOVERY.md) runs separately under operator control. A file checkpoint cannot recover database records. MCP test execution and archive replacement are restricted to isolated test fixtures. Console imports, validation and readiness checks are separate operations. Read the [hosted reference](https://app.eprovider.site/eproviderdocu/reference/mcp-tools) and check current platform policy before relying on a tool.
 
 ## Discovering tools and guides
 

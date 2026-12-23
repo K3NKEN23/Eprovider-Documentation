@@ -42,6 +42,7 @@ jobs:
             ".github/ISSUE_TEMPLATE/feature_request.md",
             "README.md",
             "STATUS.md",
+            "RECOVERY.md",
             ".github/workflows/availability.yml",
             "verification/availability.mjs",
             "assets/hero.svg",
@@ -61,6 +62,7 @@ jobs:
             "verification/check-examples.mjs",
             "verification/task-manager.mjs",
             "verification/task-manager-2026-12-19.json",
+            "verification/recovery-2026-12-23.json",
             "FAQ.md",
             "MCP_TOOLS.md",
             "EVIDENCE.md",
@@ -142,6 +144,7 @@ jobs:
 
           for (const jf of [
             "verification/task-manager-2026-12-19.json",
+            "verification/recovery-2026-12-23.json",
             "verification/lookup-2026-12-19.json",
             "verification/reads-2026-12-19.json",
             "verification/checks-2026-12-19.json",

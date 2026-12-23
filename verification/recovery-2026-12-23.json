@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-23",
+  "source": "EProvider operator observations",
+  "local": {
+    "automatedTestsPassed": 9,
+    "automatedTestsFailed": 0
+  },
+  "staging": {
+    "dataset": "Synthetic projects in an isolated PostgreSQL environment with the deployed application image and selected migrations",
+    "successfulDrills": 2,
+    "latest": {
+      "captureAndCheckMs": 1869,
+      "restoreAndBasicCheckMs": 2979,
+      "projects": 2,
+      "sourceTasksAfterNewWrite": 3,
+      "restoredTasksAtSnapshot": 2,
+      "sourceRowsAndSequenceUnchanged": true,
+      "projectDatabaseLogins": 2,
+      "crossProjectReadsDenied": 2,
+      "rowPolicyEnforced": true,
+      "identitySequenceContinued": true,
+      "separatelyProvidedKeyVersionsChecked": 2,
+      "wrongApplicationKeyRejected": true,
+      "wrongBackupKeyRejected": true,
+      "damagedArchiveRejected": true,
+      "temporaryDatabasesRemoved": true
+    }
+  },
+  "production": {
+    "encryptedCaptures": 2,
+    "fullCapturesViaScheduledTask": 1,
+    "archivesReverifiedOffline": 2,
+    "earlyRepeatCreatedDuplicate": false,
+    "observedDatabaseHealthAfterJob": "healthy",
+    "productionRestorePerformed": false
+  },
+  "limitations": [
+    "No live cutover or production-size restore",
+    "No off-site or host-loss exercise",
+    "No long-term schedule observation or recovery guarantee",
+    "No customer data in the staging drill"
+  ]
+}

@@ -1,9 +1,10 @@
 # Evidence and limits
 
-Last updated **2026-12-22**. Each row records the date of its own check. These are EProvider operator observations and sanitized supplementary checks. Some checks are reproducible without an account; none is an independent security audit or a guarantee that every tool, client, and project combination works.
+Last updated **2026-12-23**. Each row records the date of its own check. These are EProvider operator observations and sanitized supplementary checks. Some checks are reproducible without an account; none is an independent security audit or a guarantee that every tool, client, and project combination works.
 
 | Capability | Verification method | Result | Verification scope | Date |
 | --- | --- | --- | --- | --- |
+| [Database recovery](./RECOVERY.md) | [Two isolated recovery drills and production archive checks](./verification/recovery-2026-12-23.json) | Both project roles could read their own records. Both cross-project reads were denied. A later source write survived recovery. Two production archives passed offline checks. | Synthetic staging restore. No production restore or cutover. | 2026-12-23 |
 | [Template gallery](#template-verification) | Public demo entry and cover comparisons | 83 demo pages with matching titles and entry assets, 83 matching covers | Public HTTP checks. Selected flows received additional browser tests. | 2026-12-21 |
 | [OUTFIELD](./QUICKSTART.md#start-with-outfield) | Two fresh staging projects and public demo checkout | Checked sign-in, stock reservations, order history, receipt retry and customer isolation in staging | Public demo uses sample data. No payment processed. | 2026-12-21 |
 | [Task Manager quickstart](./RESEARCH.md#signed-in-browser-retest-on-the-deployed-site) | Fresh project, editor preview, [API results and deployed browser checks](./verification/task-manager-2026-12-19.json) | Six cross-account API operations returned zero rows. Private cards and report counts followed each user across tabs. The hosting audit passed 5/5 after the CSP fix. | One hostname, one browser, two signed-in test accounts. | 2026-12-19 |

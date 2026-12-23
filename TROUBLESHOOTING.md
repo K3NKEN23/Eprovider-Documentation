@@ -37,7 +37,7 @@ For private rows send both the public key and the app user’s Bearer token. Set
 
 Check the selected site, branch, build command, output directory and first failing build step. Confirm the intended release in deployment history. Open the URL in a clean session and repeat a small read and write. If necessary, return to a previously verified site release using the available rollback controls, then repeat the checks.
 
-Site releases, workspace checkpoints, function versions and database migrations have different recovery procedures. Do not edit an applied migration to fix a checksum mismatch. Compare it with the original and plan a reviewed corrective migration. A workspace checkpoint is not a database backup.
+Site releases, workspace checkpoints, function versions and database migrations have different recovery procedures. Do not edit an applied migration to fix a checksum mismatch. Compare it with the original and plan a reviewed corrective migration. A workspace checkpoint cannot recover a deleted database row. For missing records, pause affected writes where possible and follow the [database recovery guide](./RECOVERY.md#request-a-recovery-review).
 
 ## Request help
 
