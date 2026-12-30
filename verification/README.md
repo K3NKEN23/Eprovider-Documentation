@@ -2,7 +2,7 @@
 
 ## CodeMap and OUTFIELD
 
-Read the [browser results and local comparison](./CODEMAP_2026-12-30.md) and the [sanitized data](./codemap-2026-12-30.json). Run `node --test verification/codemap.test.mjs` at the repository root to check the call counts, token arithmetic, answers and regressions. This requires no credentials and makes no live calls.
+Read the [browser comparison](./CODEMAP_2026-12-30.md) and the [sanitized measurements](./codemap-2026-12-30.json). The file keeps the original browser run in `hosted`, both follow-up trials in `navigationRetest` and the separate inference experiment in `local`. Run `node --test verification/codemap.test.mjs` at the repository root to check call counts, payload arithmetic, answers and regressions offline. This requires no credentials and makes no live calls.
 
 ## Documentation checks
 

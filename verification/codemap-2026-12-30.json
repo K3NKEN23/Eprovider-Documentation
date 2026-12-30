@@ -248,5 +248,114 @@
         "unscoped": [135, 3, 50]
       }
     ]
+  },
+  "navigationRetest": {
+    "date": "2026-12-30",
+    "task": "OUTFIELD checkout definition, direct callers and database routine",
+    "baseline": "hosted",
+    "payloadEncoding": "o200k_base",
+    "scope": "One read-only question in fresh web chats. Same OUTFIELD project, no tool names in the request. Cursor excluded.",
+    "intervention": "ChatGPT refreshed the EProvider tool list between the first trial and the final run. No new permissions.",
+    "limitations": "Project operations grouped by client. Catalog listings excluded. No provider totals. No conclusion about model usage or billing.",
+    "firstTrial": {
+      "providerUsageRecords": 0,
+      "providerSavings": null,
+      "newFileVersions": 0,
+      "excludedListEvents": {
+        "count": 1,
+        "argumentTokens": 0,
+        "resultTokens": 22796
+      },
+      "clients": [
+        {
+          "client": "ChatGPT",
+          "calls": 12,
+          "arguments": 442,
+          "results": 21840,
+          "operations": {
+            "workspace.get_tree": 1,
+            "workspace.read_file": 11
+          }
+        },
+        {
+          "client": "Claude",
+          "calls": 6,
+          "arguments": 66,
+          "results": 15689,
+          "operations": {
+            "get_project_context": 1,
+            "workspace.code_map": 1,
+            "workspace.read_file": 3,
+            "workspace.search": 1
+          }
+        },
+        {
+          "client": "Gemini",
+          "calls": 11,
+          "arguments": 109,
+          "results": 20587,
+          "operations": {
+            "discover_tools": 1,
+            "get_mcp_connection_status": 1,
+            "get_project_context": 1,
+            "migration_history": 1,
+            "workspace.code_map": 2,
+            "workspace.get_tree": 1,
+            "workspace.read_file": 4
+          }
+        }
+      ]
+    },
+    "final": {
+      "providerUsageRecords": 0,
+      "providerSavings": null,
+      "newFileVersions": 0,
+      "excludedListEvents": {
+        "count": 1,
+        "argumentTokens": 1,
+        "resultTokens": 22796
+      },
+      "clients": [
+        {
+          "client": "ChatGPT",
+          "answer": "correct",
+          "trace": "direct",
+          "calls": 1,
+          "arguments": 13,
+          "results": 519,
+          "operations": {
+            "workspace.code_map": 1
+          }
+        },
+        {
+          "client": "Claude",
+          "answer": "correct",
+          "trace": "direct",
+          "calls": 6,
+          "arguments": 66,
+          "results": 15557,
+          "operations": {
+            "get_mcp_connection_status": 1,
+            "workspace.code_map": 1,
+            "workspace.read_file": 3,
+            "workspace.search": 1
+          }
+        },
+        {
+          "client": "Gemini",
+          "answer": "correct",
+          "trace": "embedded in discovery",
+          "calls": 6,
+          "arguments": 49,
+          "results": 16214,
+          "operations": {
+            "discover_tools": 1,
+            "get_mcp_connection_status": 1,
+            "get_project_context": 1,
+            "workspace.read_file": 3
+          }
+        }
+      ]
+    }
   }
 }

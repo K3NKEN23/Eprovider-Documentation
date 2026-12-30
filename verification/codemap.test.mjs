@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
-const {hosted, local} = JSON.parse(read("codemap-2026-12-30.json"));
+const {hosted, local, navigationRetest} = JSON.parse(read("codemap-2026-12-30.json"));
 const report = read("CODEMAP_2026-12-30.md");
 const fmt = n => n.toLocaleString("en-US");
 const sum = a => a.reduce((x,y) => x+y,0);
@@ -28,10 +28,45 @@ test("Reconcile client activity separately from catalog loading", () => {
   for (const c of tested) {
     assert.equal(sum(Object.values(c.operations)), c.calls);
     assert(!Object.hasOwn(c.operations,"tools.list"));
-    const row = report.split("\n").find(line => line.startsWith("| "+c.client+" |"));
+    const row = report.split("## Live browser test")[1].split("\n").find(line => line.startsWith("| "+c.client+" |"));
     const values = [c.operations["workspace.code_map"] ?? 0,c.operations["workspace.read_file"],c.calls,c.arguments,c.results];
     assert(row.endsWith("| "+values.map(fmt).join(" | ")+" |"));
   }
+});
+
+test("Reconcile both navigation trials with the original, including the first ChatGPT regression", () => {
+  const {firstTrial,final} = navigationRetest;
+  const baseline = hosted.clients.filter(c => c.answer === "correct");
+  const metrics = c => [c.operations["workspace.read_file"] ?? 0, c.calls, c.arguments + c.results];
+  const totals = clients => [0,1,2].map(i=>sum(clients.map(c=>metrics(c)[i])));
+  assert.equal(navigationRetest.task,hosted.task);
+  assert.equal(navigationRetest.payloadEncoding,hosted.payloadEncoding);
+  for (const [name,run] of [["first trial",firstTrial],["final",final]]) {
+    assert.equal(run.providerUsageRecords,0);
+    assert.equal(run.providerSavings,null);
+    assert.equal(run.newFileVersions,0);
+    assert.equal(run.excludedListEvents.count,1);
+    assert.deepEqual(run.clients.map(c=>c.client),baseline.map(c=>c.client));
+    for (const c of run.clients) {
+      assert.equal(sum(Object.values(c.operations)),c.calls);
+      assert(!Object.hasOwn(c.operations,"tools.list"));
+      const cells = [c.operations["workspace.code_map"] ?? 0,...metrics(c)].map(fmt);
+      assert(report.includes("| "+c.client+" "+name+" | "+cells.join(" | ")+" |"));
+    }
+  }
+  assert.equal(firstTrial.clients[0].operations["workspace.read_file"],11);
+  assert.deepEqual(final.clients.map(c=>c.trace),["direct","direct","embedded in discovery"]);
+  assert.deepEqual(final.clients.map(c=>c.operations["workspace.code_map"] ?? 0),[1,1,0]);
+  assert.equal(final.clients[2].operations.discover_tools,1);
+  assert(final.clients.every(c=>c.answer==="correct"));
+  const compare = (label,before,after) => {
+    const cells = before.map((n,i)=>fmt(n)+" → "+fmt(after[i]));
+    assert(report.includes("| "+label+" | "+cells.join(" | ")+" |"));
+  };
+  baseline.forEach((c,i)=>compare(c.client,metrics(c),metrics(final.clients[i])));
+  const before=totals(baseline),after=totals(final.clients);
+  compare("Total",before,after);
+  before.forEach((n,i)=>assert(report.includes((100*(n-after[i])/n).toFixed(1)+"%")));
 });
 
 test("Recompute local totals and exact answers from each question", () => {

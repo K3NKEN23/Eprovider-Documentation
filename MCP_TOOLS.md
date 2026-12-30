@@ -188,7 +188,9 @@ Inspecting a workspace, queuing a preview, and making a release live are differe
 
 ## Tracing code and history
 
-Ask “Who calls checkout?” when you know a function name but need to find its callers. The assistant can use CodeMap directly or ask discovery for relevant tools. An assistant may also use ordinary source search. For a known file, start with a narrow read. See the [OUTFIELD client results and limitations](./verification/CODEMAP_2026-12-30.md).
+Ask “Who calls checkout?” when you know a function name. An authorized assistant can call `workspace__code_map` with `{"symbol":"checkout","view":"trace"}` or reuse the `code_map` returned by `discover_tools`. Caller lookups can include database links in the same pass. See the [OUTFIELD client results and limitations](./verification/CODEMAP_2026-12-30.md).
+
+When present, `source_check.status` reports whether names match the listed lines in the indexed snapshot. For a read-only question, cite the checked definition, callers and database routine when the trace is complete. For a partial result, a missing check or `more: true`, inspect the missing evidence. Use `path` or `under` to narrow an ambiguous name. Read the current file before editing.
 
 | Tool | Impact | Purpose |
 | --- | --- | --- |
@@ -196,11 +198,11 @@ Ask “Who calls checkout?” when you know a function name but need to find its
 | `workspace__code_history` | Inspect | Shows the outer line ranges that changed between neighboring saved versions of a workspace file. |
 | `github__get_file_history` | Inspect | Lists commit IDs and dates from the last synced linked branch. Requires both workspace history and Git access. |
 
-Narrow a repeated symbol name to a directory or file. Verify matches against source before editing. Static analysis can miss dynamic calls and cannot confirm which functions or migrations are deployed. History can be incomplete after renames or before a branch sync.
+Even a `locations_checked` result can miss dynamic calls. Static analysis cannot confirm which functions or migrations are deployed. History can be incomplete after renames or before a branch sync.
 
 ## Workspace, GitHub, and imports
 
-**Choosing a workspace read.** For a known file, call `workspace__read_file` directly. For an ordinary root listing, recognized ChatGPT and Claude OAuth connections start at depth one. A directory with `children_listed: false` may contain files. Supply a path or explicit depth to expand the listing. The automatic depth applies when path, depth and design goal are omitted.
+**Choosing a workspace read.** For a known file, call `workspace__read_file` directly. For an ordinary root listing, recognized ChatGPT and Claude OAuth connections start at depth one. Eligible Gemini connections now use this default too. A directory with `children_listed: false` may contain files. Supply a path or explicit depth to expand the listing. The automatic depth applies when path, depth and design goal are omitted.
 
 Both read tools accept `read_mode`. Use `compact` for lighter results or `full` to restore legacy metadata, default recursion and text. Other clients keep their previous defaults. ChatGPT receives the full file in `structuredContent.content`. Claude also receives a complete text representation. A client that only sees a pointer should retry with `read_mode: "full"`. Project authorization stays the same in either mode. [See production measurements](./verification/READS_2026-12-19.md).
 

@@ -12,6 +12,12 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-30 · CodeMap navigation update
+
+Caller lookups can include database links and check the reported lines against saved code. Eligible assistants receive guidance to reuse a trace before opening whole files. [Read the MCP guide](https://app.eprovider.site/eproviderdocu/reference/mcp-tools)
+
+In the [three-client OUTFIELD retest](./verification/CODEMAP_2026-12-30.md), project calls fell from 42 to 13 and full-file reads fell from 27 to 6. The report includes the first ChatGPT regression, the tool refresh and the limits of the payload measurements.
+
 ## 2026-12-30 · CodeMap and project history
 
 Ask where a function is defined, who calls it or which saved lines changed. The [reviewed catalog](./MCP_TOOLS.md#tracing-code-and-history) now covers 165 tools including discovery, CodeMap, workspace history and linked GitHub file history.

@@ -107,7 +107,11 @@ Open **AI activity** in your project. Look under **Activity by client** for the 
 
 ### Check which tools your assistant chose
 
-In a sample OUTFIELD project, ask “Who calls checkout? Show the file and line number for the definition and each direct call. Work read-only.” Compare the answer with the saved files. Look for `workspace.code_map` in **AI activity**. Some clients use search and file reads instead. A correct answer alone cannot tell you which tools ran. [See the browser results](./verification/CODEMAP_2026-12-30.md)
+In a sample OUTFIELD project, ask “Who calls checkout? Show the file and line number for the definition and each direct call. Name the database routine it invokes. Work read-only.” Compare the answer with the saved files.
+
+In **AI activity**, a successful `workspace.code_map` entry confirms a direct lookup. A `discover_tools` response can also include a map. Check the response when available because the event name alone cannot confirm a trace. Some assistants may still choose search and file reads.
+
+If ChatGPT shows an older set of tools, try **Settings → Plugins → EProvider → Refresh tools** and start a new chat. This was the path used in the [OUTFIELD retest](./verification/CODEMAP_2026-12-30.md). Keep the existing project permissions. [Hosted setup guide](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
 
 ## Preview and publish
 

@@ -4,7 +4,9 @@
 
 ## Tracing checkout in OUTFIELD
 
-The [30 December test](./verification/CODEMAP_2026-12-30.md) asked four clients to trace checkout. Three completed the task. Claude and Gemini chose CodeMap and still read several files. ChatGPT found the same answer with search and reads. Cursor sign-in was blocked. **Hosted token savings remain unknown.**
+In the [30 December browser comparison](./verification/CODEMAP_2026-12-30.md), ChatGPT, Claude and Gemini each found the right checkout caller and database routine in fresh chats. Full-file reads fell from 27 to 6. Serialized MCP arguments and results fell from 105,947 to 32,418 tokens across the three clients. **Hosted token savings remain unknown.**
+
+ChatGPT first read more files than before. It chose CodeMap after refreshing its tool list. Claude requested a trace and read three files. Gemini received a trace through discovery and also read three files. Cursor remains unverified. The report keeps the original run, first trial and final retest separate.
 
 In a separate local experiment, discovery with CodeMap took 3,646 total model tokens over 13 definition questions. Four-file search took 8,131 and a search given the correct file took 3,614. The choice of baseline changed the direction of the result. [Per-question counts and exact answers](./verification/codemap-2026-12-30.json)
 

@@ -242,7 +242,7 @@ The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday reques
 
 ## Research and verification
 
-**Who calls checkout?** In an [OUTFIELD browser test](./verification/CODEMAP_2026-12-30.md), ChatGPT, Claude and Gemini found the same caller and database routine. Claude and Gemini used [CodeMap](./MCP_TOOLS.md#tracing-code-and-history) without a hint. ChatGPT used search and reads. Cursor remains unverified. None of the three completed runs supplied provider token totals.
+**Who calls checkout?** ChatGPT, Claude and Gemini found the right caller and database routine in the [OUTFIELD retest](./verification/CODEMAP_2026-12-30.md). They opened 6 whole files in total, down from 27. After a tool refresh, ChatGPT used [CodeMap](./MCP_TOOLS.md#tracing-code-and-history) in one call. Claude requested a trace and Gemini received one through discovery. Provider token savings remain unknown. [Try the same question](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
 
 On one Cake Shop lookup, ChatGPT and Claude both found the correct build command in two calls. With the same root scope, serialized MCP payloads were 59.0% smaller for ChatGPT and 19.5% smaller for Claude by the benchmark tokenizer. Provider billing and total model tokens remain unknown.
 
