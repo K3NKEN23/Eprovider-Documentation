@@ -1,6 +1,6 @@
 # MCP tool catalog: what each tool does
 
-This guide accompanies the [165-tool anonymous snapshot](./tools.json), reviewed on **2026-12-30**. Names match what the public server advertised. Each call still depends on consent, project access, plan and runtime availability. Review results before sharing them. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
+This guide accompanies the [165-tool anonymous snapshot](./tools.json), reviewed on **2026-12-31**. Names match what the public server advertised. Each call still depends on consent, project access, plan and runtime availability. Review results before sharing them. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
 
 **Impact labels** describe what to expect if an authorized call succeeds, not security classifications or OAuth scopes. **Inspect** means the primary purpose is to return information; results can contain private data, logs, or code. **Manage** means it can change settings, data, or session state. **Sensitive** means use extra care: the action can handle credentials, grant temporary access, transfer information, send messages, execute code, delete data, or change what is live. Confirm the destination and intended impact before consequential actions. This guide intentionally omits invocation recipes, internal enforcement details, and unpublished tools.
 
@@ -22,7 +22,7 @@ Guide selection depends on the client. An assistant can load a matching guide di
 
 ### Design guides
 
-**Availability on 19 December 2026.** The hosted `skills_read` schema advertises 14 guides, including nine for design. These guides use the existing two skill tools. Check the tools on your authorized connection before requesting a guide.
+**Availability on 31 December 2026.** The hosted `skills_read` schema advertises 14 guides, including nine for design. These guides use the existing two skill tools. Check the tools on your authorized connection before requesting a guide.
 
 | What you can ask | Guide | What to look for | Availability |
 | --- | --- | --- | --- |
@@ -55,18 +55,20 @@ The updated guides start from the actual project and its primary task. They ask 
 
 For example, a booking form that loses a date after a failed request needs a recovery fix. Keep the selected date, place the error beside the relevant control and offer a retry. Verify the retry creates only one booking. A broader redesign would need a separate brief.
 
-An authorized assistant can request one guide alongside `workspace__read_file` or `workspace__get_tree` when the tool schema offers `design_goal`. This can save a separate guide call. Ordinary reads still work. Requesting a companion requires guide access as well as the workspace permission.
+When an authorized connection offers `design_goal`, an assistant can request guidance on its first `get_project_context`, `workspace__read_file` or `workspace__get_tree` call. Choose one goal for the task. A checkout animation can use the paired goal below. Omit the field for ordinary reads. The connection needs permission for both the read and the guidance.
 
-| Optional goal | Companion guide |
+| Optional goal | Guidance |
 | --- | --- |
 | Dashboard or design tokens (`dashboard_or_tokens`) | UI UX Pro Max |
 | New page or storefront (`new_page_or_storefront`) | Hallmark |
 | Buttons or motion (`button_or_motion`) | Emil Design Engineering |
+| Pricing or checkout (`pricing_or_checkout`) | `ux-ui-design` |
+| Animated pricing or checkout (`pricing_with_motion`) | `ux-ui-design` and `emil-design-eng` |
 | Gesture or spring (`gesture_or_spring`) | Apple Design |
 | Interface review (`ui_review`) | Impeccable |
 | Art direction (`art_direction`) | Design Taste Frontend |
 
-In the tested Claude web connection, refreshing the tools list in the EProvider connector and starting a fresh chat exposed these choices. [See the hosted client results](./verification/CHECKS_2026-12-19.md). Confirm the answer against the actual project, especially when a template overrides shared defaults.
+The earlier Claude web test covered the choices available at the time. If a new option is missing, refresh the EProvider connector's tool list and start a fresh chat. [See the hosted client results](./verification/CHECKS_2026-12-19.md). Confirm the answer against the actual project, especially when a template overrides shared defaults.
 
 The standard MCP path supplies selection hints. The experimental ACE path can also match a short task description to up to two permitted guides. See [test scope](./EVIDENCE.md) for the distinction between server checks and assistant behavior.
 
@@ -187,6 +189,8 @@ Inspecting a workspace, queuing a preview, and making a release live are differe
 | `testing_run_suite` | Sensitive | Isolated fixture only. Requests execution of an approved test suite. |
 
 ## Tracing code and history
+
+The 31 December public catalog offers `callers`, `callees`, `definition`, `impact` and `trace`. Discovery offers `summary` and `full` for `guide_detail`. The extra views, topic excerpts and grouped diagnostics in the [V2 pilot](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot) remain experimental.
 
 Ask “Who calls checkout?” when you know a function name. An authorized assistant can call `workspace__code_map` with `{"symbol":"checkout","view":"trace"}` or reuse the `code_map` returned by `discover_tools`. Caller lookups can include database links in the same pass. See the [OUTFIELD client results and limitations](./verification/CODEMAP_2026-12-30.md).
 

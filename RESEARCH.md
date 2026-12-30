@@ -81,6 +81,8 @@ A second fresh, isolated project ran the five JavaScript snippets extracted from
 
 The [schema check](./verification/check-examples.mjs) matched 12 rendered requests to the public catalog of 161 tools and rejected six invalid inputs. Ten tutorial operations matched the public route catalog. The generated specification passed OpenAPI 3.0.3 validation with Swagger Parser 12.1.0. These checks do not measure latency, uptime or provider token savings.
 
+**Recheck on 31 December 2026.** During a separate availability check, public discovery briefly listed 161 tools and omitted CodeMap. The hosted example check also failed during that window. After service resumed, the [catalog verifier](./verification/verify-mcp-catalog.mjs) confirmed 165 names and unchanged read-only hints. We refreshed the revision in [tools.json](./tools.json) and checked the supported views and design goals. All 12 examples matched the live schemas and both hosted guides again. The earlier [V2 trial](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot) had already ended.
+
 **Recheck on 30 December 2026.** The [live catalog](https://supa.eprovider.site/mcp/catalog) matched the reviewed snapshot of 165 tools, including names, read-only hints and revision. The same 12 examples passed and all six invalid inputs were rejected. Ten tutorial operations matched the public route catalog. These checks compare schemas and examples without executing the tools.
 
 ## Evidence still needed

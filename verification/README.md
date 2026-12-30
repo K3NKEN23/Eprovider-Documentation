@@ -78,4 +78,4 @@ The [build command comparison](./LOOKUP_2026-12-19.md) covers production activit
 - [Model token measurements, lookup and editing](./CONTEXT_2026-12-19.md) with [all attempts](./context-2026-12-19.json). Check totals and charts with `node --test verification/context.test.mjs`. Repeating inference requires a local model.
 - [Skills, access and project activity](./CHECKS_2026-12-19.md) separates hosted observations from isolated tests.
 
-Keep the [original benchmark](./MCP_TOKEN_BASELINE_2026-12-14.md) and the mixed fixture separate. The adaptive comparator retains every oversized patch. The [19 December verification notes](./ACE_EVIDENCE_2026-12-19.md) refer to 161 names. The 30 December snapshot contains 165.
+Keep the [original benchmark](./MCP_TOKEN_BASELINE_2026-12-14.md) and the mixed fixture separate. The adaptive comparator retains every oversized patch. The [19 December verification notes](./ACE_EVIDENCE_2026-12-19.md) refer to 161 names. The 31 December snapshot contains 165.

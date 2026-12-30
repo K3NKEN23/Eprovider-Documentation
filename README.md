@@ -10,8 +10,6 @@
 
 <!-- sync:overview -->
 **165 advertised tools** in the [live catalog](https://supa.eprovider.site/mcp/catalog) · **83 [template demos](https://app.eprovider.site/eproviderdocu/resources/templates)**
-
-The server revision has changed since the [reviewed tool snapshot](./MCP_TOOLS.md). Check your current connection before relying on individual tools.
 <!-- /sync:overview -->
 
 </div>
