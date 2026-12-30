@@ -2,7 +2,8 @@
 
 A searchable overview of user-facing capabilities on the hosted EProvider platform. Availability can vary by plan, project permissions, and feature rollout status (see [Roadmap](./ROADMAP.md) and [Evidence and Limits](./EVIDENCE.md)).
 
-- **AI activity** lets project administrators review measured MCP arguments and results by client, connection and operation. Provider-reported usage appears separately when available. [Production measurements and limitations](./verification/LOOKUP_2026-12-19.md).
+- **AI activity** lets project administrators review measured MCP arguments and results by client, connection and operation. Provider-reported usage appears separately when available. External assistants can call tools without sharing usage totals. [What the token audit found](./verification/CODEMAP_2026-12-30.md#provider-token-audit).
+- **CodeMap** can trace a function to its definition, direct callers and a matching routine in saved database migrations. An authorized client can request a trace directly or receive one through discovery. [Read the guide](https://app.eprovider.site/eproviderdocu/reference/mcp-tools).
 - **AI-assisted development:** Connect compatible AI assistants over MCP to inspect project context, scaffold starters, propose migrations, manage Edge Functions, and check deployment readiness.
 - **MCP integration:** OAuth-authenticated MCP endpoint with per-project consent, read-only vs. write scopes, catalog revision tracking, and a guided workflow entry point (`workflow_get_guidance`).
 - **Project management:** Isolated projects with separate workspaces, schemas, API keys, sites, and role-based team access via Organizations.
@@ -44,6 +45,10 @@ Switch to **Advanced** for the full navigation, including SQL Editor, Edge Funct
 ## Starting from a template
 
 The [public directory](./README.md#live-demos) includes apps, storefronts, standalone pages, portfolios and marketing sites. A demo lets you try the interface with sample content. A project created in the [gallery](https://app.eprovider.site/projects?view=templates) has its own workspace and the services listed for that template. [OUTFIELD](./QUICKSTART.md#start-with-outfield) includes authentication, inventory, checkout and downloadable receipts. A static portfolio has different requirements.
+
+## Hosted feature availability
+
+The [live capability matrix](https://supa.eprovider.site/platform/ai-capabilities) distinguishes available features from operations that require extra checks. On 30 December 2026, hosted MCP test execution, workspace archive replacement and cross-project tenant linking were disabled. Console ZIP import and archive validation are separate features. Database backup and restore through MCP remain unavailable. See [managed database recovery](./RECOVERY.md) for the operator checks.
 
 ## Adaptive Context Engine research
 

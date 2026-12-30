@@ -4,6 +4,10 @@
 
 [Compare the plans](https://eprovider.site/PagePricing) and [project defaults](./CAPABILITIES.md#project-limits). External providers decide which accounts can add connectors. The [video and setup steps](./CONNECT_AI.md#watch-the-walkthrough) show where to look. [Recorded results](./EVIDENCE.md#outfield-connection-checks) are specific to the tested accounts.
 
+## Does CodeMap save tokens in ChatGPT, Claude or Gemini?
+
+Actual model token savings remain unverified. On one checkout question, the assistants opened fewer files after the navigation update. CodeMap was available in both runs and the chats supplied no provider totals. The [measurement report](./verification/CODEMAP_2026-12-30.md#provider-token-audit) explains how to interpret the results.
+
 ## Can I try a template before signing up?
 
 Yes. Open the [template showcase](https://eprovider.site/#templates) and choose **Live Demo**. Use sample data. To make your own copy, select **Create from Template** and sign in. The [quickstart](./QUICKSTART.md) walks through a task board.

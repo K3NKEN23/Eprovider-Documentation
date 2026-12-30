@@ -8,6 +8,8 @@ In the [30 December browser comparison](./verification/CODEMAP_2026-12-30.md), C
 
 ChatGPT first read more files than before. It chose CodeMap after refreshing its tool list. Claude requested a trace and read three files. Gemini received a trace through discovery and also read three files. Cursor remains unverified. The report keeps the original run, first trial and final retest separate.
 
+The [provider token audit](./verification/CODEMAP_2026-12-30.md#provider-token-audit) found zero matched on/off pairs. The earlier clients already had access to CodeMap. None supplied provider usage totals for this task.
+
 In a separate local experiment, discovery with CodeMap took 3,646 total model tokens over 13 definition questions. Four-file search took 8,131 and a search given the correct file took 3,614. The choice of baseline changed the direction of the result. [Per-question counts and exact answers](./verification/codemap-2026-12-30.json)
 
 ## MCP payloads in production
@@ -76,6 +78,8 @@ A second fresh, isolated project ran the five JavaScript snippets extracted from
 **Hosted checks on 2026-12-19.** The [public docs sitemap](https://app.eprovider.site/sitemap.xml) listed the docs home and 102 articles. A comparison of the public HTML against the release found one CDN rewrite of an example email address. After switching that static example to a placeholder, all 102 article bodies and canonical URLs matched. This checks initial HTML. It cannot establish which pages a search engine has indexed.
 
 The [schema check](./verification/check-examples.mjs) matched 12 rendered requests to the public catalog of 161 tools and rejected six invalid inputs. Ten tutorial operations matched the public route catalog. The generated specification passed OpenAPI 3.0.3 validation with Swagger Parser 12.1.0. These checks do not measure latency, uptime or provider token savings.
+
+**Recheck on 30 December 2026.** The [live catalog](https://supa.eprovider.site/mcp/catalog) matched the reviewed snapshot of 165 tools, including names, read-only hints and revision. The same 12 examples passed and all six invalid inputs were rejected. Ten tutorial operations matched the public route catalog. These checks compare schemas and examples without executing the tools.
 
 ## Evidence still needed
 

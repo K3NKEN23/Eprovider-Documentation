@@ -12,6 +12,12 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-30 · Usage and availability review
+
+The [provider token audit](./verification/CODEMAP_2026-12-30.md#provider-token-audit) records missing measurements for the three original chat clients. The earlier browser run had CodeMap available. The report keeps the measured drop in MCP traffic separate from unverified model-token savings.
+
+The [capability overview](./CAPABILITIES.md#hosted-feature-availability) now includes the current limits on hosted operations. The public catalog matched 165 tools, and the release checks matched 83 demos, 13 walkthrough chapters and three published announcements.
+
 ## 2026-12-30 · CodeMap navigation update
 
 Caller lookups can include database links and check the reported lines against saved code. Eligible assistants receive guidance to reuse a trace before opening whole files. [Read the MCP guide](https://app.eprovider.site/eproviderdocu/reference/mcp-tools)

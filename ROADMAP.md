@@ -1,9 +1,10 @@
 # Progress and roadmap
 
-Last updated **2026-12-23**. These are product milestones, not commitments to ship on a particular date.
+Last updated **2026-12-30**. The dates describe observed releases and checks. Future work has no promised delivery date.
 
 | Area | Status | Next proof point |
 | --- | --- | --- |
+| CodeMap and project history | **Live for eligible connections.** [OUTFIELD browser checks](./verification/CODEMAP_2026-12-30.md) covered ChatGPT, Claude and Gemini. | Verify matched provider totals in the original clients with CodeMap off and on. Cursor remains unverified. |
 | Template showcase | **Live.** [OUTFIELD and six more homepage examples](https://eprovider.site/#outfield) lead to [83 gallery demos](./README.md#all-83-live-demos). | Keep project provisioning checks separate from [public demo checks](./EVIDENCE.md#template-verification). |
 | Console navigation | **Live.** [Simple and Advanced](./CAPABILITIES.md#choosing-your-project-view) are available. Compact remains in admin beta. | Check the beta with more first-time users before any wider rollout. |
 | Public guides | **Live.** The public docs index highlights five guides. The [template directory](https://app.eprovider.site/eproviderdocu/resources/templates) and [video chapters](./CONNECT_AI.md#watch-the-walkthrough) are also public. | Track indexing and canonical selection separately from availability and sitemap processing. |
@@ -19,4 +20,4 @@ Read [Product history](./HISTORY.md) for dated milestones and [Evidence and limi
 
 ## Adaptive Context Engine research
 
-Next steps include matched provider trials, client refresh checks and verification on disposable projects. See the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md).
+Narrower reads and CodeMap have separate production checks. The [30 December provider audit](./verification/CODEMAP_2026-12-30.md#provider-token-audit) found no matched totals. See the [19 December verification notes](./verification/ACE_EVIDENCE_2026-12-19.md) for earlier experiments.

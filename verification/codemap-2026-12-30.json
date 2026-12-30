@@ -357,5 +357,19 @@
         }
       ]
     }
+  },
+  "providerAudit": {
+    "checkedAt": "2026-12-30T10:50:40Z",
+    "scope": "Original OUTFIELD browser clients only. No new chats, model API calls or estimates.",
+    "task": "OUTFIELD checkout definition, direct callers and database routine",
+    "projectUsageRecords": 0,
+    "matchedPairs": 0,
+    "baselineCodeMapAvailable": true,
+    "offRunPerformed": false,
+    "clients": [
+      {"client": "ChatGPT", "offTotal": null, "onTotal": null, "savingsPercent": null, "status": "unverified"},
+      {"client": "Claude", "offTotal": null, "onTotal": null, "savingsPercent": null, "status": "unverified"},
+      {"client": "Gemini", "offTotal": null, "onTotal": null, "savingsPercent": null, "status": "unverified"}
+    ]
   }
 }

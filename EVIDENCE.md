@@ -4,6 +4,7 @@ Last updated **2026-12-30**. Each row records the date of its own check. These a
 
 | Capability | Verification method | Result | Verification scope | Date |
 | --- | --- | --- | --- | --- |
+| [CodeMap provider token audit](./verification/CODEMAP_2026-12-30.md#provider-token-audit) | Rechecked the original project's provider usage and client activity | Zero provider records and zero matched on/off pairs for ChatGPT, Claude and Gemini. | Model token and cost savings remain unverified. CodeMap was already available during the baseline. | 2026-12-30 |
 | [CodeMap in browser clients](./verification/CODEMAP_2026-12-30.md) | Same read-only checkout question, saved source and project activity | Three correct answers. ChatGPT called CodeMap after a tool refresh, Claude called it directly and Gemini received a trace through discovery. Full-file reads fell from 27 to 6. | One task. Cursor unverified. No provider usage totals. | 2026-12-30 |
 | [Local model replay](./verification/codemap-2026-12-30.json) | 13 definition questions, four paths and a repeat using saved inputs | All 52 answers and token counts reproduced. Discovery used 55.16% fewer tokens than four-file search and 0.89% more than known-file search. | Local runtime after retrieval. No hosted usage or cost claim. | 2026-12-30 |
 | [Catalog refresh](./tools.json) | [Anonymous discovery check](./verification/README.md) | 165 distinct names, matching read-only hints and revision. Four new inspect tools. | Availability depends on the connection and approved permissions. | 2026-12-30 |

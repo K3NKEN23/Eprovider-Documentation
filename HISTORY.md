@@ -4,6 +4,7 @@ Selected EProvider milestones, newest first. The dates below reflect the recorde
 
 | Date | Milestone | What was verified |
 | --- | --- | --- |
+| 2026-12-30 | **[CodeMap and project history](./MCP_TOOLS.md#tracing-code-and-history).** Added caller traces, database links, source checks and history lookups. | [Three OUTFIELD chats](./verification/CODEMAP_2026-12-30.md) found the correct caller with 6 full-file reads in total after the update. The provider token comparison remains unverified. |
 | 2026-12-23 | **[Browser SDK on npm](./QUICKSTART.md#install-the-browser-sdk).** Released `@eprovider/client@0.2.0-alpha.1` under the `alpha` tag. | A fresh public install matched the reviewed archive and passed all 16 SDK tests. [Four Chromium runs](./QUICKSTART.md#verification-on-23-december-2026) passed with the published package in isolated Notepad and Task Manager projects on desktop and an emulated phone. |
 | 2026-12-21 | **[OUTFIELD and the gallery](./README.md#all-83-live-demos).** New full-stack store, 82 other refreshed demos and five updated developer starters. | [Public checks and separate staging tests](./EVIDENCE.md#template-verification) covered the demo, account access, stock and receipts. |
 | 2026-12-21 | **[Console navigation](./CAPABILITIES.md#choosing-your-project-view).** Simple groups twelve shortcuts. Advanced keeps technical tools. | Desktop and mobile checks used simulated roles for the Compact beta. |

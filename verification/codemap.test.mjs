@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
-const {hosted, local, navigationRetest} = JSON.parse(read("codemap-2026-12-30.json"));
+const {hosted, local, navigationRetest, providerAudit} = JSON.parse(read("codemap-2026-12-30.json"));
 const report = read("CODEMAP_2026-12-30.md");
 const fmt = n => n.toLocaleString("en-US");
 const sum = a => a.reduce((x,y) => x+y,0);
@@ -16,6 +16,21 @@ test("Keep unsupported clients and provider savings unknown", () => {
   const cursor = hosted.clients.find(c => c.client === "Cursor");
   assert.equal(cursor.answer, "unverified");
   for (const key of ["operations","calls","arguments","results"]) assert.equal(cursor[key], null);
+});
+
+test("The December navigation baseline is not a disabled control and supplies no provider pairs", () => {
+  assert.equal(providerAudit.task, hosted.task);
+  assert.equal(providerAudit.projectUsageRecords, 0);
+  assert.equal(providerAudit.matchedPairs, 0);
+  assert.equal(providerAudit.baselineCodeMapAvailable, true);
+  assert.equal(providerAudit.offRunPerformed, false);
+  assert(hosted.clients.some(c => c.operations?.["workspace.code_map"] > 0));
+  assert.deepEqual(providerAudit.clients.map(c => c.client), ["ChatGPT", "Claude", "Gemini"]);
+  for(const c of providerAudit.clients) {
+    assert.equal(c.status, "unverified");
+    for(const key of ["offTotal", "onTotal", "savingsPercent"]) assert.equal(c[key], null);
+    assert(report.includes("| "+c.client+" | No control run | No provider total | Unverified |"));
+  }
 });
 
 test("Reconcile client activity separately from catalog loading", () => {
