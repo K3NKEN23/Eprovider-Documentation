@@ -16,7 +16,7 @@
 - [Browse 83 demos](https://app.eprovider.site/eproviderdocu/resources/templates)
 - [Video guide with 13 chapters](https://app.eprovider.site/guides/connect-v2/walkthrough.mp4)
 - [Project limits](https://app.eprovider.site/eproviderdocu/reference/limits) — Free 2, Pro 10, Team 25
-- [Current catalog with 161 advertised tools](https://supa.eprovider.site/mcp/catalog)
+- [Current catalog with 165 advertised tools](https://supa.eprovider.site/mcp/catalog)
 - [Published announcements](https://app.eprovider.site/updates)
 <!-- /sync:live -->
 - [Template verification and limits](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/EVIDENCE.md#template-verification)
@@ -30,7 +30,7 @@
 - [Live sample templates](https://eprovider.site/#templates)
 - [Project gallery](https://app.eprovider.site/projects?view=templates)
 - [Connect with AI](https://app.eprovider.site/connect-ai)
-- [Public MCP reference, 161 tools on 19 December 2026](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/MCP_TOOLS.md)
+- [Public MCP reference, 165 tools on 30 December 2026](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/MCP_TOOLS.md)
 - [Documentation](https://app.eprovider.site/eproviderdocu)
 - [Docs sitemap](https://app.eprovider.site/sitemap.xml)
 - [MCP setup](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
@@ -49,6 +49,7 @@
 - [Machine-readable public MCP tool names](tools.json)
 - [Public verification suite](verification/README.md)
 - [Evidence and limits](EVIDENCE.md)
+- [OUTFIELD CodeMap browser results and separate local token experiment](verification/CODEMAP_2026-12-30.md)
 - [Production MCP payload counts compared with a local filesystem reference](verification/LOOKUP_2026-12-19.md)
 - [Hosted skill selection, access checks and project activity](verification/CHECKS_2026-12-19.md)
 - [Local inference comparisons with exact-match failures and scope](verification/CONTEXT_2026-12-19.md)

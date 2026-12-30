@@ -493,7 +493,7 @@
     }
   ],
   "mcp": {
-    "toolCount": 161,
-    "revision": "sha256:3c8db7fe0d2f242d158f8d4b05aa523eb77af2b37c2fd961fe4e3cd36f5842c7"
+    "toolCount": 165,
+    "revision": "sha256:3895deee9ff66ce3c1371f35b43d8f0f15810e48785b14d19c5bca8b65709596"
   }
 }

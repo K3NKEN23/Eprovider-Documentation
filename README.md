@@ -9,7 +9,7 @@
 [**Get Started**](./QUICKSTART.md) · [Official Website](https://eprovider.site/) · [System status](https://eprovider.site/status) · [How uptime works](./STATUS.md) · [Database recovery](./RECOVERY.md) · [Developer Documentation](https://app.eprovider.site/eproviderdocu) · [MCP Reference](./MCP_TOOLS.md)
 
 <!-- sync:overview -->
-**161 advertised tools** in the [live catalog](https://supa.eprovider.site/mcp/catalog) · **83 [template demos](https://app.eprovider.site/eproviderdocu/resources/templates)**
+**165 advertised tools** in the [live catalog](https://supa.eprovider.site/mcp/catalog) · **83 [template demos](https://app.eprovider.site/eproviderdocu/resources/templates)**
 <!-- /sync:overview -->
 
 </div>
@@ -242,6 +242,8 @@ The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday reques
 
 ## Research and verification
 
+**Who calls checkout?** In an [OUTFIELD browser test](./verification/CODEMAP_2026-12-30.md), ChatGPT, Claude and Gemini found the same caller and database routine. Claude and Gemini used [CodeMap](./MCP_TOOLS.md#tracing-code-and-history) without a hint. ChatGPT used search and reads. Cursor remains unverified. None of the three completed runs supplied provider token totals.
+
 On one Cake Shop lookup, ChatGPT and Claude both found the correct build command in two calls. With the same root scope, serialized MCP payloads were 59.0% smaller for ChatGPT and 19.5% smaller for Claude by the benchmark tokenizer. Provider billing and total model tokens remain unknown.
 
 [Charts, methods and limitations](./RESEARCH.md) · [Reproduce the checks](./verification/README.md)
@@ -250,8 +252,8 @@ On one Cake Shop lookup, ChatGPT and Claude both found the correct build command
 
 | Public reference | Purpose |
 | --- | --- |
-| [MCP tool catalog guide](./MCP_TOOLS.md) | Dated reference for 161 advertised tools and their impact labels. |
-| [Machine-readable catalog](./tools.json) | Anonymous catalog metadata snapshot dated 2026-12-19. |
+| [MCP tool catalog guide](./MCP_TOOLS.md) | Dated reference for 165 advertised tools and their impact labels. |
+| [Machine-readable catalog](./tools.json) | Anonymous catalog metadata snapshot dated 2026-12-30. |
 | [Anonymous catalog endpoint](https://supa.eprovider.site/mcp/catalog) | Advertised tool count and revision. |
 | [Public verification suite](./verification/README.md) | Read-only public catalog verifier and synthetic tests without an account. |
 | [Evidence and limits](./EVIDENCE.md) | Dated observations, verification scope, and limitations. |

@@ -12,6 +12,12 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-30 · CodeMap and project history
+
+Ask where a function is defined, who calls it or which saved lines changed. The [reviewed catalog](./MCP_TOOLS.md#tracing-code-and-history) now covers 165 tools including discovery, CodeMap, workspace history and linked GitHub file history.
+
+The [OUTFIELD report](./verification/CODEMAP_2026-12-30.md) records which clients chose CodeMap and separates their activity from local model token counts. It includes the cases where discovery used more tokens than searching one known file.
+
 ## 2026-12-23 · Browser SDK alpha on npm
 
 [Install the SDK](./QUICKSTART.md#install-the-browser-sdk) with `npm install --save-exact @eprovider/client@alpha`. Version [0.2.0-alpha.1](https://www.npmjs.com/package/@eprovider/client/v/0.2.0-alpha.1) includes TypeScript declarations, project sign-in, database access, offline sync and Edge Function calls. Notepad and Task Manager already bundle the client.

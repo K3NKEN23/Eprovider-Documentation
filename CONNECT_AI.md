@@ -105,6 +105,10 @@ Replace Launch Board with your actual project name. If multiple matches exist, c
 
 Open **AI activity** in your project. Look under **Activity by client** for the time, tool and result. Some clients do not supply provider token totals. Missing usage is unknown. Estimated MCP payload counts cannot establish total model tokens or billing savings. [Measurement details](./RESEARCH.md)
 
+### Check which tools your assistant chose
+
+In a sample OUTFIELD project, ask “Who calls checkout? Show the file and line number for the definition and each direct call. Work read-only.” Compare the answer with the saved files. Look for `workspace.code_map` in **AI activity**. Some clients use search and file reads instead. A correct answer alone cannot tell you which tools ran. [See the browser results](./verification/CODEMAP_2026-12-30.md)
+
 ## Preview and publish
 
 Start a preview from the editor. Add a test task, change its status and reload. Open Deploy, check readiness, choose an available site name and start the deployment when ready. Open the public link and repeat the checks with test accounts. [Verify hosting policies](./HOSTING.md)

@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+
+const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
+const {hosted, local} = JSON.parse(read("codemap-2026-12-30.json"));
+const report = read("CODEMAP_2026-12-30.md");
+const fmt = n => n.toLocaleString("en-US");
+const sum = a => a.reduce((x,y) => x+y,0);
+
+test("Keep unsupported clients and provider savings unknown", () => {
+  assert.equal(hosted.providerUsageRecords, 0);
+  assert.equal(hosted.matchedProviderPairs, 0);
+  assert.equal(hosted.providerSavings, null);
+  assert(report.includes("Hosted token savings are unknown."));
+  const cursor = hosted.clients.find(c => c.client === "Cursor");
+  assert.equal(cursor.answer, "unverified");
+  for (const key of ["operations","calls","arguments","results"]) assert.equal(cursor[key], null);
+});
+
+test("Reconcile client activity separately from catalog loading", () => {
+  const tested = hosted.clients.filter(c => c.answer === "correct");
+  assert.deepEqual(tested.map(c => c.client), ["ChatGPT","Claude","Gemini"]);
+  assert.deepEqual(tested.map(c => c.operations["workspace.code_map"] ?? 0), [0,1,3]);
+  assert.equal(sum(tested.map(c => c.calls)),42);
+  assert.equal(hosted.excludedListEvents.count,2);
+  assert.equal(hosted.sourceCheck.newFileVersions,0);
+  for (const c of tested) {
+    assert.equal(sum(Object.values(c.operations)), c.calls);
+    assert(!Object.hasOwn(c.operations,"tools.list"));
+    const row = report.split("\n").find(line => line.startsWith("| "+c.client+" |"));
+    const values = [c.operations["workspace.code_map"] ?? 0,c.operations["workspace.read_file"],c.calls,c.arguments,c.results];
+    assert(row.endsWith("| "+values.map(fmt).join(" | ")+" |"));
+  }
+});
+
+test("Recompute local totals and exact answers from each question", () => {
+  assert.equal(local.cases.length,13);
+  assert.equal(new Set(local.cases.map(c => c.symbol)).size,13);
+  for (const [key,result] of Object.entries(local.results)) {
+    const rows = local.cases.map(c => c[key]);
+    assert(rows.every(r => r.length === 3 && r.every(n => Number.isSafeInteger(n) && n > 0)));
+    assert.equal(sum(rows.map(r => r[0])), result.input);
+    assert.equal(sum(rows.map(r => r[1])), result.output);
+    assert.equal(result.input+result.output, result.total);
+    assert.equal(local.cases.filter(c => c[key][2] === c.line).length, result.correct);
+    if (key === "unscoped") continue;
+    const timing = [result.retrievalMs,...result.inferenceMs].map(ms => fmt(ms)+" ms");
+    const cells = [fmt(result.input),fmt(result.output),fmt(result.total),result.correct+"/13",...timing];
+    assert(report.includes("| "+cells.join(" | ")+" |"));
+  }
+});
+
+test("Keep both baselines, regressions and the original ambiguous lookup", () => {
+  const {ace,targeted,map,auto,unscoped} = local.results;
+  assert.deepEqual([ace.correct,targeted.correct,map.correct,auto.correct,unscoped.correct], [9,9,13,13,12]);
+  assert.equal(unscoped.total,1779);
+  assert.equal(auto.total-targeted.total,32);
+  assert.equal(ace.total-auto.total,4485);
+  assert.equal(local.cases.filter(c=> c.auto[0]+c.auto[1]>c.targeted[0]+c.targeted[1]).length,9);
+  for (const baseline of [ace,targeted]) for (const variant of [auto,map]) {
+    const change = 100*(variant.total-baseline.total)/baseline.total;
+    assert(report.includes(Math.abs(change).toFixed(2)+"% "+(change > 0 ? "more" : "fewer")));
+  }
+});

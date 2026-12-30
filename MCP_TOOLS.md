@@ -1,6 +1,6 @@
 # MCP tool catalog: what each tool does
 
-This is a human-readable companion to the [161-tool anonymous snapshot](./tools.json), reviewed on **2026-12-19**. Names match what the public server advertised. A tool being listed is not permission to call it, proof that it will work, or a statement that its results are safe to share. Tools can be gated by consent, project access, plan, maintenance, or runtime prerequisites. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
+This guide accompanies the [165-tool anonymous snapshot](./tools.json), reviewed on **2026-12-30**. Names match what the public server advertised. Each call still depends on consent, project access, plan and runtime availability. Review results before sharing them. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
 
 **Impact labels** describe what to expect if an authorized call succeeds, not security classifications or OAuth scopes. **Inspect** means the primary purpose is to return information; results can contain private data, logs, or code. **Manage** means it can change settings, data, or session state. **Sensitive** means use extra care: the action can handle credentials, grant temporary access, transfer information, send messages, execute code, delete data, or change what is live. Confirm the destination and intended impact before consequential actions. This guide intentionally omits invocation recipes, internal enforcement details, and unpublished tools.
 
@@ -16,6 +16,7 @@ Guide selection depends on the client. An assistant can load a matching guide di
 
 | Tool | Impact | Purpose |
 | --- | --- | --- |
+| `discover_tools` | Inspect | Finds relevant tools within the current permissions. A focused code question may also return a source lookup in the same reply. |
 | `skills_list` | Inspect | Lists available guide names and descriptions so the assistant can identify a relevant guide. |
 | `skills_read` | Inspect | Retrieves a named guide, such as a frontend design, security review or documentation guide. |
 
@@ -184,6 +185,18 @@ Inspecting a workspace, queuing a preview, and making a release live are differe
 | `deployment_status` | Inspect | Reports deployment service and job state. |
 | `deployment_validate_production` | Inspect | Reports production readiness and checks that lack evidence. |
 | `testing_run_suite` | Sensitive | Isolated fixture only. Requests execution of an approved test suite. |
+
+## Tracing code and history
+
+Ask “Who calls checkout?” when you know a function name but need to find its callers. The assistant can use CodeMap directly or ask discovery for relevant tools. An assistant may also use ordinary source search. For a known file, start with a narrow read. See the [OUTFIELD client results and limitations](./verification/CODEMAP_2026-12-30.md).
+
+| Tool | Impact | Purpose |
+| --- | --- | --- |
+| `workspace__code_map` | Inspect | Finds definitions, direct callers, callees and possible effects of a change. A trace can link frontend calls to routines in saved migrations. |
+| `workspace__code_history` | Inspect | Shows the outer line ranges that changed between neighboring saved versions of a workspace file. |
+| `github__get_file_history` | Inspect | Lists commit IDs and dates from the last synced linked branch. Requires both workspace history and Git access. |
+
+Narrow a repeated symbol name to a directory or file. Verify matches against source before editing. Static analysis can miss dynamic calls and cannot confirm which functions or migrations are deployed. History can be incomplete after renames or before a branch sync.
 
 ## Workspace, GitHub, and imports
 

@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-30",
+  "hosted": {
+    "task": "OUTFIELD checkout definition, direct callers and database routine",
+    "sourceCheck": {
+      "files": 63,
+      "newFileVersions": 0,
+      "definition": 66,
+      "directCall": 91,
+      "rpc": 74,
+      "routine": "submit_order",
+      "migration": 139
+    },
+    "providerUsageRecords": 0,
+    "matchedProviderPairs": 0,
+    "providerSavings": null,
+    "payloadEncoding": "o200k_base",
+    "excludedListEvents": {
+      "count": 2,
+      "argumentTokens": 7,
+      "resultTokens": 45392
+    },
+    "clients": [
+      {
+        "client": "ChatGPT",
+        "answer": "correct",
+        "calls": 10,
+        "arguments": 364,
+        "results": 15316,
+        "operations": {
+          "workspace.get_tree": 1,
+          "workspace.search": 1,
+          "workspace.read_file": 8
+        }
+      },
+      {
+        "client": "Claude",
+        "answer": "correct",
+        "calls": 11,
+        "arguments": 141,
+        "results": 27257,
+        "operations": {
+          "get_mcp_connection_status": 1,
+          "workspace.code_map": 1,
+          "workspace.get_tree": 1,
+          "workspace.read_file": 8
+        }
+      },
+      {
+        "client": "Gemini",
+        "answer": "correct",
+        "calls": 21,
+        "arguments": 195,
+        "results": 62674,
+        "operations": {
+          "discover_tools": 1,
+          "get_mcp_connection_status": 2,
+          "get_project_context": 2,
+          "workspace.code_map": 3,
+          "workspace.get_tree": 2,
+          "workspace.read_file": 11
+        }
+      },
+      {
+        "client": "Cursor",
+        "answer": "unverified",
+        "calls": null,
+        "arguments": null,
+        "results": null,
+        "operations": null
+      }
+    ]
+  },
+  "local": {
+    "runtime": "llama.cpp",
+    "model": "Qwen2.5-0.5B-Instruct",
+    "measurement": "runtime usage after retrieval",
+    "questions": 13,
+    "variants": {
+      "ace": "4-file search",
+      "targeted": "1 known file",
+      "map": "definition under src",
+      "auto": "discovery with definition under src",
+      "unscoped": "initial direct lookup without directory filter"
+    },
+    "repeat": "Replayed 52 calls using the same stored retrieval text. All token counts and answers matched.",
+    "results": {
+      "ace": {
+        "input": 8093,
+        "output": 38,
+        "total": 8131,
+        "correct": 9,
+        "retrievalMs": 923,
+        "inferenceMs": [6572, 6519]
+      },
+      "targeted": {
+        "input": 3576,
+        "output": 38,
+        "total": 3614,
+        "correct": 9,
+        "retrievalMs": 276,
+        "inferenceMs": [5342, 4910]
+      },
+      "map": {
+        "input": 1736,
+        "output": 38,
+        "total": 1774,
+        "correct": 13,
+        "retrievalMs": 2537,
+        "inferenceMs": [4567, 4340]
+      },
+      "auto": {
+        "input": 3608,
+        "output": 38,
+        "total": 3646,
+        "correct": 13,
+        "retrievalMs": 1611,
+        "inferenceMs": [4865, 4737]
+      },
+      "unscoped": {
+        "input": 1742,
+        "output": 37,
+        "total": 1779,
+        "correct": 12
+      }
+    },
+    "fields": [
+      "input tokens",
+      "output tokens",
+      "returned line"
+    ],
+    "cases": [
+      {
+        "symbol": "checkout",
+        "line": 66,
+        "ace": [602, 3, 66],
+        "targeted": [213, 3, 66],
+        "map": [132, 3, 66],
+        "auto": [276, 3, 66],
+        "unscoped": [131, 3, 66]
+      },
+      {
+        "symbol": "receipt",
+        "line": 61,
+        "ace": [720, 3, 79],
+        "targeted": [355, 3, 62],
+        "map": [132, 3, 61],
+        "auto": [276, 3, 61],
+        "unscoped": [150, 2, 6]
+      },
+      {
+        "symbol": "sampleReceipt",
+        "line": 5,
+        "ace": [527, 2, 5],
+        "targeted": [211, 2, 5],
+        "map": [135, 2, 5],
+        "auto": [279, 2, 5],
+        "unscoped": [134, 2, 5]
+      },
+      {
+        "symbol": "login",
+        "line": 52,
+        "ace": [532, 3, 52],
+        "targeted": [210, 3, 52],
+        "map": [132, 3, 52],
+        "auto": [276, 3, 52],
+        "unscoped": [131, 3, 52]
+      },
+      {
+        "symbol": "send",
+        "line": 28,
+        "ace": [713, 3, 74],
+        "targeted": [391, 3, 74],
+        "map": [132, 3, 28],
+        "auto": [276, 3, 28],
+        "unscoped": [131, 3, 28]
+      },
+      {
+        "symbol": "inventory",
+        "line": 58,
+        "ace": [580, 3, 58],
+        "targeted": [220, 3, 58],
+        "map": [132, 3, 58],
+        "auto": [276, 3, 58],
+        "unscoped": [131, 3, 58]
+      },
+      {
+        "symbol": "useInventory",
+        "line": 23,
+        "ace": [521, 3, 23],
+        "targeted": [206, 3, 23],
+        "map": [138, 3, 23],
+        "auto": [282, 3, 23],
+        "unscoped": [137, 3, 23]
+      },
+      {
+        "symbol": "remember",
+        "line": 24,
+        "ace": [534, 3, 24],
+        "targeted": [212, 3, 24],
+        "map": [132, 3, 24],
+        "auto": [276, 3, 24],
+        "unscoped": [131, 3, 24]
+      },
+      {
+        "symbol": "subtotal",
+        "line": 55,
+        "ace": [586, 3, 55],
+        "targeted": [229, 3, 55],
+        "map": [133, 3, 55],
+        "auto": [277, 3, 55],
+        "unscoped": [132, 3, 55]
+      },
+      {
+        "symbol": "productById",
+        "line": 40,
+        "ace": [645, 3, 40],
+        "targeted": [260, 3, 40],
+        "map": [136, 3, 40],
+        "auto": [280, 3, 40],
+        "unscoped": [135, 3, 40]
+      },
+      {
+        "symbol": "adjust",
+        "line": 44,
+        "ace": [609, 3, 79],
+        "targeted": [296, 3, 54],
+        "map": [133, 3, 44],
+        "auto": [277, 3, 44],
+        "unscoped": [132, 3, 44]
+      },
+      {
+        "symbol": "price",
+        "line": 41,
+        "ace": [998, 3, 55],
+        "targeted": [560, 3, 55],
+        "map": [133, 3, 41],
+        "auto": [277, 3, 41],
+        "unscoped": [132, 3, 41]
+      },
+      {
+        "symbol": "validLines",
+        "line": 50,
+        "ace": [526, 3, 50],
+        "targeted": [213, 3, 50],
+        "map": [136, 3, 50],
+        "auto": [280, 3, 50],
+        "unscoped": [135, 3, 50]
+      }
+    ]
+  }
+}

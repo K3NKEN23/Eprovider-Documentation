@@ -1,12 +1,12 @@
 {
-  "snapshot_date": "2026-12-19",
+  "snapshot_date": "2026-12-30",
   "source": "https://supa.eprovider.site/mcp",
   "method": "tools/list",
   "revision_source": "https://supa.eprovider.site/mcp/catalog",
   "scope": "anonymous_discovery_only",
   "note": "Read-only annotations are hints, not permissions or guarantees. Listing a tool does not grant access.",
-  "revision": "sha256:3c8db7fe0d2f242d158f8d4b05aa523eb77af2b37c2fd961fe4e3cd36f5842c7",
-  "tool_count": 161,
+  "revision": "sha256:3895deee9ff66ce3c1371f35b43d8f0f15810e48785b14d19c5bca8b65709596",
+  "tool_count": 165,
   "tools": [
     {
       "name": "api__list_endpoints",
@@ -149,6 +149,10 @@
       "readOnlyHint": true
     },
     {
+      "name": "discover_tools",
+      "readOnlyHint": true
+    },
+    {
       "name": "documentation_read",
       "readOnlyHint": true
     },
@@ -255,6 +259,10 @@
     {
       "name": "github__export_repo",
       "readOnlyHint": false
+    },
+    {
+      "name": "github__get_file_history",
+      "readOnlyHint": true
     },
     {
       "name": "github__get_link",
@@ -506,6 +514,14 @@
     },
     {
       "name": "workspace__check_deployment_readiness",
+      "readOnlyHint": true
+    },
+    {
+      "name": "workspace__code_history",
+      "readOnlyHint": true
+    },
+    {
+      "name": "workspace__code_map",
       "readOnlyHint": true
     },
     {

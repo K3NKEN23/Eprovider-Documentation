@@ -96,6 +96,9 @@ jobs:
             "verification/compare-context.mjs",
             "verification/compare-edits.mjs",
             "verification/context.test.mjs",
+            "verification/CODEMAP_2026-12-30.md",
+            "verification/codemap-2026-12-30.json",
+            "verification/codemap.test.mjs",
             "verification/render-context.mjs",
             "verification/context-2026-12-19.json",
             "verification/context-2026-12-19.svg",
@@ -150,6 +153,7 @@ jobs:
             "verification/checks-2026-12-19.json",
             "verification/context-2026-12-19.json",
             "tools.json",
+            "verification/codemap-2026-12-30.json",
             "openapi.json",
             "verification/fixtures/catalog-fixture.json",
             "verification/mcp-verification-2026-11-30.json",
@@ -224,4 +228,4 @@ jobs:
       - name: Compare MCP examples with the public catalog and rendered guides
         run: node verification/check-examples.mjs
       - name: Run public verifier unit tests
-        run: node --test verification/reads.test.mjs verification/lookup.test.mjs verification/context.test.mjs verification/benchmark-ace-mixed.test.mjs verification/verify-mcp-catalog.test.mjs verification/benchmark-mcp-payload.test.mjs
+        run: node --test verification/reads.test.mjs verification/lookup.test.mjs verification/context.test.mjs verification/codemap.test.mjs verification/benchmark-ace-mixed.test.mjs verification/verify-mcp-catalog.test.mjs verification/benchmark-mcp-payload.test.mjs

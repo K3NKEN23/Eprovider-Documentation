@@ -1,5 +1,9 @@
 # Public MCP catalog verification
 
+## CodeMap and OUTFIELD
+
+Read the [browser results and local comparison](./CODEMAP_2026-12-30.md) and the [sanitized data](./codemap-2026-12-30.json). Run `node --test verification/codemap.test.mjs` at the repository root to check the call counts, token arithmetic, answers and regressions. This requires no credentials and makes no live calls.
+
 ## Documentation checks
 
 For the [live Task Manager results](../RESEARCH.md#task-manager-on-the-live-platform), see the [sanitized request log](./task-manager-2026-12-19.json). To reproduce the 19 `tutorial` requests, follow the [quickstart](../QUICKSTART.md) in a **disposable project**. The script removes its tasks and signs out. Both test accounts remain. It is excluded from CI.
@@ -70,4 +74,4 @@ The [build command comparison](./LOOKUP_2026-12-19.md) covers production activit
 - [Model token measurements, lookup and editing](./CONTEXT_2026-12-19.md) with [all attempts](./context-2026-12-19.json). Check totals and charts with `node --test verification/context.test.mjs`. Repeating inference requires a local model.
 - [Skills, access and project activity](./CHECKS_2026-12-19.md) separates hosted observations from isolated tests.
 
-Keep the [original benchmark](./MCP_TOKEN_BASELINE_2026-12-14.md) and the mixed fixture separate. The adaptive comparator retains every oversized patch. The public tool snapshot was refreshed on 19 December 2026 and contains 161 names. See the [19 December verification notes](./ACE_EVIDENCE_2026-12-19.md).
+Keep the [original benchmark](./MCP_TOKEN_BASELINE_2026-12-14.md) and the mixed fixture separate. The adaptive comparator retains every oversized patch. The [19 December verification notes](./ACE_EVIDENCE_2026-12-19.md) refer to 161 names. The 30 December snapshot contains 165.

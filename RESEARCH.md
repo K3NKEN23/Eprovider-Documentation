@@ -2,6 +2,12 @@
 
 [Start building](./QUICKSTART.md) · [Run the checks](./verification/README.md) · [Evidence boundaries](./EVIDENCE.md)
 
+## Tracing checkout in OUTFIELD
+
+The [30 December test](./verification/CODEMAP_2026-12-30.md) asked four clients to trace checkout. Three completed the task. Claude and Gemini chose CodeMap and still read several files. ChatGPT found the same answer with search and reads. Cursor sign-in was blocked. **Hosted token savings remain unknown.**
+
+In a separate local experiment, discovery with CodeMap took 3,646 total model tokens over 13 definition questions. Four-file search took 8,131 and a search given the correct file took 3,614. The choice of baseline changed the direction of the result. [Per-question counts and exact answers](./verification/codemap-2026-12-30.json)
+
 ## MCP payloads in production
 
 ChatGPT and Claude both found the Cake Shop build command, `vite build`, in two EProvider calls. The default lookup now lists only the root. Its payload dropped from **8,897 tokens to 1,359 in ChatGPT and 2,669 in Claude**. Both clients repeated their results after rollout.
