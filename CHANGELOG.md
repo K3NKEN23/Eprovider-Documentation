@@ -12,6 +12,10 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-31 · EProvider display name
+
+The dashboard, sign-in and permission screens, pricing, hosted guides, email templates and PDF exports now use **EProvider** consistently. Existing links and integrations keep working. Keep the package name [`@eprovider/client`](./QUICKSTART.md#install-the-browser-sdk), the MCP endpoint `https://supa.eprovider.site/mcp` and the spelling of existing project paths unchanged.
+
 ## 2026-12-31 · Gemini browser comparison
 
 Added [Gemini results](./verification/CODEMAP_2026-12-30.md#gemini-on-31-december) to the OUTFIELD Guide trial. Gemini answered correctly twice. Both chats used two calls. Measured tool traffic fell by 76.2%. Provider usage totals were unavailable. The original service was restored after testing.
