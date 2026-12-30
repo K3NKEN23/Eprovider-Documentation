@@ -371,5 +371,137 @@
       {"client": "Claude", "offTotal": null, "onTotal": null, "savingsPercent": null, "status": "unverified"},
       {"client": "Gemini", "offTotal": null, "onTotal": null, "savingsPercent": null, "status": "unverified"}
     ]
+  },
+  "v2Pilot": {
+    "date": "2026-12-30",
+    "rollout": "trial ended, original service restored",
+    "comparison": "Original CodeMap vs V2 in one project, both enabled",
+    "prompt": "Use EProvider to inspect OUTFIELD Guide read-only. What are the parameter names of checkout in order, where is it defined, who calls it, and which database routine does it invoke? Cite file paths and line numbers. Answer in four short bullets. No edits, orders, or deployment.",
+    "payloadEncoding": "o200k_base",
+    "exclusions": [
+      "tools.list",
+      "conversation and system prompts",
+      "model reasoning and response",
+      "other client context"
+    ],
+    "browser": {
+      "ChatGPT": {
+        "pairs": 1,
+        "sameSource": true,
+        "providerSavingsPercent": null,
+        "baseline": {
+          "criteriaMet": 4,
+          "newFileVersions": 0,
+          "providerRecords": 0,
+          "providerTotal": null,
+          "listEvents": 0,
+          "operations": [
+            {
+              "name": "get_mcp_connection_status",
+              "calls": 1,
+              "arguments": 1,
+              "results": 119
+            },
+            {
+              "name": "workspace.code_map",
+              "calls": 1,
+              "arguments": 13,
+              "results": 519
+            },
+            {
+              "name": "workspace.read_file",
+              "calls": 2,
+              "arguments": 30,
+              "results": 9893
+            }
+          ]
+        },
+        "v2": {
+          "criteriaMet": 4,
+          "newFileVersions": 0,
+          "providerRecords": 0,
+          "providerTotal": null,
+          "listEvents": 0,
+          "operations": [
+            {
+              "name": "workspace.code_map",
+              "calls": 1,
+              "arguments": 13,
+              "results": 674
+            }
+          ]
+        }
+      },
+      "Claude": null,
+      "Gemini": null
+    },
+    "staging": {
+      "unit": "UTF-8 bytes of serialized MCP result and elapsed milliseconds for each call",
+      "symbols": [
+        "checkout",
+        "inventory",
+        "login",
+        "send"
+      ],
+      "equalOrderedParameters": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "fileBytes": [
+        5135,
+        5135,
+        5135,
+        5135
+      ],
+      "signatureBytes": [
+        1024,
+        648,
+        862,
+        930
+      ],
+      "fileMs": [
+        25,
+        29,
+        26,
+        26
+      ],
+      "signatureMs": [
+        70,
+        71,
+        81,
+        65
+      ],
+      "initialFileMs": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "initialSignatureMs": [
+        188,
+        153,
+        139,
+        108
+      ],
+      "outline": {
+        "bytes": 4738,
+        "ms": 94
+      },
+      "simulatedClients": [
+        "ChatGPT",
+        "Claude",
+        "Gemini"
+      ],
+      "guideBytes": [
+        6962,
+        5018
+      ],
+      "discoveryBytes": [
+        15159,
+        11103
+      ]
+    }
   }
 }

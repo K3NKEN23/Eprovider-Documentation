@@ -244,6 +244,8 @@ The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday reques
 
 ## Research and verification
 
+**Can one trace answer a checkout question?** In a [separate ChatGPT pilot](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot), both answers were correct. The current version used four calls and the trial used one. Total model usage remains unknown. The trial has ended.
+
 **Who calls checkout?** ChatGPT, Claude and Gemini found the right caller and database routine in the [OUTFIELD retest](./verification/CODEMAP_2026-12-30.md). They opened 6 whole files in total, down from 27. After a tool refresh, ChatGPT used [CodeMap](./MCP_TOOLS.md#tracing-code-and-history) in one call. Claude requested a trace and Gemini received one through discovery. Provider token savings remain unknown. [Try the same question](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
 
 **Did CodeMap reduce model tokens?** The [provider token audit](./verification/CODEMAP_2026-12-30.md#provider-token-audit) found no paired usage totals. CodeMap was available during the original run and the retest. The measured 69.4% reduction applies only to serialized tool arguments and results.

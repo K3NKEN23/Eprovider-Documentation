@@ -43,7 +43,7 @@ test("Reconcile client activity separately from catalog loading", () => {
   for (const c of tested) {
     assert.equal(sum(Object.values(c.operations)), c.calls);
     assert(!Object.hasOwn(c.operations,"tools.list"));
-    const row = report.split("## Live browser test")[1].split("\n").find(line => line.startsWith("| "+c.client+" |"));
+    const row = report.split("## Live browser test")[1].split(/\r?\n/).find(line => line.startsWith("| "+c.client+" |"));
     const values = [c.operations["workspace.code_map"] ?? 0,c.operations["workspace.read_file"],c.calls,c.arguments,c.results];
     assert(row.endsWith("| "+values.map(fmt).join(" | ")+" |"));
   }
@@ -111,5 +111,53 @@ test("Keep both baselines, regressions and the original ambiguous lookup", () =>
   for (const baseline of [ace,targeted]) for (const variant of [auto,map]) {
     const change = 100*(variant.total-baseline.total)/baseline.total;
     assert(report.includes(Math.abs(change).toFixed(2)+"% "+(change > 0 ? "more" : "fewer")));
+  }
+});
+
+const {v2Pilot} = JSON.parse(read("codemap-2026-12-30.json"));
+const pilotReport = report.split("## CodeMap V2 and ACE V2 pilot")[1];
+
+test("V2 ChatGPT pair counts tool traffic and preserves missing provider data", () => {
+  const pair = v2Pilot.browser.ChatGPT;
+  assert(pilotReport.includes(v2Pilot.prompt));
+  assert.equal(v2Pilot.payloadEncoding, "o200k_base");
+  assert.equal(pair.pairs, 1);
+  assert.equal(pair.sameSource, true);
+  assert.equal(pair.providerSavingsPercent, null);
+  assert.equal(v2Pilot.browser.Claude, null);
+  assert.equal(v2Pilot.browser.Gemini, null);
+  const totals = [pair.baseline, pair.v2].map((run,i) => {
+    const add = key => sum(run.operations.map(r=>r[key]));
+    const calls = add("calls"), args = add("arguments"), results = add("results");
+    const reads = run.operations.find(r=>r.name==="workspace.read_file")?.calls ?? 0;
+    assert.equal(run.operations.find(r=>r.name==="workspace.code_map").results, [519,674][i]);
+    assert.equal(run.criteriaMet, 4);
+    assert.equal(run.newFileVersions, 0);
+    assert.equal(run.listEvents, 0);
+    assert.equal(run.providerRecords, 0);
+    assert.equal(run.providerTotal, null);
+    const cells = [["Current CodeMap","V2 pilot"][i], calls, reads, fmt(args), fmt(results), fmt(args+results), "4/4", "Unknown"];
+    assert(pilotReport.includes("| "+cells.join(" | ")+" |"));
+    return args+results;
+  });
+  assert.deepEqual(totals, [10575,687]);
+  const saved=totals[0]-totals[1];
+  assert(pilotReport.includes(fmt(saved)+" ("+(100*saved/totals[0]).toFixed(1)+"%)"));
+});
+
+test("V2 keeps slower lookups and a single reusable file baseline visible", () => {
+  const s=v2Pilot.staging;
+  assert.equal(s.symbols.length, 4);
+  s.symbols.forEach((name,i)=>{
+    assert.equal(s.equalOrderedParameters[i],true);
+    assert(s.signatureMs[i]>s.fileMs[i]);
+    assert(s.initialSignatureMs[i]>s.initialFileMs[i]);
+    const row=[name,fmt(s.fileBytes[i]),fmt(s.signatureBytes[i]),s.fileMs[i],s.signatureMs[i]];
+    assert(pilotReport.includes("| "+row.join(" | ")+" |"));
+  });
+  assert(s.outline.ms>s.fileMs[0]);
+  assert(pilotReport.includes(s.outline.ms+" ms and "+fmt(s.outline.bytes)+" bytes"));
+  for(const pair of [s.guideBytes,s.discoveryBytes]){
+    assert(pilotReport.includes(pair.map(fmt).join(" to ")+" bytes"));
   }
 });

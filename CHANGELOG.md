@@ -14,6 +14,8 @@ Notable public repository updates and user-facing platform milestones.
 
 ## 2026-12-30 · Usage and availability review
 
+Added [CodeMap V2 and ACE V2 trial evidence](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot). A single ChatGPT pair answered the same checkout question in four calls and one call respectively. The temporary trial ended with the original service restored. The report includes slower signature lookups in staging and leaves provider savings unknown.
+
 The [provider token audit](./verification/CODEMAP_2026-12-30.md#provider-token-audit) records missing measurements for the three original chat clients. The earlier browser run had CodeMap available. The report keeps the measured drop in MCP traffic separate from unverified model-token savings.
 
 The [capability overview](./CAPABILITIES.md#hosted-feature-availability) now includes the current limits on hosted operations. The public catalog matched 165 tools, and the release checks matched 83 demos, 13 walkthrough chapters and three published announcements.
