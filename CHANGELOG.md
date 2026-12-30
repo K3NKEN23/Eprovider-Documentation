@@ -12,6 +12,10 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-31 · Gemini browser comparison
+
+Added [Gemini results](./verification/CODEMAP_2026-12-30.md#gemini-on-31-december) to the OUTFIELD Guide trial. Gemini answered correctly twice. Both chats used two calls. Measured tool traffic fell by 76.2%. Provider usage totals were unavailable. The original service was restored after testing.
+
 ## 2026-12-30 · Usage and availability review
 
 Added [CodeMap V2 and ACE V2 trial evidence](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot). A single ChatGPT pair answered the same checkout question in four calls and one call respectively. The temporary trial ended with the original service restored. The report includes slower signature lookups in staging and leaves provider savings unknown.

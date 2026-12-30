@@ -125,7 +125,7 @@ test("V2 ChatGPT pair counts tool traffic and preserves missing provider data", 
   assert.equal(pair.sameSource, true);
   assert.equal(pair.providerSavingsPercent, null);
   assert.equal(v2Pilot.browser.Claude, null);
-  assert.equal(v2Pilot.browser.Gemini, null);
+  assert.match(v2Pilot.claudeStatus, /Message limit/);
   const totals = [pair.baseline, pair.v2].map((run,i) => {
     const add = key => sum(run.operations.map(r=>r[key]));
     const calls = add("calls"), args = add("arguments"), results = add("results");
@@ -143,6 +143,36 @@ test("V2 ChatGPT pair counts tool traffic and preserves missing provider data", 
   assert.deepEqual(totals, [10575,687]);
   const saved=totals[0]-totals[1];
   assert(pilotReport.includes(fmt(saved)+" ("+(100*saved/totals[0]).toFixed(1)+"%)"));
+});
+
+test("Gemini kept two calls, switched from a full read to search and supplied no model usage", () => {
+  const pair = v2Pilot.browser.Gemini;
+  const section = pilotReport.split("### Gemini on 31 December")[1].split("### Repeat the pilot")[0];
+  assert.equal(pair.date, "2026-12-31");
+  assert.equal(pair.mode, "Auto");
+  assert.equal(pair.pairs, 1);
+  assert.equal(pair.sameSource, true);
+  assert.equal(pair.providerSavingsPercent, null);
+  const totals = [pair.baseline, pair.v2].map((run,i) => {
+    assert.equal(run.providerRecords, 0);
+    assert.equal(run.providerTotal, null);
+    assert.equal(run.newFileVersions, 0);
+    assert.equal(run.listEvents, 0);
+    assert.equal(run.criteriaMet, 4);
+    const names = run.operations.map(o=>o.name);
+    assert.deepEqual(names, ["workspace.code_map",i ? "workspace.search" : "workspace.read_file"]);
+    assert.deepEqual(run.operations.map(o=>o.calls), [1,1]);
+    assert.deepEqual(run.operations.map(o=>o.results), i ? [674,111] : [519,2826]);
+    const add = key => sum(run.operations.map(o=>o[key]));
+    const args = add("arguments"), results = add("results");
+    const reads = run.operations.find(o=>o.name==="workspace.read_file")?.calls ?? 0;
+    const row = [i ? "V2 pilot" : "Current CodeMap",add("calls"),reads,fmt(args),fmt(results),fmt(args+results),"4/4","Unknown"];
+    assert(section.includes("| "+row.join(" | ")+" |"));
+    return args+results;
+  });
+  assert.deepEqual(totals,[3362,799]);
+  const difference = totals[0]-totals[1];
+  assert(section.includes(fmt(difference)+" ("+(100*difference/totals[0]).toFixed(1)+"%)"));
 });
 
 test("V2 keeps slower lookups and a single reusable file baseline visible", () => {

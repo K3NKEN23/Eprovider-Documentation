@@ -4,7 +4,7 @@
 
 ## Tracing checkout in OUTFIELD
 
-A [separate CodeMap V2 and ACE V2 trial](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot) added parameter names to the question. ChatGPT used two full-file reads in the first chat and none in the second. Staging also found a latency penalty for individual lookups. The trial has ended. Provider totals remain unavailable.
+A [separate CodeMap V2 and ACE V2 trial](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot) added parameter names to the question. Full-file reads fell from two to zero for ChatGPT and from one to zero for Gemini. Both clients returned correct answers in both chats. Staging found a latency penalty for individual lookups. The trial has ended. Claude's comparison and all provider totals remain unverified.
 
 In the [30 December browser comparison](./verification/CODEMAP_2026-12-30.md), ChatGPT, Claude and Gemini each found the right checkout caller and database routine in fresh chats. Full-file reads fell from 27 to 6. Serialized MCP arguments and results fell from 105,947 to 32,418 tokens across the three clients. **Hosted token savings remain unknown.**
 

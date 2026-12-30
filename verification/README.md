@@ -2,7 +2,7 @@
 
 ## CodeMap and OUTFIELD
 
-The [V2 pilot](./CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot) adds a separate ChatGPT pair and staging results under `v2Pilot`. The same offline test checks this pair, preserves the latency regression and keeps missing provider totals unknown.
+The [V2 pilot](./CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot) records separate ChatGPT and Gemini pairs and staging results under `v2Pilot`. The offline test checks both pairs, preserves the latency regression and keeps missing provider totals unknown.
 
 Read the [browser comparison](./CODEMAP_2026-12-30.md) and the [sanitized measurements](./codemap-2026-12-30.json). The file keeps the original browser run in `hosted`, both follow-up trials in `navigationRetest` and the separate inference experiment in `local`. Run `node --test verification/codemap.test.mjs` at the repository root to check call counts, payload arithmetic, answers and regressions offline. This requires no credentials and makes no live calls.
 
