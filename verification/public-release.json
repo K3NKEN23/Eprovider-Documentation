@@ -495,5 +495,116 @@
   "mcp": {
     "toolCount": 165,
     "revision": "sha256:6707f97d622bfabf4a3391d705b72c6e10d7022ba3035f4b1e7e8983994762cf"
+  },
+  "mcpReleases": {
+    "version": 1,
+    "docsRevision": "sha256:278580b262af030e3a73ff3e93bdb702fae3c71df53d6c2902c8791cc33ba332",
+    "digest": "sha256:e839fd2d53c37f340db2004f3cfd0662b7397fd8273c7e3e1346897eefd337c1",
+    "entries": [
+      {
+        "date": "2026-12-31",
+        "title": "Check what your current connection can see",
+        "summary": "Read the current project catalog and available guide revisions through existing tools.",
+        "details": [
+          "Check the project with `get_mcp_connection_status` before editing. An assistant can then read `get_platform_capabilities` or the `reference/mcp-tools` page through `documentation_read`. Look for `mcp_updates` in the structured result or the JSON text. Connection status and discovery can carry the same information under `_meta` in `eprovider.site/updates`.",
+          "An older client may hide metadata or keep a cached list. A working connection can still return new information. Replacing a key does not control which tool names an assistant loads."
+        ],
+        "evidence": "All three assistants found the same live tool definition in the scoped OUTFIELD Guide check. After release, all three read connection status and capabilities. The follow-up did not repeat the definition lookup."
+      },
+      {
+        "date": "2026-12-31",
+        "title": "Review actions before making changes",
+        "summary": "Six existing reads can return permission-specific information under `permission_ops`.",
+        "details": [
+          "Use `get_platform_capabilities` for advertised and paused tools. Use `discover_tools` with one to eight exact names to check inputs. Ask `documentation_read` for one named tool to see its review steps. These lookups do not run the named action or approve it.",
+          "`workspace__get_file_metadata` reports whether a checksum is available. `list_tables` distinguishes approximate row counts from missing estimates. `deployment_list` summarizes only the returned page of deployments. Verify the public site separately.",
+          "Each read still requires its own permission. A file edit still needs authorization and a current checksum. An absent field can mean that a feature is unavailable or a permission is missing."
+        ],
+        "evidence": "All three assistants returned the six expected results in scoped tests. Claude completed four on the first attempt before two approvals expired, then six on retry. Post-release checks covered the inventory and routes. The staging test also preserved a denial for deployment listing on a restricted connection."
+      },
+      {
+        "date": "2026-12-31",
+        "title": "Count tools by access and required fields",
+        "summary": "Use the existing `discover_tools` search for a tool inventory or input summary.",
+        "details": [
+          "Set `query` to `tool inventory` for active, read-only and other active counts. Use `tool input summary` for counts with and without required fields. Read `catalog_report` in the structured result or JSON text. Supported queries are listed in `mcp_updates.catalogReports` on the capabilities response.",
+          "The two reports count different groups. You cannot work out how many read-only tools need no inputs by subtracting one total from the other."
+        ],
+        "evidence": "All three assistants returned both reports. ChatGPT needed additional instructions to locate the fields in this earlier check. In a separate experiment Gemini called a new standalone name in two of two chats when the updated list was available, and zero of three in the timed change test. ChatGPT and Claude did not call that name. The experimental inventory tool was excluded from the release."
+      },
+      {
+        "date": "2026-12-31",
+        "title": "Ask how many read-only tools need no inputs",
+        "summary": "Eligible assistants now receive a tool access summary through ordinary catalog reads.",
+        "details": [
+          "Ask how many tools your project connection offers, how many are marked read-only and how many of those need no inputs. The assistant can use an existing catalog read without a manual refresh or a replacement key. If your client asks for approval, check the project and the requested action.",
+          "Look for `tool_access_summary` in `discover_tools`, `get_platform_capabilities` or `documentation_read` for `reference/mcp-tools`. If your client lists `get_tool_access_summary`, you can also call it directly with no arguments. The three counts are `active`, `readOnly` and `readOnlyWithoutRequiredInputs`.",
+          "The server counts active descriptors visible to the selected project. Read-only uses `readOnlyHint`. No required inputs means the top-level schema has no required fields. Conditional checks and runtime restrictions may still apply.",
+          "The summary requires discovery, capabilities and the summary itself to be available to your connection. Paused tools are excluded. A compact unchanged result can omit the summary. A read-only hint never grants permission to act."
+        ],
+        "evidence": "EProvider tested the standalone call in isolated staging. The three browser clients obtained the calculation through existing reads in the scoped trial. Their answers after release matched the trial. These checks do not establish automatic registration or execution of arbitrary new tools.",
+        "comparison": {
+          "project": "OUTFIELD Guide",
+          "anonymous": 165,
+          "active": 159,
+          "readOnly": 51,
+          "noInputs": 36,
+          "clients": [
+            {
+              "name": "ChatGPT",
+              "via": "discover_tools",
+              "deliveries": 2,
+              "direct": 0,
+              "trial": [
+                159,
+                51,
+                36
+              ],
+              "production": [
+                159,
+                51,
+                36
+              ]
+            },
+            {
+              "name": "Claude",
+              "via": "documentation_read",
+              "deliveries": 1,
+              "direct": 0,
+              "trial": [
+                159,
+                51,
+                36
+              ],
+              "production": [
+                159,
+                51,
+                36
+              ]
+            },
+            {
+              "name": "Gemini",
+              "via": "documentation_read",
+              "deliveries": 1,
+              "direct": 0,
+              "trial": [
+                159,
+                51,
+                36
+              ],
+              "production": [
+                159,
+                51,
+                36
+              ]
+            }
+          ],
+          "before": "Before the change, ChatGPT reported 158 active tools and 50 marked read-only but could not establish the overlap. We stopped Claude during repeated lookups. Gemini counted a smaller client list of 84, 37 and 15. The new summary itself added one read-only tool to this project catalog.",
+          "method": "We used fresh conversations in the built-in browser and the existing connections. We selected the EProvider app in ChatGPT and approved individual Claude reads once. We kept the same project, keys and permissions. The question named no tool. During the trial, we compared the answers with successful server responses. After release, we checked the answers with trial logging off.",
+          "question": "In EProvider, how many tools are available on my OUTFIELD Guide connection? How many are marked read-only, and how many of those have no required inputs? Just check that project and leave everything unchanged.",
+          "checks": "The local run passed 112 regression tests and 14 credential tests. In isolated staging, two synthetic projects exercised old connections, scoped access, denied cross-project calls and revocation. The standalone result and the existing reads matched an independent descriptor count of 70 active, 44 read-only and 32 read-only with no required inputs."
+        }
+      }
+    ]
   }
 }

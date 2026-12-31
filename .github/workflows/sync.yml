@@ -24,6 +24,7 @@ jobs:
         run: |
           node verification/sync-public.mjs --sync
           node verification/sync-public.mjs --check
+          node verification/sync-public.mjs --check-live
           node --test verification/sync-public.test.mjs
           node verification/generate-api.mjs --check
           node verification/check-examples.mjs
@@ -32,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- README.md CONNECT_AI.md CHANGELOG.md CAPABILITIES.md llms.txt verification/public-release.json
+          git add -- README.md CONNECT_AI.md CHANGELOG.md CAPABILITIES.md llms.txt MCP_TOOLS.md verification/README.md verification/public-release.json
           if git diff --cached --quiet; then
             echo "Already up to date."
             exit 0

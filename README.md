@@ -252,6 +252,14 @@ On one Cake Shop lookup, ChatGPT and Claude both found the correct build command
 
 [Charts, methods and limitations](./RESEARCH.md) · [Reproduce the checks](./verification/README.md)
 
+## What can my assistant use?
+
+<!-- sync:mcp-latest -->
+2026-12-31 · Eligible assistants now receive a tool access summary through ordinary catalog reads.
+<!-- /sync:mcp-latest -->
+
+[Check access with an existing connection](./CONNECT_AI.md#check-access-without-replacing-a-key) · [See the three-client test](./verification/README.md#automatic-tool-access-checks)
+
 ## MCP tools and public verification
 
 | Public reference | Purpose |

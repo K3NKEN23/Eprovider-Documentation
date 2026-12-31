@@ -1,3 +1,4 @@
+import { releaseCopy, releaseDigest, verifiedReleases } from "./mcp-public.mjs";
 import assert from "node:assert/strict";
 import { readFile, writeFile, lstat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -7,7 +8,7 @@ const site = "https://app.eprovider.site";
 const api = "https://supa.eprovider.site";
 const root = new URL("../",import.meta.url);
 const snapshot = "verification/public-release.json";
-const files = ["README.md","CHANGELOG.md","CONNECT_AI.md","CAPABILITIES.md","llms.txt"];
+const files = ["README.md","CHANGELOG.md","CONNECT_AI.md","CAPABILITIES.md","llms.txt","MCP_TOOLS.md","verification/README.md"];
 const groups = {commerce:"Storefronts",fullstack:"Full-stack apps",pages:"Pages",designer:"Portfolios",marketing:"Design and marketing"};
 const text = async (file) => {
   const url = new URL(file,root);
@@ -25,7 +26,13 @@ const iso = d => {
   assert(typeof d==="string" && /^\d{4}-\d{2}-\d{2}T/.test(d) && Date.parse(d) <= Date.now()+60000, "Invalid publication time");
   return new Date(d).toISOString();
 };
-export function normalize(data, feed, mcp) {
+export function normalize(data, feed, mcp, previous=[]) {
+  const release = data.mcpReleases;
+  assert(release?.version===1 && typeof release.docsRevision==="string" && /^sha256:[a-f0-9]{64}$/.test(release.docsRevision),"Missing published release");
+  const entries = verifiedReleases(release.entries, previous);
+  const digest = releaseDigest(entries);
+  assert.equal(release.digest,digest,"Hosted and GitHub renderers disagree");
+  const mcpReleases={version:1,docsRevision:release.docsRevision,digest,entries};
   assert(data.schema===1 && Array.isArray(feed.items));
   const {free,pro,team} = data.projects;
   assert([free,pro,team,mcp.toolCount].every(count) && typeof mcp.revision==="string" && /^sha256:[a-f0-9]{64}$/.test(mcp.revision));
@@ -52,7 +59,7 @@ export function normalize(data, feed, mcp) {
     return {title:title(item.title),published_at:iso(item.published_at)};
   });
   return {schema:1,projects:{free,pro,team}, demos, video:data.video, duration:data.duration,chapters,
-    updates, mcp:{toolCount:mcp.toolCount,revision:mcp.revision}};
+    updates, mcp:{toolCount:mcp.toolCount,revision:mcp.revision},mcpReleases};
 }
 const clock = n => Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
 export function replaceSection(input,key,value) {
@@ -64,6 +71,13 @@ export function render(original,data,reviewed) {
   const out = {...original};
   function put(file,key,body) { out[file]=replaceSection(out[file],key,body); }
   const {free,pro,team}=data.projects;
+  const copy=releaseCopy(data.mcpReleases.entries);
+  const latest=data.mcpReleases.entries.at(-1);
+  put("README.md","mcp-latest",latest.date+" · "+latest.summary);
+  put("MCP_TOOLS.md","mcp-reference",copy.reference);
+  put("CONNECT_AI.md","mcp-guide",copy.guide);
+  put("CHANGELOG.md","mcp-changes",copy.changes);
+  put("verification/README.md","mcp-evidence",copy.verification);
   const video=site+data.video;
   const directory=site+"/eproviderdocu/resources/templates";
   const total=data.demos.length;
@@ -86,7 +100,9 @@ export function render(original,data,reviewed) {
   put("CHANGELOG.md","updates",recent || "No announcements are currently published.");
   put("llms.txt","live",["- [Browse "+total+" demos]("+directory+")","- [Video guide with "+data.chapters.length+" chapters]("+video+")",
     "- [Project limits]("+site+"/eproviderdocu/reference/limits) — Free "+free+", Pro "+pro+", Team "+team,
-    "- [Current catalog with "+data.mcp.toolCount+" advertised tools]("+api+"/mcp/catalog)","- [Published announcements]("+site+"/updates)"].join("\n"));
+    "- [Current catalog with "+data.mcp.toolCount+" advertised tools]("+api+"/mcp/catalog)","- [Check tool access on an existing connection]("+site+"/eproviderdocu/reference/mcp-tools) — "+latest.summary,
+    "- [MCP test results]("+site+"/eproviderdocu/reference/verification)",
+    "- [Published announcements]("+site+"/updates)"].join("\n"));
   return out;
 }
 
@@ -104,11 +120,23 @@ async function get(url) {
     }
   }
 }
+export async function fromPublished(previous) {
+  const [siteData,feed,mcp,manifest] = await Promise.all([
+    get(site+"/eproviderdocu/public.json"),get(api+"/platform-updates"),
+    get(api+"/mcp/catalog"),get(site+"/eproviderdocu/release.json")
+  ]);
+  assert(manifest.docs_revision && manifest.docs_revision===mcp.release?.docs_revision &&
+    manifest.docs_revision===siteData.mcpReleases?.docsRevision &&
+    manifest.release_version && manifest.release_version===mcp.release?.release_version,
+    "Wait until website and MCP releases agree");
+  return normalize(siteData,feed,mcp,previous);
+}
+
 export async function sync(mode) {
   assert(["--check","--sync","--check-live"].includes(mode));
   const stored = await json(snapshot);
   const data = mode==="--check" ? normalize(stored,{items:stored.updates},stored.mcp)
-    : normalize(...await Promise.all([get(site+"/eproviderdocu/public.json"),get(api+"/platform-updates"),get(api+"/mcp/catalog")]));
+    : await fromPublished(stored.mcpReleases.entries);
   const previous = Object.fromEntries(await Promise.all(files.map(async f=>[f,await text(f)])));
   const reviewed = await json("tools.json");
   if (data.mcp.revision!==reviewed.revision) console.log("::warning::New MCP revision. Review the dated tool reference separately.");

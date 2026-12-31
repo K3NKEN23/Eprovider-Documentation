@@ -12,6 +12,17 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## Shipped MCP improvements
+
+<!-- sync:mcp-changes -->
+- 2026-12-31 · **Ask how many read-only tools need no inputs.** Eligible assistants now receive a tool access summary through ordinary catalog reads.
+- 2026-12-31 · **Count tools by access and required fields.** Use the existing `discover_tools` search for a tool inventory or input summary.
+- 2026-12-31 · **Review actions before making changes.** Six existing reads can return permission-specific information under `permission_ops`.
+- 2026-12-31 · **Check what your current connection can see.** Read the current project catalog and available guide revisions through existing tools.
+<!-- /sync:mcp-changes -->
+
+[Using these reads](./MCP_TOOLS.md#updates-for-existing-connections) · [Browser results and limitations](./verification/README.md#automatic-tool-access-checks)
+
 ## 2026-12-31 · Claude browser comparison
 
 Added the [Claude pair](./verification/CODEMAP_2026-12-30.md#claude-on-31-december) and offline checks. Both answers passed all four criteria in two calls each. The measured MCP payload count fell from 3,362 to 1,451. No provider totals were available for any client. The original service was restored and general deployment remains on hold.

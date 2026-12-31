@@ -1,5 +1,53 @@
 # Public MCP catalog verification
 
+## Automatic tool access checks
+
+EProvider performed these tests. [How to use the tools](../MCP_TOOLS.md#updates-for-existing-connections) · [Hosted verification guide](https://app.eprovider.site/eproviderdocu/reference/verification) · [Machine-readable results](./public-release.json)
+
+<!-- sync:mcp-evidence -->
+### Ask how many read-only tools need no inputs
+
+2026-12-31 · EProvider tested the standalone call in isolated staging. The three browser clients obtained the calculation through existing reads in the scoped trial. Their answers after release matched the trial. These checks do not establish automatic registration or execution of arbitrary new tools.
+
+We used fresh conversations in the built-in browser and the existing connections. We selected the EProvider app in ChatGPT and approved individual Claude reads once. We kept the same project, keys and permissions. The question named no tool. During the trial, we compared the answers with successful server responses. After release, we checked the answers with trial logging off.
+
+> In EProvider, how many tools are available on my OUTFIELD Guide connection? How many are marked read-only, and how many of those have no required inputs? Just check that project and leave everything unchanged.
+
+Before the change, ChatGPT reported 158 active tools and 50 marked read-only but could not establish the overlap. We stopped Claude during repeated lookups. Gemini counted a smaller client list of 84, 37 and 15. The new summary itself added one read-only tool to this project catalog.
+
+The public catalog advertised 165 tools. The OUTFIELD Guide connection had 159 active tools, 51 marked read-only and 36 read-only tools with no required inputs. These counts describe that connection on the test date.
+
+Counts in both result columns follow that order. Deliveries and direct calls refer only to the scoped trial.
+
+| Assistant | Existing read | Deliveries | Direct calls | Trial | After release |
+| --- | --- | --- | --- | --- | --- |
+| ChatGPT | `discover_tools` | 2 | 0 | 159 / 51 / 36 | 159 / 51 / 36 |
+| Claude | `documentation_read` | 1 | 0 | 159 / 51 / 36 | 159 / 51 / 36 |
+| Gemini | `documentation_read` | 1 | 0 | 159 / 51 / 36 | 159 / 51 / 36 |
+
+The local run passed 112 regression tests and 14 credential tests. In isolated staging, two synthetic projects exercised old connections, scoped access, denied cross-project calls and revocation. The standalone result and the existing reads matched an independent descriptor count of 70 active, 44 read-only and 32 read-only with no required inputs.
+
+### Count tools by access and required fields
+
+2026-12-31 · All three assistants returned both reports. ChatGPT needed additional instructions to locate the fields in this earlier check. In a separate experiment Gemini called a new standalone name in two of two chats when the updated list was available, and zero of three in the timed change test. ChatGPT and Claude did not call that name. The experimental inventory tool was excluded from the release.
+
+### Review actions before making changes
+
+2026-12-31 · All three assistants returned the six expected results in scoped tests. Claude completed four on the first attempt before two approvals expired, then six on retry. Post-release checks covered the inventory and routes. The staging test also preserved a denial for deployment listing on a restricted connection.
+
+### Check what your current connection can see
+
+2026-12-31 · All three assistants found the same live tool definition in the scoped OUTFIELD Guide check. After release, all three read connection status and capabilities. The follow-up did not repeat the definition lookup.
+<!-- /sync:mcp-evidence -->
+
+## How verified releases sync
+
+The website build turns reviewed public release entries into the MCP guide, tool reference and verification page. Its [public release data](https://app.eprovider.site/eproviderdocu/public.json) includes the entries under `mcpReleases`. Each entry requires a publication date, title, summary, details and evidence. Publish corrections as new entries. Keep confidential logs, user project information and credentials out of these records.
+
+The [sync workflow](../.github/workflows/sync.yml) runs on an hourly schedule or on demand from main. It checks the hosted documentation revision against the live MCP catalog and release manifest, validates the public records and rebuilds the marked sections. It stops on missing evidence, altered history or a mismatched release. The anonymous catalog snapshot and historical measurements remain separately reviewed.
+
+Run `node verification/sync-public.mjs --check` to check the committed data offline or use `--check-live` to compare the public sources without writing. Use `--sync` to regenerate locally. Run `node --test verification/sync-public.test.mjs` to test the update rules. Missing provider totals stay unknown.
+
 ## CodeMap and OUTFIELD
 
 The [V2 pilot](./CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot) records separate ChatGPT, Gemini and [Claude](./CODEMAP_2026-12-30.md#claude-on-31-december) pairs and staging results under `v2Pilot`. The offline test checks all three pairs, preserves the latency regression and keeps missing provider totals unknown.

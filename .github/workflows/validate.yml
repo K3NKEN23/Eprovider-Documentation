@@ -35,6 +35,7 @@ jobs:
             ".github/workflows/sync.yml",
             "verification/public-release.json",
             "verification/sync-public.mjs",
+            "verification/mcp-public.mjs",
             "verification/sync-public.test.mjs",
             ".github/workflows/secret-scan.yml",
             ".github/ISSUE_TEMPLATE/bug_report.md",

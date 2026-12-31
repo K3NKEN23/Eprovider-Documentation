@@ -6,7 +6,7 @@ import { normalize, render, replaceSection, sync } from "./sync-public.mjs";
 const read = file => readFileSync(new URL("../"+file,import.meta.url),"utf8").replaceAll("\r\n","\n");
 const data=JSON.parse(read("verification/public-release.json"));
 const reviewed=JSON.parse(read("tools.json"));
-const inputs=Object.fromEntries(["README.md","CHANGELOG.md","CONNECT_AI.md","CAPABILITIES.md","llms.txt"].map(f=>[f,read(f)]));
+const inputs=Object.fromEntries(["README.md","CHANGELOG.md","CONNECT_AI.md","CAPABILITIES.md","llms.txt","MCP_TOOLS.md","verification/README.md"].map(f=>[f,read(f)]));
 const announcement={published_at:"2025-01-01T01:00:00Z",title:"A new project guide"};
 const make=(d=data,items=data.updates,mcp=data.mcp)=>normalize(d,{items},mcp);
 
@@ -60,4 +60,54 @@ test("reject drafts, suspicious links, bad dates, repeated IDs and partial input
     assert.throws(()=>make(data,[{...announcement,...hidden}]));
   assert.throws(()=>replaceSection("unmarked","updates",""));
   assert.throws(()=>replaceSection(inputs["CHANGELOG.md"].repeat(2),"updates",""));
+});
+
+import { releaseDigest, releaseCopy, verifiedReleases } from "./mcp-public.mjs";
+import { fromPublished } from "./sync-public.mjs";
+const records = data.mcpReleases.entries;
+const released = {date:records.at(-1).date,title:"Review a later operation",summary:"An existing read returns a second check.",details:["Read the result on a permitted project."],evidence:"The isolated fixture confirmed the expected result."};
+const publicData = (entries) => ({...data,mcpReleases:{...data.mcpReleases,entries,digest:releaseDigest(entries)}});
+test("an additional public entry travels to both guides, results, history and discovery with no catalog change",async t=>{
+  const fresh = publicData([...records,released]);
+  const manifest={docs_revision:fresh.mcpReleases.docsRevision,release_version:"test-release"};
+  const catalog={...data.mcp,release:{...manifest}};
+  const sources={"/eproviderdocu/public.json":fresh,"/eproviderdocu/release.json":manifest,"/mcp/catalog":catalog,"/platform-updates":{items:data.updates}};
+  t.mock.method(globalThis,"fetch",async (url,opts)=>{
+    assert.equal(opts.credentials,"omit");assert.equal(opts.redirect,"error");
+    return Response.json(sources[new URL(url).pathname]);
+  });
+  const next=await fromPublished(records);
+  assert.deepEqual(next.mcp,data.mcp);
+  const generated=render(inputs,next,reviewed);
+  const hosted=releaseCopy(fresh.mcpReleases.entries);
+  for(const [file,key] of Object.entries({"MCP_TOOLS.md":"reference","CONNECT_AI.md":"guide","CHANGELOG.md":"changes","verification/README.md":"verification"})){
+    assert(generated[file].includes(hosted[key])&&generated[file].includes(key==="verification"?released.evidence:released.summary));
+  }
+  assert(generated["README.md"].includes(released.summary));
+  assert(generated["llms.txt"].includes(released.summary));
+  assert.deepEqual(render(generated,next,reviewed),generated);
+  catalog.release.docs_revision="sha256:"+"a".repeat(64);
+  await assert.rejects(fromPublished(records),/Wait until/);
+});
+test("reject missing evidence, history edits, raw data, invalid counts and injected formatting",()=>{
+  for (const change of [{evidence:""},{evidence:"[link](https://example.org)"},{private:true},{title:"<!-- sync:updates -->"},{title:"token_1234"},{date:"2099-12-31"},{details:[]},{title:records[0].title},{summary:"<script>"}]) {
+    assert.throws(()=>verifiedReleases([...records,{...released,...change}],records));
+  }
+  assert.throws(()=>verifiedReleases(records.slice(1),records));
+  assert.throws(()=>make({...data,mcpReleases:undefined}));
+  assert.throws(()=>make({...data,mcpReleases:{...data.mcpReleases,digest:"changed"}}));
+  for(const change of [{direct:-1},{via:"workspace__write_file"},{trial:[1,2,3]},{production:[]},{raw:"do not publish"}]){
+    const copy=structuredClone(records);
+    Object.assign(copy.find(r=>r.comparison).comparison.clients[0],change);
+    assert.throws(()=>verifiedReleases(copy));
+  }
+});
+test("the dated OUTFIELD access check keeps native calls distinct from automatic deliveries",()=>{
+  const record=records.find(r=>r.date==="2026-12-31"&&r.comparison)?.comparison;
+  assert.equal(record.anonymous,165);
+  assert.deepEqual(record.clients.map(c=>[c.via,c.deliveries,c.direct]),[["discover_tools",2,0],["documentation_read",1,0],["documentation_read",1,0]]);
+  for(const c of record.clients) {
+    assert.deepEqual(c.trial,[159,51,36]);
+    assert.deepEqual(c.production,c.trial);
+  }
 });

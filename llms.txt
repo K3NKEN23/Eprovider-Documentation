@@ -17,6 +17,8 @@
 - [Video guide with 13 chapters](https://app.eprovider.site/guides/connect-v2/walkthrough.mp4)
 - [Project limits](https://app.eprovider.site/eproviderdocu/reference/limits) — Free 2, Pro 10, Team 25
 - [Current catalog with 165 advertised tools](https://supa.eprovider.site/mcp/catalog)
+- [Check tool access on an existing connection](https://app.eprovider.site/eproviderdocu/reference/mcp-tools) — Eligible assistants now receive a tool access summary through ordinary catalog reads.
+- [MCP test results](https://app.eprovider.site/eproviderdocu/reference/verification)
 - [Published announcements](https://app.eprovider.site/updates)
 <!-- /sync:live -->
 - [Template verification and limits](https://github.com/K3NKEN23/Eprovider-Documentation/blob/main/EVIDENCE.md#template-verification)

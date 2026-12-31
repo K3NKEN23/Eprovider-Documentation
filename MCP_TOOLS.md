@@ -2,7 +2,51 @@
 
 This guide accompanies the [165-tool anonymous snapshot](./tools.json), reviewed on **2026-12-31**. Names match what the public server advertised. Each call still depends on consent, project access, plan and runtime availability. Review results before sharing them. For evidence and open checks, see the [security review scope](./AUDIT_SCOPE.md).
 
-**Impact labels** describe what to expect if an authorized call succeeds, not security classifications or OAuth scopes. **Inspect** means the primary purpose is to return information; results can contain private data, logs, or code. **Manage** means it can change settings, data, or session state. **Sensitive** means use extra care: the action can handle credentials, grant temporary access, transfer information, send messages, execute code, delete data, or change what is live. Confirm the destination and intended impact before consequential actions. This guide intentionally omits invocation recipes, internal enforcement details, and unpublished tools.
+**Impact labels** describe what to expect if an authorized call succeeds, not security classifications or OAuth scopes. **Inspect** means the primary purpose is to return information; results can contain private data, logs, or code. **Manage** means it can change settings, data, or session state. **Sensitive** means use extra care: the action can handle credentials, grant temporary access, transfer information, send messages, execute code, delete data, or change what is live. Confirm the destination and intended impact before consequential actions. The public inventory omits internal enforcement details and experimental tools.
+
+## Updates for existing connections
+
+These additions use your current project permissions. The rows in the dated public snapshot below cover anonymous discovery. Authenticated-only operations are described separately here. [Read the browser results](./verification/README.md#automatic-tool-access-checks) or [open the hosted tool reference](https://app.eprovider.site/eproviderdocu/reference/mcp-tools).
+
+<!-- sync:mcp-reference -->
+### Ask how many read-only tools need no inputs
+
+Eligible assistants now receive a tool access summary through ordinary catalog reads.
+
+Ask how many tools your project connection offers, how many are marked read-only and how many of those need no inputs. The assistant can use an existing catalog read without a manual refresh or a replacement key. If your client asks for approval, check the project and the requested action.
+
+Look for `tool_access_summary` in `discover_tools`, `get_platform_capabilities` or `documentation_read` for `reference/mcp-tools`. If your client lists `get_tool_access_summary`, you can also call it directly with no arguments. The three counts are `active`, `readOnly` and `readOnlyWithoutRequiredInputs`.
+
+The server counts active descriptors visible to the selected project. Read-only uses `readOnlyHint`. No required inputs means the top-level schema has no required fields. Conditional checks and runtime restrictions may still apply.
+
+The summary requires discovery, capabilities and the summary itself to be available to your connection. Paused tools are excluded. A compact unchanged result can omit the summary. A read-only hint never grants permission to act.
+
+### Count tools by access and required fields
+
+Use the existing `discover_tools` search for a tool inventory or input summary.
+
+Set `query` to `tool inventory` for active, read-only and other active counts. Use `tool input summary` for counts with and without required fields. Read `catalog_report` in the structured result or JSON text. Supported queries are listed in `mcp_updates.catalogReports` on the capabilities response.
+
+The two reports count different groups. You cannot work out how many read-only tools need no inputs by subtracting one total from the other.
+
+### Review actions before making changes
+
+Six existing reads can return permission-specific information under `permission_ops`.
+
+Use `get_platform_capabilities` for advertised and paused tools. Use `discover_tools` with one to eight exact names to check inputs. Ask `documentation_read` for one named tool to see its review steps. These lookups do not run the named action or approve it.
+
+`workspace__get_file_metadata` reports whether a checksum is available. `list_tables` distinguishes approximate row counts from missing estimates. `deployment_list` summarizes only the returned page of deployments. Verify the public site separately.
+
+Each read still requires its own permission. A file edit still needs authorization and a current checksum. An absent field can mean that a feature is unavailable or a permission is missing.
+
+### Check what your current connection can see
+
+Read the current project catalog and available guide revisions through existing tools.
+
+Check the project with `get_mcp_connection_status` before editing. An assistant can then read `get_platform_capabilities` or the `reference/mcp-tools` page through `documentation_read`. Look for `mcp_updates` in the structured result or the JSON text. Connection status and discovery can carry the same information under `_meta` in `eprovider.site/updates`.
+
+An older client may hide metadata or keep a cached list. A working connection can still return new information. Replacing a key does not control which tool names an assistant loads.
+<!-- /sync:mcp-reference -->
 
 ## Current execution limits
 

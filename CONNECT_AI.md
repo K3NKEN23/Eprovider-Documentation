@@ -31,6 +31,22 @@ Choose your assistant, then watch **Project permissions & verification** at 4:35
 3. Configure your client below. Follow the browser sign-in, check the account and read the access summary. Select the narrowest grant that suits your task. Decline if it covers projects or actions you do not intend to share.
 4. Return to the client and enable the connection in the conversation. If a client shows a server as configured but lists no tools, finish authorization, refresh the tool list and check your workspace policy.
 
+## Check access without replacing a key
+
+<!-- sync:mcp-guide -->
+2026-12-31 · Eligible assistants now receive a tool access summary through ordinary catalog reads.
+
+Ask how many tools your project connection offers, how many are marked read-only and how many of those need no inputs. The assistant can use an existing catalog read without a manual refresh or a replacement key. If your client asks for approval, check the project and the requested action.
+
+Look for `tool_access_summary` in `discover_tools`, `get_platform_capabilities` or `documentation_read` for `reference/mcp-tools`. If your client lists `get_tool_access_summary`, you can also call it directly with no arguments. The three counts are `active`, `readOnly` and `readOnlyWithoutRequiredInputs`.
+
+The server counts active descriptors visible to the selected project. Read-only uses `readOnlyHint`. No required inputs means the top-level schema has no required fields. Conditional checks and runtime restrictions may still apply.
+
+The summary requires discovery, capabilities and the summary itself to be available to your connection. Paused tools are excluded. A compact unchanged result can omit the summary. A read-only hint never grants permission to act.
+<!-- /sync:mcp-guide -->
+
+Read the [other supported operations](./MCP_TOOLS.md#updates-for-existing-connections) and [test results](./verification/README.md#automatic-tool-access-checks). A new standalone name can still require a client refresh. Start with the existing read when available. Never expand permissions just to match an example count.
+
 ## Review the permission screen
 
 Confirm the requesting client, choose **One project** and check its name. Start with read-only access where offered. **Workspace** can allow file edits. **Database** limits the tool group to database work. **All** includes all tool groups within the selected project scope. Check whether writes are enabled and review project creation, public key setup and migration approval separately. Cancel if you cannot get the scope you need.
@@ -111,7 +127,7 @@ In a sample OUTFIELD project, ask “Who calls checkout? Show the file and line 
 
 In **AI activity**, a successful `workspace.code_map` entry confirms a direct lookup. A `discover_tools` response can also include a map. Check the response when available because the event name alone cannot confirm a trace. Some assistants may still choose search and file reads.
 
-If ChatGPT shows an older set of tools, try **Settings → Plugins → EProvider → Refresh tools** and start a new chat. This was the path used in the [OUTFIELD retest](./verification/CODEMAP_2026-12-30.md). Keep the existing project permissions. [Hosted setup guide](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
+If an individual tool is missing after you check the current connection, try **Settings → Plugins → EProvider → Refresh tools** and start a new chat. This was the path used in the [OUTFIELD retest](./verification/CODEMAP_2026-12-30.md). Keep the existing project permissions. [Hosted setup guide](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
 
 ## Preview and publish
 
