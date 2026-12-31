@@ -124,8 +124,7 @@ test("V2 ChatGPT pair counts tool traffic and preserves missing provider data", 
   assert.equal(pair.pairs, 1);
   assert.equal(pair.sameSource, true);
   assert.equal(pair.providerSavingsPercent, null);
-  assert.equal(v2Pilot.browser.Claude, null);
-  assert.match(v2Pilot.claudeStatus, /Message limit/);
+  const section = pilotReport.split("### ChatGPT on 30 December")[1].split("### Gemini on 31 December")[0];
   const totals = [pair.baseline, pair.v2].map((run,i) => {
     const add = key => sum(run.operations.map(r=>r[key]));
     const calls = add("calls"), args = add("arguments"), results = add("results");
@@ -137,17 +136,17 @@ test("V2 ChatGPT pair counts tool traffic and preserves missing provider data", 
     assert.equal(run.providerRecords, 0);
     assert.equal(run.providerTotal, null);
     const cells = [["Current CodeMap","V2 pilot"][i], calls, reads, fmt(args), fmt(results), fmt(args+results), "4/4", "Unknown"];
-    assert(pilotReport.includes("| "+cells.join(" | ")+" |"));
+    assert(section.includes("| "+cells.join(" | ")+" |"));
     return args+results;
   });
   assert.deepEqual(totals, [10575,687]);
   const saved=totals[0]-totals[1];
-  assert(pilotReport.includes(fmt(saved)+" ("+(100*saved/totals[0]).toFixed(1)+"%)"));
+  assert(section.includes(fmt(saved)+" ("+(100*saved/totals[0]).toFixed(1)+"%)"));
 });
 
 test("Gemini kept two calls, switched from a full read to search and supplied no model usage", () => {
   const pair = v2Pilot.browser.Gemini;
-  const section = pilotReport.split("### Gemini on 31 December")[1].split("### Repeat the pilot")[0];
+  const section = pilotReport.split("### Gemini on 31 December")[1].split("### Claude on 31 December")[0];
   assert.equal(pair.date, "2026-12-31");
   assert.equal(pair.mode, "Auto");
   assert.equal(pair.pairs, 1);
@@ -173,6 +172,56 @@ test("Gemini kept two calls, switched from a full read to search and supplied no
   assert.deepEqual(totals,[3362,799]);
   const difference = totals[0]-totals[1];
   assert(section.includes(fmt(difference)+" ("+(100*difference/totals[0]).toFixed(1)+"%)"));
+});
+
+test("Claude used two different routes and reported no provider totals", () => {
+  const pair = v2Pilot.browser.Claude;
+  const section = pilotReport.split("### Claude on 31 December")[1].split("### Repeat the pilot")[0];
+  assert.match(v2Pilot.claudeStatus, /Message limit delayed/);
+  assert.match(v2Pilot.claudeStatus, /One matched pair completed/);
+  assert.equal(pair.date, "2026-12-31");
+  assert.equal(pair.mode, "Sonnet 5.6 Medium");
+  assert(section.includes(pair.mode));
+  assert.equal(pair.pairs, 1);
+  assert.equal(pair.sameSource, true);
+  assert.equal(pair.providerSavingsPercent, null);
+  const expected = [
+    [["workspace.code_map", 1, 9, 519], ["workspace.read_file", 1, 8, 2826]],
+    [["get_mcp_connection_status", 1, 1, 119], ["discover_tools", 1, 8, 1323]],
+  ];
+  const totals = [pair.baseline, pair.v2].map((run,i) => {
+    assert.equal(run.criteriaMet, 4);
+    assert.equal(run.newFileVersions, 0);
+    assert.equal(run.listEvents, 0);
+    assert.equal(run.providerRecords, 0);
+    assert.equal(run.providerTotal, null);
+    assert.deepEqual(run.operations.map(o => [o.name, o.calls, o.arguments, o.results]), expected[i]);
+    const add = key => sum(run.operations.map(o => o[key]));
+    const args = add("arguments"), results = add("results");
+    const reads = run.operations.find(o => o.name === "workspace.read_file")?.calls ?? 0;
+    const row = [i ? "V2 pilot" : "Current CodeMap", add("calls"), reads, fmt(args), fmt(results), fmt(args+results), "4/4", "Unknown"];
+    assert(section.includes("| "+row.join(" | ")+" |"));
+    return args+results;
+  });
+  assert.deepEqual(totals, [3362,1451]);
+  const difference = totals[0]-totals[1];
+  assert(section.includes(fmt(difference)+" ("+(100*difference/totals[0]).toFixed(1)+"%)"));
+  assert.match(section, /no separate CodeMap call/i);
+  assert.match(section, /model-token and cost savings remain unknown/i);
+});
+
+test("V2 pilot keeps six missing provider reports separate from the earlier audit", () => {
+  assert.equal(v2Pilot.rollout, "trial ended, original service restored");
+  const pairs = Object.values(v2Pilot.browser);
+  assert.equal(pairs.length, 3);
+  for (const pair of pairs) {
+    assert.equal(pair.providerSavingsPercent, null);
+    for (const run of [pair.baseline, pair.v2]) {
+      assert.equal(run.providerTotal, null);
+      assert.equal(run.providerRecords, 0);
+    }
+  }
+  assert.match(pilotReport, /All six measurement windows had zero provider reports/);
 });
 
 test("V2 keeps slower lookups and a single reusable file baseline visible", () => {

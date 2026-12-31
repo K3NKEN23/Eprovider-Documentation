@@ -375,7 +375,7 @@
   "v2Pilot": {
     "date": "2026-12-30",
     "lastChecked": "2026-12-31",
-    "claudeStatus": "Message limit before baseline. No matched V2 browser pair.",
+    "claudeStatus": "Message limit delayed the first attempt. One matched pair completed on 31 December. Provider totals remain unknown.",
     "rollout": "trial ended, original service restored",
     "comparison": "Original CodeMap vs V2 in one project, both enabled",
     "prompt": "Use EProvider to inspect OUTFIELD Guide read-only. What are the parameter names of checkout in order, where is it defined, who calls it, and which database routine does it invoke? Cite file paths and line numbers. Answer in four short bullets. No edits, orders, or deployment.",
@@ -434,7 +434,55 @@
           ]
         }
       },
-      "Claude": null,
+      "Claude": {
+        "date": "2026-12-31",
+        "mode": "Sonnet 5.6 Medium",
+        "pairs": 1,
+        "sameSource": true,
+        "providerSavingsPercent": null,
+        "baseline": {
+          "criteriaMet": 4,
+          "newFileVersions": 0,
+          "providerRecords": 0,
+          "providerTotal": null,
+          "listEvents": 0,
+          "operations": [
+            {
+              "name": "workspace.code_map",
+              "calls": 1,
+              "arguments": 9,
+              "results": 519
+            },
+            {
+              "name": "workspace.read_file",
+              "calls": 1,
+              "arguments": 8,
+              "results": 2826
+            }
+          ]
+        },
+        "v2": {
+          "criteriaMet": 4,
+          "newFileVersions": 0,
+          "providerRecords": 0,
+          "providerTotal": null,
+          "listEvents": 0,
+          "operations": [
+            {
+              "name": "get_mcp_connection_status",
+              "calls": 1,
+              "arguments": 1,
+              "results": 119
+            },
+            {
+              "name": "discover_tools",
+              "calls": 1,
+              "arguments": 8,
+              "results": 1323
+            }
+          ]
+        }
+      },
       "Gemini": {
         "date": "2026-12-31",
         "mode": "Auto",

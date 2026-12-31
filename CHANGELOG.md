@@ -12,6 +12,10 @@ Notable public repository updates and user-facing platform milestones.
 
 [Open the full archive](https://app.eprovider.site/updates). This list follows the public feed. The dated entries below describe documentation and product milestones separately.
 
+## 2026-12-31 · Claude browser comparison
+
+Added the [Claude pair](./verification/CODEMAP_2026-12-30.md#claude-on-31-december) and offline checks. Both answers passed all four criteria in two calls each. The measured MCP payload count fell from 3,362 to 1,451. No provider totals were available for any client. The original service was restored and general deployment remains on hold.
+
 ## 2026-12-31 · EProvider display name
 
 The dashboard, sign-in and permission screens, pricing, hosted guides, email templates and PDF exports now use **EProvider** consistently. Existing links and integrations keep working. Keep the package name [`@eprovider/client`](./QUICKSTART.md#install-the-browser-sdk), the MCP endpoint `https://supa.eprovider.site/mcp` and the spelling of existing project paths unchanged.

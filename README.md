@@ -242,7 +242,7 @@ The [design guide reference](./MCP_TOOLS.md#design-guides) pairs everyday reques
 
 ## Research and verification
 
-**Can a trace avoid opening a whole file?** In the [V2 pilot](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot), ChatGPT went from four calls to one. Gemini used two calls in each chat, switching from a full read to a search. All four answers were correct. Total model usage remains unknown. The original service is back in place.
+**Can a trace avoid opening a whole file?** In the [V2 pilot](./verification/CODEMAP_2026-12-30.md#codemap-v2-and-ace-v2-pilot), ChatGPT went from four calls to one. Gemini used two calls in each chat, switching from a full read to a search. In the [Claude pair](./verification/CODEMAP_2026-12-30.md#claude-on-31-december), a connection check and discovery replaced a trace and full read. All six answers were correct. Total model usage remains unknown. The original service is back in place.
 
 **Who calls checkout?** ChatGPT, Claude and Gemini found the right caller and database routine in the [OUTFIELD retest](./verification/CODEMAP_2026-12-30.md). They opened 6 whole files in total, down from 27. After a tool refresh, ChatGPT used [CodeMap](./MCP_TOOLS.md#tracing-code-and-history) in one call. Claude requested a trace and Gemini received one through discovery. Provider token savings remain unknown. [Try the same question](https://app.eprovider.site/eproviderdocu/ai/mcp-guide)
 
